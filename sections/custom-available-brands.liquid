@@ -1,0 +1,208 @@
+{% style %}
+  body.template-index section.ga-fbrand-section {
+    padding: 5vw;
+     background: {{ section.settings.background_color }};
+    position: relative;
+}
+  body.template-index section.ga-fbrand-section .ga-fbrand-wrap {
+    display: flex;
+    align-items: center;
+}
+  body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-left {
+    width: 45%;
+}
+  body.template-index a.ga-alt-button {
+    background: #000;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1vw;
+    padding: 1.2vw 1.5vw 1vw;
+    min-width: 13vw;
+    display: inline-block;
+    text-align: center;
+    outline: none;
+    box-shadow: none;
+    text-shadow: none;
+    border: 0px;
+}
+  body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-right {
+    flex: 1;
+}
+  body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-media img {
+    width: 100%;
+    display: block;
+    background: transparent;
+}
+  
+  @media only screen and (min-width: 600px) {
+    body.template-index section.ga-fbrand-section {
+        padding-top: 5vw;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-desc {
+        max-width: 82%;
+    }
+        body.template-index .ga-new-title {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 43px;
+        color: #201C1B;
+        padding: .5rem 0;
+
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap p {
+        padding-top: .2vw;
+        color: #252525;
+        padding-bottom: 4.8vw;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 24.59px;
+          /* Width: 477px;
+        height: 100px; */
+        opacity: 0.8;
+    }
+        .ga-alt-btn-wrap {
+        display: flex;
+        justify-content: left;
+        align-items: center;
+    }
+        body.template-index a.ga-alt-button {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 16.8px;
+        padding: 4px 0 0;
+        min-width: 210px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .ga-fbrand-right{
+          width: 718px;
+    }
+    ..ga-fbrand-media {
+      width: 100%;
+    }
+}
+  @media (max-width: 900px) {
+    body.template-index section.ga-fbrand-section {
+        padding: 50px 20px;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap {
+        flex-wrap: wrap;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-left {
+        margin-bottom: 48px;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-left {
+        width: 100%;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-desc {
+        max-width: 100%;
+    }
+        body.template-index .ga-new-title {
+        font-size: 30px;
+        font-weight: 800;
+          margin-bottom:10px;
+        line-height: 33px;
+        color: #333333;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap p {
+        font-size: 14px;
+        line-height: 19.12px;
+        font-Weight:400;
+          padding-bottom: 4vw;
+           opacity: 0.8;
+        color: #252525;
+    }
+        body.template-index a.ga-alt-button {
+        padding: 11px 22px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 10.8px;
+        border-radius: 3.6px;
+        min-width: 13vw;
+        background : rgba(37, 37, 37, 0.8);
+        border: 0px;
+    }
+        body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-right {
+        width: 100%;
+        flex: unset;
+    }
+    body.template-index section.ga-fbrand-section .ga-fbrand-wrap .ga-fbrand-media img{
+      Width :391px;
+      height: 273px;
+      border-radius: 10px;
+    }
+}
+{% endstyle %}
+
+
+<!-- Sections/available-brands.liquid -->
+<section class="ga-fbrand-section js-ga-fbrand-section">
+  <div class="ga-fbrand-wrap">
+    <div class="ga-fbrand-left">
+      <div class="ga-fbrand-desc" data-aos="fade-right" data-aos-duration="2000">
+        <h2 class="ga-new-title">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.description }}</p>
+        <div class="ga-alt-btn-wrap">
+          <a class="ga-alt-button" style="background: #201C1B;" href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+        </div>
+      </div>
+    </div>
+    <div class="ga-fbrand-right">
+      <div class="ga-fbrand-media" data-aos-duration="2000">
+        <img src="{{ section.settings.image | img_url: '720x480' }}" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Available Brands",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#eceae2"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Available brands"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "JVAM fuses contemporary design and functionality with a dialog of equal contrasts; the harmony of the artisanal with modernity; a balance of the directional with minimalism, and the interplay of boldness with subtlety."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom Available Brands"
+    }
+  ]
+}
+{% endschema %}

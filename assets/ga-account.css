@@ -1,0 +1,202 @@
+												/*  prerequisites  */
+  .page-header {
+    display: none;
+}
+												/*  end prerequisites  */
+
+
+												/* base */
+
+
+.ga-acc-main-content label {
+        display: inline-block;
+        padding-top: 12px;
+        padding-right: 15px;
+        margin-bottom: 1rem;
+        width: 100%;
+        font-weight: 300;
+        font-size: 14px;
+        letter-spacing: 1px;
+        color: #4a4a4a;
+        position: relative;
+}
+
+.ga-acc-main-content input{
+        margin: 0;
+    padding: 0;
+    padding-right: 1rem;
+    border: none;
+    border-radius: 0;
+    width: 100%;
+    display: block;
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    border-bottom: 1px solid rgb(191, 191, 191);
+}
+
+
+												/* end base */
+
+
+
+
+
+
+												/* account page */
+
+
+.sf-customer__nav {
+    padding: 0;
+    border: none;
+    width: 25%;
+}
+
+.sf-customer__nav>a {
+    padding: 8px 18px 8px 15px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 500 !important;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    margin: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+}
+
+.sf-customer__nav>a.active {
+    font-weight: 500;
+}
+
+.ga-acc-main-content {
+    width: 75%;
+    padding: 16px 15px 0;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+#MainContent h3[class] {
+    margin-bottom: 0.5rem;
+    color: #4a4a4a;
+    line-height: 1.4;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+#MainContent h4 {
+    font-size: 14px !important;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.ga-acc-username, .ga-acc-useremail {
+    color: #4a4a4a;
+}
+
+.ga-acc-main-content {
+    display: flex;
+}
+
+.sf-customer__nav {
+    padding-right: 15px;
+}
+
+.ga-acc-main-content>.mb-16 {
+    width: 50%;
+}
+
+.sf__btn-primary {
+    background: none !important;
+    color: black !important;
+    border: none;
+    text-decoration: underline;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #4a4a4a !important;
+}
+
+.sf__btn-primary:hover{
+    box-shadow:none !important;
+}
+
+.sf__btn-primary[href="/account/addresses"] {
+    padding: 0;
+}
+
+.ga-acc-mc-add-head {
+    display: inline-block;
+}
+
+.sf-customer__address {
+    margin: 0;
+}
+
+.sf-customer__address-info>h3 {
+    padding: 0;
+    margin: 0;
+}
+
+.sf-customer__address-info>.py-5 {
+    padding: 0;
+    line-height: 26px !important;
+    border: none;
+    font-size: 16px;
+    color: #4a4a4a;
+    font-weight: 300;
+}
+
+.sf-customer__address-info>.mt-6 {
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.sf-customer-btn__edit {
+    padding: 0;
+}
+
+.ga-acc-username, .ga-acc-useremail {
+    font-weight: 300;
+}
+
+.sf-customer__address-info>h3 {
+    text-transform: none;
+}
+
+/* responsiveness */
+
+@media (max-width:576px){
+
+    .sf-customer__nav {
+        width: 100%;
+        padding: 0;
+    }
+    
+    .ga-acc-main-content {width: 100%;padding: 0;flex-direction: column;}
+    
+    .container {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+    
+    .sf-customer__nav>a {
+        padding-left: 0;
+    }
+    
+    .ga-acc-main-content>.mb-16:first-child {
+        margin-bottom: 1.5rem;
+    }
+    
+    .ga-acc-main-content>.mb-16 {
+        width: 100%;
+    }
+
+    
+}
+
+/* end responsiveness */
+
+														/* end account page */

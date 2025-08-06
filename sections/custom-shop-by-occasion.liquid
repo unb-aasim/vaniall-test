@@ -1,0 +1,598 @@
+{% style %}
+    .slick-prev::before {
+      content: '';
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-right: 2px solid #614730;
+      border-bottom: 2px solid #614730;
+      transform: rotate(-225deg);
+  }
+
+  .slick-next::before {
+      content: '';
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-right: 2px solid #614730;
+      border-bottom: 2px solid #614730;
+      transform: rotate(315deg);
+  }
+    .ga-fp-section .ga-fp-right .gaps2-slide-wr .slick-prev {
+      position: absolute;
+      left: 3%;
+      z-index: 9999999999;
+      top: 45%;
+      font-size: 0 !important;
+      width: 40px;
+      height: 40px;
+    }
+    .ga-fp-section .ga-fp-right .gaps2-slide-wr .slick-next {
+      position: absolute;
+      right: -8%;
+      z-index: 9999999999;
+      top: 45%;
+       font-size: 0 !important;
+       width: 40px;
+      height: 40px;
+    }
+    .slick-dots {
+      position: absolute;
+      bottom: -40px;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      text-align: end;
+  }
+    .slick-dots li {
+      position: relative;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      padding: 0;
+      cursor: pointer;
+  }
+    .slick-dots li button {
+      font-size: 0;
+      line-height: 0;
+      display: block;
+      width: 10px;
+      height: 10px;
+      padding: 5px;
+      cursor: pointer;
+      color: transparent;
+      border: 0;
+      outline: 0;
+      background: 0 0;
+  }
+    .slick-dots li button:before {
+      font-family: slick;
+      font-size: 0px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      content: '•';
+      text-align: center;
+      color: #000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+          background-color: #fff;
+      border-radius: 50px;
+  }
+    .slick-dots li.slick-active button:before {
+      background-color: #614730;
+  }
+
+
+  /* -------------------------------------- section css--------------------------------------- */
+
+
+  body.template-index .ga-fp-section-2 {
+      margin-bottom: 15vw;
+  }
+  body.template-index .ga-fp-section {
+      position: relative;
+  }
+  body.template-index .ga-fp-section-2 .ga-fp-wrap.is-alt {
+      padding-top: 14vw;
+  }
+  body.template-index .ga-fp-wrap.is-alt {
+      flex-direction: row-reverse;
+  }
+  body.template-index .ga-fp-wrap-2 .ga-fp-left {
+      width: 47%;
+  }
+  body.template-index .ga-fp-wrap.is-alt .ga-fp-desc {
+      text-align: right;
+        align-items: end;
+      display: flex;
+      flex-direction: column;
+  }
+  body.template-index .ga-fp-wrap .ga-fp-desc {
+      padding-top: 8vw;
+        padding-left: 5vw;
+      padding-right: 5vw;
+  }
+  body.template-index .ga-fp-wrap-2 .ga-fp-desc p {
+      max-width: 36ch;
+      margin-left: auto;
+      color: #555;
+      font-weight: 400;
+      line-height: 1.4;
+  }
+  body.template-index a.ga-alt-button {
+      background: #000;
+      color: #fff;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 1vw;
+      padding: 1.2vw 1.5vw 1vw;
+      min-width: 13vw;
+      display: inline-block;
+      text-align: center;
+      outline: none;
+      box-shadow: none;
+      text-shadow: none;
+      border: 0px;
+  }
+  body.template-index .ga-fp-wrap-2 .ga-fp-right {
+      overflow: visible;
+      width: 53%;
+  }
+  body.template-index .ga-fp-section .gaps2-slide:not(:last-child) {
+      padding-left: 2.3vw;
+  }
+  body.template-index .ga-fp-section .gaps2-slide .gaps2-slide-link {
+      position: relative;
+    display: block;
+  }
+  body.template-index .ga-fp-section .gaps2-slide-img {
+      border-radius: 16px !important;
+      width: 100%;
+        /* width: 428px; */
+      /* height: 620px; */
+  }
+  body.template-index .ga-fp-section .gaps2-slide h3 {
+      font-size: 1vw;
+      line-height: 18px;
+      font-weight: 500;
+      text-transform: uppercase;
+  }
+  body.template-index .ga-fp-section .gaps2-slide h3 {
+      position: absolute;
+      bottom: 1.5vw;
+      right: 1.5vw;
+  }
+  body.template-index .gaps2-slide-wr::after {
+    /* content: url(https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Group_26.png?v=1716626244); */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    transform: translateY(56%) scale(0.7);
+    animation: heartbeat 3.5s infinite;
+  }
+
+  @keyframes heartbeat {
+      0%, 20%, 40%, 60%, 80%, 100% {
+          transform: translateY(56%) scale(0.7);
+      }
+      10%, 30%, 50%, 70%, 90% {
+          transform: translateY(56%) scale(0.75);
+      }
+  }
+  body.template-index .ga-popup-card-wr-2 {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: 4;
+      transform: translate(-5vw, 35%);
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 7px 8px 20px #00000038;
+      transition: .9s cubic-bezier(.25,.46,.45,.94), visibility .9s cubic-bezier(.25,.46,.45,.94);
+    /* width: 320px;
+      height: 422px; */
+  }
+  body.template-index .gapc2-video-wr-2 video {
+      width: 100%;
+  }
+  body.template-index .gapc2-title {
+      padding: 3.5% 15%;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-align: center;
+      color: #6e171d;
+      font-size: .75vw;
+  }
+   .custom-width{
+    width: 100%
+    height: 100%;
+  }
+  @media only screen and (min-width: 600px) {
+      body.template-index .ga-fp-section-2 .ga-fp-wrap.is-alt {
+          padding-top: 50px;
+      }
+    body.template-index .ga-fp-wrap .ga-fp-desc h2 {
+          font-size: 36px;
+          font-weight: 800;
+          line-height: 48px;
+          padding: .2rem 0;
+          letter-spacing: 0px;
+          text-align: right;
+
+      }
+        body.template-index .ga-fp-wrap .ga-fp-desc p {
+          padding-top: 0;
+          padding-bottom: 4.8vw;
+          color: #252525;
+          opacity: .8;
+          font-size: 18px;
+          font-weight: 400;
+          line-height: 24.59px;
+          overflow: hidden;
+          display: block;
+        }
+        .flex-btn-right {
+          display: flex;
+          align-items: center;
+          justify-content: right !important;
+      }
+    body.template-index a.ga-alt-button {
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 16.8px;
+          padding: 4px 0 0;
+          min-width: 213px;
+          height: 50px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+      }
+        body.template-index .gapc2-title {
+          padding: 3.5% 15%;
+          text-transform: uppercase;
+          text-align: center;
+          color: #6e171d;
+          font-size: 10.24px;
+          font-weight: 800;
+          line-height: 13.99px;
+          letter-spacing: .3em;
+      }
+  }
+
+  @media (max-width: 900px) {
+        {% for block in section.blocks %}
+      body.template-index .ga-fp-section .gaps2-slide h3 {
+        color: {{block.settings.slide_title_color_mobile}}
+      }
+   {% endfor %}
+
+      body.template-index .ga-fp-section-2 {
+          margin-bottom: 0;
+      }
+        body.template-index .ga-fp-section-2 .ga-fp-wrap.is-alt {
+      padding-top: 7vw;
+  }
+           body.template-index .ga-fp-wrap .ga-fp-left {
+          width: 100%;
+      }
+            body.template-index .ga-fp-wrap .ga-fp-left .ga-fp-desc {
+          padding-top: 13px;
+          text-align: left;
+           align-items: start;
+      }
+           body.template-index .ga-fp-wrap .ga-fp-desc h2 {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 800;
+            line-height: 33px;
+      }
+     body.template-index .ga-fp-wrap-2 .ga-fp-desc p {
+          max-width: 41ch;
+      }
+        body.template-index .ga-fp-wrap-2 .ga-fp-desc p {
+          margin-left: 0;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-desc p {
+          font-size: 14px;
+          line-height: 19.12px;
+          color: #252525;
+          font-weight: 400;
+          opacity: 0.8;
+      }
+        body.template-index a.ga-alt-button, body.template-index button.ga-alt-button {
+          padding: 11px 22px;
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 10.8px;
+          border-radius: 8px;
+          min-width: 13vw;
+          border: 0px;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-right {
+          padding-left: 5vw;
+          width: 100%;
+          padding-top: 30px;
+      }
+        body.template-index .ga-fp-section .gaps2-slide:not(:last-child) {
+          padding-left: 0;
+          padding-right: 3vw;
+      }
+         body.template-index .ga-popup-card-wr-2 {
+          position: static;
+          margin: 54px 5vw;
+          transform: none;
+           /* Width:100%; */
+          /* height: 514.31px; */
+      }
+    body.template-index .gapc2-video-wr-2 {
+      width: 100%;
+  }
+    body.template-index .gaps2-slide-wr::after {
+      display: none;
+    }
+        body.template-index .gapc2-title {
+          font-size: 11px;
+          letter-spacing: 2px;
+          line-height: 15.03px;
+          font-weight: 800;
+      }
+       body.template-index .ga-fp-section .gaps2-slide h3 {
+          font-size: 12px;
+          line-height: 18px;
+          bottom: 8px;
+          left: 8px;
+      }
+    body.template-index .ga-fp-section .gaps2-slide-img{
+          width: 247.26px;
+          height: 358.18px;
+    }
+  }
+    @media (max-width: 1440px) {
+      body.template-index .gapc2-title {
+          padding-inline: 4px;
+      }
+  }
+{% endstyle %}
+
+<!-- Sections/shop-by-occasion.liquid -->
+<section class="ga-fp-section ga-fp-section-2 js-ga-fp-section-2">
+  <div
+    style="background: linear-gradient(180deg, #FFFFFF 50%, {{section.settings.background_color2}} 100%);"
+
+    class="ga-fp-wrap ga-fp-wrap-2 is-alt"
+  >
+    <div class="ga-fp-left">
+      <div class="ga-fp-desc" data-aos="fade-left" data-aos-duration="2000">
+        <h2 style="color: {{ section.settings.title_color }}">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.description }}</p>
+        <div>
+          <div class="ga-alt-btn-wrap flex-btn-right">
+            <a
+              style="background-color: {{ section.settings.button_color }}"
+              class="ga-alt-button"
+              href="{{ section.settings.button_link }}"
+            >
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ga-fp-right">
+      <div class="gaps2-slide-wr js-ga-fp-slider-2" dir="ltr" data-aos="fade-right" data-aos-duration="2000">
+        {% for slide in section.blocks %}
+          <div class="gaps2-slide slick-slide">
+            <a class="gaps2-slide-link" href="{{ slide.settings.link }}">
+              <img src="{{ slide.settings.image | img_url: 'grande' }}" alt="" class="gaps2-slide-img">
+
+              <h3
+                class="slide-title"
+                data-desktop-color="{{ slide.settings.slide_title_color }}"
+                data-mobile-color="{{ slide.settings.slide_title_color_mobile }}"
+              >
+                {{ slide.settings.caption }}
+              </h3>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <a href="{{ section.settings.popup_url }}">
+    <div class="js-slider2-observer-target"></div>
+    <div class="ga-popup-card-wr-2 js-ga-popup-card-wr-2 soft-hidden">
+      <div class="gapc2-video-wr-2 custom-width">
+        <!-- <img src={{ section.settings.video_poster | img_url }} /> -->
+        <video
+          width="100%"
+          height=""
+          poster="{{ section.settings.video_poster | image_url }}"
+          loop
+          muted
+          autoplay
+          playsinline
+        >
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+
+        <button type="button" class="gapc2-play-btn" style="display: none;">
+          <svg width="47" height="48" viewBox="0 0 47 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M23.1055 47.8831C35.8663 47.8831 46.211 37.1641 46.211 23.9416C46.211 10.719 35.8663 0 23.1055 0C10.3447 0 0 10.719 0 23.9416C0 37.1641 10.3447 47.8831 23.1055 47.8831ZM32.1127 23.9417L17.2312 33.2748V14.6085L32.1127 23.9417Z" fill="white" fill-opacity="0.8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="gapc2-text-wr">
+        <div class="gapc2-title">{{ section.settings.video_title }}</div>
+      </div>
+    </div>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Shop by Occasion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by occasion"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#713114"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "From desk to dinner, parties to holidays, we've got your covered"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#713114"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video Poster Image"
+    },
+    {
+      "type": "text",
+      "id": "video_title",
+      "label": "Video Title"
+    },
+     {
+      "type": "url",
+      "id": "popup_url",
+      "label": "Popup URL"
+    }, {
+       "type": "color",
+      "id": "background_color2",
+      "label": "Background Color",
+    },
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image (Size: 414 x 600)"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Work"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+           {
+          "type": "color",
+          "id": "slide_title_color",
+          "label": "Slide Title Color"
+        },
+           {
+          "type": "color",
+          "id": "slide_title_color_mobile",
+          "label": "Slide Title Color Mobile"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Shop by Occasion",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+    $(document).ready(function(){
+      $('.js-ga-fp-slider-2').slick({
+        dots: true,
+        arrow: true,
+        infinite: true,
+        speed: 300,
+        slidesToShow: 1.5,
+        adaptiveHeight: true,
+        // autoplay: true,
+        autoplaySpeed: 2000,
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const section = document.querySelector('.js-ga-fp-section-2');
+      const videoElement = document.querySelector('.gapc2-video-wr-2 video');
+
+      if (videoElement && section) {
+          // Ensure the video is muted for autoplay to work on most browsers
+          videoElement.muted = true;
+
+          // Intersection Observer to autoplay video when in view
+          const observer = new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      videoElement.play();
+                  } else {
+                      videoElement.pause();
+                  }
+              });
+          });
+
+          observer.observe(section);
+      }
+    });
+      document.addEventListener('DOMContentLoaded', function() {
+    const titles = document.querySelectorAll('.slide-title');
+
+    function updateTitleColors() {
+      titles.forEach(title => {
+        const isMobile = window.innerWidth < 900; // Adjust the breakpoint as needed
+        title.style.color = isMobile
+          ? title.getAttribute('data-mobile-color')
+          : title.getAttribute('data-desktop-color');
+      });
+    }
+
+    updateTitleColors(); // Initial call
+    window.addEventListener('resize', updateTitleColors); // Update on resize
+  });
+</script>

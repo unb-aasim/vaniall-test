@@ -1,0 +1,83 @@
+{%- liquid
+  assign title = section.settings.title
+-%}
+
+<div class="ga-sbc-grid-container">
+  <div class="ga-sbc-inner">
+    {% if title != blank %}
+      <h1 class="ga-sbc-title">{{ title }}</h1>
+    {% endif %}
+    <div class="ga-sbc-grid ga-sbc-top-grid">
+      {% for item in section.blocks %}
+        <div class="ga-sbc-grid-item ga-sbc-grid-item{{forloop.index}}">
+          <a href="{{ item.settings.url }}">
+            <picture>
+              {% if item.settings.image_mobile != blank %}
+                <source srcset="{{ item.settings.image_mobile | image_url: width: 250 }}" media="(max-width: 720px)">
+              {% endif %}
+              <img
+                src="{{ item.settings.image | image_url: width: 390 }}"
+                alt=""
+                class="ga-sbc-img ga-sbc-img{{ forloop.index }}"
+                loading="lazy"
+              >
+            </picture>
+          </a>
+          {% if item.settings.title != blank %}
+            <div class="ga-sbc-content">
+              <a href="{{ item.settings.url }}" class="ga-sbc-main-link">{{ item.settings.title }}</a>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Grid Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended size 390px by 390px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image (Mobile)",
+          "info": "Recommended size 250px by 250px"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Caption"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grid Section"
+    }
+  ]
+}
+{% endschema %}

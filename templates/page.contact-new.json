@@ -1,0 +1,208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_2_RBCVPq": {
+      "type": "image-with-text-2",
+      "custom_css": [
+        ".section-banner-alignment h3 {font-size: 36px; line-height: 44px;}",
+        ".section-banner-alignment {padding: 0 80px; max-width: 1520px; margin: 0 auto;}",
+        "@media screen and (max-width: 767px) {.sf-hero .sf-hero__inner {height: auto !important; } .section-banner-alignment h3 {font-size: 28px; line-height: 33px; } .sf-hero .sf-hero__inner .sf-hero__content br {display: block; } .section-banner-alignment .section-para {width: 90%; }}"
+      ],
+      "settings": {
+        "container": "w-full",
+        "hero_size": "adapt",
+        "show_overlay": true,
+        "image": "shopify://shop_images/Contact_us_main.jpg",
+        "bg_position": "center top",
+        "image_link": "",
+        "parallax": false,
+        "content_in_container": false,
+        "content_position": "left middle",
+        "text_alignment": "left",
+        "text_size": "medium",
+        "text_color": "white",
+        "title": "CONTACT US",
+        "subtitle": "",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "sf__btn-primary",
+        "button_size": "",
+        "use_content_above": false,
+        "custom_class": ""
+      }
+    },
+    "store_locations_Yw9AYn": {
+      "type": "store-locations",
+      "blocks": {
+        "store_location_FTXkgJ": {
+          "type": "store_location",
+          "settings": {
+            "store_name": "Ambience Mall",
+            "store_address": "S 210, 2nd Floor, Vasant Kunj,<br> New Delhi - 110070<br> Tel. +91 11 40870028",
+            "store_image": "shopify://shop_images/02-AmbiMall.jpg",
+            "store_link": "https://maps.app.goo.gl/WUimNukz5QswUGAAA"
+          }
+        },
+        "store_location_WVryNz": {
+          "type": "store_location",
+          "settings": {
+            "store_name": "Khan Market",
+            "store_address": "65 B, Ground Floor,<br>\nNew Delhi - 110003<br>\nTel. + 91 11 46540940",
+            "store_image": "shopify://shop_images/03-KhanMarket_c0b9a021-49e7-4e5a-ad18-a60247411eb9.jpg",
+            "store_link": "https://maps.app.goo.gl/1KrUHZBysBiime8eA"
+          }
+        },
+        "store_location_3Rfjqx": {
+          "type": "store_location",
+          "settings": {
+            "store_name": "IREO Grand View High Street",
+            "store_address": "14 A, First Floor, Golf Course<br> Extension Road, Sector 58,<br> Gurugram 122102 <br>Tel. +91 9220768940<br>",
+            "store_image": "shopify://shop_images/Ireo_store.jpg",
+            "store_link": "https://maps.app.goo.gl/FPCxZqdrcSzq1FEA6"
+          }
+        },
+        "store_location_cMkbyg": {
+          "type": "store_location",
+          "disabled": true,
+          "settings": {
+            "store_name": "Ambience Mall",
+            "store_address": "S 210, 2nd Floor, Vasant Kunj, New Delhi - 110070 Tel. +91 11 40870099",
+            "store_image": "shopify://shop_images/506x360.png",
+            "store_link": ""
+          }
+        },
+        "store_location_Y4Fxtn": {
+          "type": "store_location",
+          "settings": {
+            "store_name": "South Point Mall",
+            "store_address": "UG 19, Upper Ground Floor,<br>\nGolf Course Road, Sector 53,<br> Gurugram - 122002<br>\nTel. +91 124 2396457<br>",
+            "store_image": "shopify://shop_images/01-SouthPoint.jpg",
+            "store_link": "https://maps.app.goo.gl/FXutjx42SKwuuNyn6"
+          }
+        },
+        "store_location_PaJYb3": {
+          "type": "store_location",
+          "disabled": true,
+          "settings": {
+            "store_name": "Mall of India",
+            "store_address": "E 354, 2nd Floor,<br>\nSector 18 Noida - 201301<br>\nTel. +91 120 6662400",
+            "store_image": "shopify://shop_images/01-MallOfIndia.jpg",
+            "store_link": "https://maps.app.goo.gl/s1RJoTeUXZWVUyCA7"
+          }
+        }
+      },
+      "block_order": [
+        "store_location_FTXkgJ",
+        "store_location_WVryNz",
+        "store_location_3Rfjqx",
+        "store_location_cMkbyg",
+        "store_location_Y4Fxtn",
+        "store_location_PaJYb3"
+      ],
+      "custom_css": [],
+      "settings": {}
+    },
+    "custom_contact_form_V9MVVA": {
+      "type": "custom-contact-form",
+      "settings": {
+        "heading": "What's on  your mind?",
+        "subhead": "We'd love to hear from you",
+        "form_head": "<p>Send us a message</p>"
+      }
+    },
+    "png_with_text_XcBGmb": {
+      "type": "png-with-text",
+      "settings": {
+        "background_color": "#986c54",
+        "image": "shopify://shop_images/Contact_page_image_copy.jpg",
+        "image_text": "Explore our range of products to earn more points and quickly reach your next loyalty tier.",
+        "image_btn": "Join Now",
+        "image_btn_url": "shopify://pages/reward"
+      }
+    },
+    "custom_insta_section_M4YpPF": {
+      "type": "custom-insta-section",
+      "disabled": true,
+      "settings": {
+        "heading": "THE WORLD OF",
+        "sub_heading": "VANILLA MOON",
+        "insta_image_1": "shopify://shop_images/insta-1.jpg",
+        "insta_image_1_url": "#",
+        "insta_image_2": "shopify://shop_images/insta-2.jpg",
+        "insta_image_2_url": "#",
+        "insta_image_3": "shopify://shop_images/insta-3.jpg",
+        "insta_image_3_url": "#"
+      }
+    },
+    "172534632404d9f664": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_7NxqXg": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_7NxqXg"
+      ],
+      "custom_css": [
+        ".section-my {margin-bottom: 20px;}"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "w-full",
+        "background_color": "",
+        "custom_class": ""
+      }
+    },
+    "custom_insta_text_RzXqNH": {
+      "type": "custom-insta-text",
+      "settings": {
+        "heading": "The world of Vanilla Moon",
+        "sub_heading": "",
+        "follow_text": "Follow us",
+        "url": "https://www.instagram.com/vanillamoonshoes/"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_2_RBCVPq",
+    "store_locations_Yw9AYn",
+    "custom_contact_form_V9MVVA",
+    "png_with_text_XcBGmb",
+    "custom_insta_section_M4YpPF",
+    "172534632404d9f664",
+    "custom_insta_text_RzXqNH"
+  ]
+}

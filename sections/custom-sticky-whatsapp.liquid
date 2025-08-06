@@ -1,0 +1,47 @@
+{% style %}
+  .whatsapp-sticky {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.whatsapp-icon {
+    width: 100%;
+    height: auto;
+}
+{% endstyle %}
+{% if template == 'index' %}
+<div class="sticky-whatsapp">
+    <a href="https://api.whatsapp.com/send?phone={{ section.settings.whatsapp_number }}&text=Hello%20Vanilla%20Moon.%20Can%20you%20please%20assist%20me%3F%20I%20was%20on%20this%20page%20on%20your%20website%20and%20would%20like%20the%20following%20information" class="whatsapp-sticky">
+      {% if section.settings.whatsapp_image %}
+       <img src="{{ section.settings.whatsapp_image | img_url: 'master' }}" alt="{{ section.settings.whatsapp_image }}" class="whatsapp-icon">
+      {% endif %}
+    </a>
+</div>
+  {% endif %}
+
+{% schema %}
+  {
+    "name": "Sticky Whatsapp",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "whatsapp_image",
+        "label": "Add The Whatsapp Image Icon Here"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Add The Whatsapp Number Here"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Sticky Whatsapp"
+      }
+    ]
+  }
+{% endschema %}

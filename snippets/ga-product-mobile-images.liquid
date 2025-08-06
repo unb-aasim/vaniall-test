@@ -1,0 +1,54 @@
+{%- assign ids = '' -%}
+
+{%- assign color_option = product.options_by_name['color'] -%}
+
+{% if color_option %}
+
+  {%- assign position = color_option.position -%}
+  {%- if position == 1 -%}
+    {%- assign option = 'option1' -%}
+  {%- else -%}
+    {%- assign option = 'option2' -%}
+  {%- endif -%}
+  {%- for color in color_option.values -%}
+    {%- assign var = product.variants | where: option, color | first -%}
+    {%- assign ids = ids | append: var.featured_image.id -%}
+    {%- unless forloop.last -%}
+      {%- assign ids = ids | append: ',' -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- assign arr_ids = ids | split: ',' -%}
+  {% for img in product.images %}
+
+    {%- assign id_img = img.id | append: "" -%}
+
+    {%- if arr_ids contains id_img -%}
+      {% for id in arr_ids %}
+        {% if id == id_img %}
+          {% assign id_pos = forloop.index0 %}
+          {% break %} 
+        {% endif %}
+      {% endfor %}
+      {% assign cr = color_option.values[id_pos] %}
+    {%- endif -%}
+    <div class="pimgs-m-img-wr" data-color="{{ cr }}">  
+        <img
+          src="{{img.src | img_url:'720x'}}"
+        >
+    </div>
+  {%- assign cr = '' -%}
+  {% endfor %}
+
+{% else %}
+
+  {% for img in product.images %}
+    
+    <div class="pimgs-m-img-wr">  
+        <img
+          src="{{img.src | img_url:'720x'}}"
+        >
+    </div>
+    
+  {% endfor %}
+
+{% endif %}

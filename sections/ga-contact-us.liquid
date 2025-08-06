@@ -1,0 +1,284 @@
+{{ 'ga-contact.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+.sf__header-main-menu .sf__parent-item {
+padding-bottom: 20px !important;
+}
+
+.sf-menu-logo-bar .ga-header-search > .sf-search-form button, .sf-menu-logo-bar > .sf-options-wrapper__desktop a {
+padding: 0.35em !important;
+}
+
+.sf-footer__block h3{
+font-size:1em !important;
+}
+
+{% endstyle %}
+
+<section class="impactheadimg contacthead">
+  <div class="container">
+    <div class="row pt-5 mb-5 no-gutters align-items-center justify-content-center">
+      <div class="col-12 col-sm-12 col-md-7 col-lg-7 text-center wow fadeInUp" data-wow-delay="0.6s">
+        <h1>Have a question? We have answers!</h1>
+      </div>
+    </div>
+    <div class="row pt-5 blocks">
+      <div class="col-12 col-sm-12 col-md-4 text-center wow fadeInUp" data-wow-delay="0.6s">
+        <article>
+          <a href="faq.php">
+            <aside>
+              <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/faqicon.svg?v=1643629803"
+                  alt="" /></figure>
+              <h6>Frequently asked questions</h6>
+            </aside>
+          </a>
+        </article>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 text-center wow fadeInUp" data-wow-delay="0.7s">
+        <article>
+          <a href="#ourstore">
+            <aside>
+              <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/location.svg?v=1643629803"
+                  alt="" /></figure>
+              <h6>Find a store</h6>
+            </aside>
+          </a>
+        </article>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 text-center wow fadeInUp" data-wow-delay="0.8s">
+        <article>
+          <a href="#getintouchform">
+            <aside>
+              <figure>
+                <img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/mail.svg?v=1643629803" class="mailicon"
+                  alt="" />
+              </figure>
+              <h6>Get in touch</h6>
+            </aside>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="getintouchform" class="formsection wow fadeInUp" data-wow-delay="0.6s">
+  <div class="gridsection">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 col-lg-3">
+          <h3 class="ga-h3">What's on<br> your mind?</h3>
+          <p>WE'D LOVE TO HEAR FROM YOU</p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-7 col-lg-8 offset-md-1 offset-lg-1 contactform">
+          {% form 'contact' %}
+            {% if form.posted_successfully? %}
+              <div style="color: #087f5b; font-size: 14px; margin-bottom: 14px;">Sent successfully!</div>
+            {% endif %}
+            {% if form.errors %}
+              <div style="color: #c92a2a; font-size: 14px; margin-bottom: 14px;"> {{ form.errors | default_errors }}</div>
+            {%  endif %}
+            
+            <div class="row">
+              <div class="col-12 col-sm-12 col-md-6">
+                <label for="fullname">Full Name*</label>
+                <input type="text" class="form-control" name="contact[first_name]" id="fullname" data-validation="required"
+                  data-validation-error-msg="*fields are mandatory" data-validation-error-msg-container="#errmessage"
+                  tabindex="1"  />
+              </div>
+              <div class="col-12 col-sm-12 col-md-6">
+                <label for="emailid">Email address*</label>
+                <input type="email" class="form-control" name="contact[email]" id="email"  data-validation="required"
+                  data-validation-error-msg="*fields are mandatory" data-validation-error-msg-container="#errmessage"
+                  tabindex="2" />
+              </div>
+              <div class="col-12 col-sm-12 col-md-12">
+                <label for="exampleInputEmail3">Subject</label>
+                <select id="exampleInputEmail3" name="contact[request_type]" class="custom-select" required>
+                  <option value="General Inquiries">General Inquiries</option>
+                  <option value="Special request">Special request</option>
+                  <option value="Support">Support</option>
+                  <option value="Press">Press</option>
+                                    <option value="Press">Return</option>
+                  <option value="Press">Exchange</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-12 col-md-12">
+                <label for="Message">Your Message</label>
+                <textarea class="form-control" id="message" name="contact[body]" rows="6" ></textarea>
+              </div>
+            </div>
+
+            <div class="row contactbtn pt-5">
+              <div class="col-6 col-sm-6 col-md-6">
+                <button type="submit" id="btnsubmit" value="Create" class="btn btn-dark">
+                  Submit
+                </button>
+              </div>
+              <div class="col-6 col-sm-6 col-md-6 text-right">
+                <div id="errmessage"></div>
+              </div>
+            </div>
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ourstore" id="ourstore">
+  <div class="bgcolorhedhover"></div>
+  <div class="container">
+    <div class="row pt-5 pb-5 no-gutters align-items-center justify-content-center">
+      <div class="col-12 col-sm-12 col-md-7 col-lg-7 text-center wow fadeInUp" data-wow-delay="0.6s">
+        <h3>OUR stores</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="store">
+  <div class="container">
+    <div class="row blocks ga-c-blocks">
+      <div class="col-12 col-sm-12 col-md-4 wow fadeInUp" data-wow-delay="0.6s">
+        <article>
+          <aside>
+            <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/ambience-mall.jpg?v=1717825494"
+                alt="" /></figure>
+            <h6>AMBIENCE MALL</h6>
+            <p>S 210, 2nd Floor, Vasant Kunj,<br> New Delhi - 110070<br>
+Tel. +91 11 40870099
+            </p>
+          </aside>
+        </article>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 wow fadeInUp" data-wow-delay="0.6s">
+        <article>
+          <aside>
+            <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/IMG-20240309-WA0039.jpg?v=1713434943"
+                alt="" /></figure>
+            <h6>KHAN MARKET</h6>
+            <p>
+              65 B, Ground Floor,<br />
+              New Delhi - 110003<br />
+              Tel. + 91 11 46540940
+            </p>
+          </aside>
+        </article>
+      </div>
+      <!-- <div class="col-12 col-sm-12 col-md-4 wow fadeInUp" data-wow-delay="0.6s">
+        <article>
+          <aside>
+            <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Emporio-2.jpg?v=1671786225"
+                alt="" /></figure>
+            <h6>EMPORIO</h6>
+            <p>
+              3rd Floor, DLF Emporio, Vasant Kunj New Delhi - 110070<br />
+              Tel. +91 11 46060941
+            </p>
+          </aside>
+        </article>
+      </div> -->
+      <div class="col-12 col-sm-12 col-md-4 wow fadeInUp" data-wow-delay="0.7s">
+        <article>
+          <aside>
+            <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Mall_of_India.jpg?v=1671786225" alt="" />
+            </figure>
+            <h6>MALL OF INDIA</h6>
+            <p>
+              E 354, 2nd Floor, <br>Sector 18 Noida - 201301<br />
+              Tel. +91 120 6662400
+            </p>
+          </aside>
+        </article>
+      </div>
+      <div class="col-12 col-sm-12 col-md-4 wow fadeInUp" data-wow-delay="0.8s">
+        <article>
+          <aside>
+            <figure><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/South_Point_3fb5a6ec-315d-4fba-8bd1-8efdb080313b.jpg?v=1709790053" alt="" />
+            </figure>
+            <h6>SOUTH POINT MALL</h6>
+            <p>
+           UG 19, Upper Ground Floor, <br>
+Golf Course Road, Sector 53, Gurugram - 122002 <br>
+Tel. +91 124 2396457
+            </p>
+          </aside>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter followus mt-5">
+  <div class="gridsection">
+    <div class="container">
+      <div class="row no-gutters">
+        <div class="col-12 col-sm-12 col-md-3 wow fadeInUp" data-wow-delay="0.6s">
+          <h3>Follow us on social media</h3>
+          <h6>We’ll keep you posted</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-7 offset-md-2 wow fadeInUp" data-wow-delay="0.8s">
+          <div class="form-row">
+            <div class="col-12 col-sm-12 col-md-6 text-center">
+              <div class="socialpnl">
+                <a href="https://www.facebook.com/VanillaMoonIndia" target="_blank">
+                  <figure>
+                    <svg version="1.1" id="insta" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="100%" height="100%"
+                      viewBox="0 0 430.113 430.114" xml:space="preserve">
+                      <g>
+                        <path id="Facebook1"
+                          d="M158.081,83.3c0,10.839,0,59.218,0,59.218h-43.385v72.412h43.385v215.183h89.122V214.936h59.805
+      c0,0,5.601-34.721,8.316-72.685c-7.784,0-67.784,0-67.784,0s0-42.127,0-49.511c0-7.4,9.717-17.354,19.321-17.354
+      c9.586,0,29.818,0,48.557,0c0-9.859,0-43.924,0-75.385c-25.016,0-53.476,0-66.021,0C155.878-0.004,158.081,72.48,158.081,83.3z"></path>
+                      </g>
+                    </svg>
+                  </figure>
+                  <h6>facebook.com/vanillamoonindia</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 text-center">
+              <div class="socialpnl">
+                <a href="https://www.instagram.com/vanillamoonshoes/" target="_blank">
+                  <figure>
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                      x="0px" y="0px" width="100%" height="100%" viewBox="0 0 169.063 169.063" xml:space="preserve">
+                      <g>
+                        <path d="M122.406,0H46.654C20.929,0,0,20.93,0,46.655v75.752c0,25.726,20.929,46.655,46.654,46.655h75.752
+      c25.727,0,46.656-20.93,46.656-46.655V46.655C169.063,20.93,148.133,0,122.406,0z M154.063,122.407
+      c0,17.455-14.201,31.655-31.656,31.655H46.654C29.2,154.063,15,139.862,15,122.407V46.655C15,29.201,29.2,15,46.654,15h75.752
+      c17.455,0,31.656,14.201,31.656,31.655V122.407z"></path>
+                        <path d="M84.531,40.97c-24.021,0-43.563,19.542-43.563,43.563c0,24.02,19.542,43.561,43.563,43.561s43.563-19.541,43.563-43.561
+      C128.094,60.512,108.552,40.97,84.531,40.97z M84.531,113.093c-15.749,0-28.563-12.812-28.563-28.561
+      c0-15.75,12.813-28.563,28.563-28.563s28.563,12.813,28.563,28.563C113.094,100.281,100.28,113.093,84.531,113.093z">
+                        </path>
+                        <path d="M129.921,28.251c-2.89,0-5.729,1.17-7.77,3.22c-2.051,2.04-3.23,4.88-3.23,7.78c0,2.891,1.18,5.73,3.23,7.78
+      c2.04,2.04,4.88,3.22,7.77,3.22c2.9,0,5.73-1.18,7.78-3.22c2.05-2.05,3.22-4.89,3.22-7.78c0-2.9-1.17-5.74-3.22-7.78
+      C135.661,29.421,132.821,28.251,129.921,28.251z"></path>
+                      </g>
+                    </svg>
+                  </figure>
+                  <h6>vanillamoonshoes</h6>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="large-block-background largeback_right wow fadeInUp" data-wow-delay="0.9s"></span>
+    </div>
+  </div>
+</section>
+<style>
+  .row.blocks.ga-c-blocks img {
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    object-position: center;
+}
+  .ga-c-blocks .col-md-4{margin-bottom:3%}
+  h3.ga-h3 {
+    font-family: 'Arapey';
+  }
+</style>

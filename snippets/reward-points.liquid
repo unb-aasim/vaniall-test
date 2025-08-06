@@ -1,0 +1,22 @@
+{% style %}
+  .reward-points {
+    padding: 0px 15px;
+  }
+  .reward-points span {
+    font-size: 25px;
+}
+  .sweettooth-points-balance {
+    font-size: 20px;
+    color: #fecc65;
+    font-weight: 800;
+    
+  }
+{% endstyle %}
+
+<div class="container flex">
+  <div class="reward-points">
+         {% if customer %}
+           <span>Your Balance Points:</span>&nbsp;&nbsp;&nbsp;<span class="sweettooth-points-balance"></span>
+             {% endif %}
+   </div>
+</div>

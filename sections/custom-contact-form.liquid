@@ -1,0 +1,219 @@
+<style>
+  .page-alignment {
+     background-color: #f3f1eb;
+     width: 100%;
+  }
+
+  .contact-section {
+  display: flex;
+  margin: auto;
+  width: 100%;
+  justify-content: space-evenly;
+  padding: 50px 0px;
+  max-width: 1450px;
+}
+.dropdown-contact select {
+  margin-bottom: 31px;
+  border: 1px solid rgba(125, 125, 125, 0.3);
+  opacity: 1 !important;
+  color: #b2b2b2;
+  border-radius: 0 !important;
+}
+
+    .row {
+        display: flex;
+        width: 100%;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-row {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .form-container form input {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0 31px 0;
+        border: 1px solid rgba(125, 125, 125, 0.3);
+        /* border-radius: 4px; */
+        box-sizing: border-box;
+    }
+    form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        /* border-radius: 4px; */
+        box-sizing: border-box;
+        margin-top: 5px;
+    }
+
+    .form-row input {
+        width: 48%;
+    }
+
+    .join-btn {
+       padding: 13px 20px;
+    background-color: #614730;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 28%;
+    }
+
+    join-btn:hover {
+        background-color: #4a3323;
+    }
+
+    .recaptcha-notice {
+        font-size: 12px;
+    color: #525252;
+    line-height: 21.6px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-weight: 400;
+    }
+
+    .form-container {
+        width: 750px;
+      flex: 0 0 55%;
+      padding: 20px;
+    }
+    .column{
+      gap:30px;
+    }
+  .cf-left {
+    padding: 20px;
+    flex: 0 0 35%;
+  }
+  .cf-left h1 {
+  margin-bottom: 15px;
+    color: #333333;
+    line-height: 44px;
+}
+  .cf-left p {
+    color: #333333;
+    line-height: 21.6px;
+}
+.form-container h2 {
+     color: #525252
+}
+.form-container .contact-form .grid {
+  gap: 41px !important;
+}
+  @media screen and (max-width: 768px) {
+  .contact-section {
+    display: block;
+  }
+    .dropdown-contact select {
+  margin-bottom: 15px;
+}
+     .form-container form input {
+        margin: 5px 0 15px 0;
+    }
+  .form-container {
+    width: 100%;
+    padding: 20px;
+  }
+    .join-btn {
+      width: 100%;
+    }
+}
+  #exampleInputEmail3 {
+    background-color: #fff !important;
+  }
+   @media screen and (max-width: 641px) {
+       .form-container .contact-form .grid {
+    gap: 0px !important;
+  }
+   }
+</style>
+
+ <div class="page-alignment">
+   <div class="contact-section">
+<div class="cf-left">
+      <h1 style="width: 230px; font-size: 36px; font-weight: 800;">{{ section.settings.heading }}</h1>
+      <p style="font-size: 18px; margin-top: 15px; font-weight:400;">{{ section.settings.subhead }}</p>
+</div>
+<div class="form-container">
+    <h2 style="font-size: 16px; font-weight: 900;  margin-bottom: 10px; line-height: 28.8px;">{{ section.settings.form_head }}</h2>
+     {%- form 'contact' -%}
+          {%- capture success_message -%}
+            {{ 'contact.form.post_success' | t }}
+          {%- endcapture -%}
+          {% render 'form__success', form: form, success_message: success_message %}
+          {% render 'form__error', form: form %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 column">
+            <div class="w-full">
+              <input type="text" class="w-full align-middle" name="contact[name]" value="{% if form[name] %}{{ form[name] }}{% elsif customer %}{{ customer.name }}{% endif %}" id="inputName" placeholder="{{ 'contact.form.name' | t }}">
+            </div>
+            <div class="w-full">
+              <input type="email" class="w-full align-middle" name="contact[email]" required autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" id="inputEmail" placeholder="{{ 'contact.form.email' | t }}">
+            </div>
+            
+          </div>
+           <!-- <div class="w-full col-span-2">
+              <input type="tel" class="w-full align-middle" name="contact[phone]" autocorrect="off" autocapitalize="off" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" id="inputPhone" placeholder="{{ 'contact.form.phone' | t }}">
+          </div> -->
+          <div class="w-full dropdown-contact">
+              <select id="exampleInputEmail3" name="subject" class="w-full align-middle border border-gray-300 rounded-md p-2">
+                <option value="General Inquiries">General Inquiries</option>
+                <option value="Special request">Special request</option>
+                <option value="Support">Support</option>
+                <option value="Press">Press</option>
+                <option value="Return">Return</option>
+                <option value="Exchange">Exchange</option>
+              </select>
+          </div>
+          <div class="grid mb-[20px]">
+            <div class="w-full">
+              <textarea class="w-full align-middle" name="contact[body]" rows="8" required placeholder="{{ 'contact.form.message' | t }}" id="textareaMessage">{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+            </div>
+          </div>
+          <!-- <div class="flex items-start mb-[30px]">
+            <input type="checkbox" class="flex-none w-[14px] h-[14px]" name="contact[saveInfo]" id="save-info">
+            <label for="save-info" class="ml-[12px] mt-[-4px]">{{ 'contact.form.save_infor_message' | t }}</label>
+          </div> -->
+         <p class="recaptcha-notice">
+            This page is protected by reCAPTCHA and the Google privacy policy and terms of use apply.</p>
+          <button type="submit" class="join-btn">JOIN NOW</button>
+        {%- endform -%} 
+</div>
+</div>
+ </div>
+
+
+{% schema %}
+  {
+    "name": "Custom Contact Form",
+    "settings": [
+      
+          {
+        	"type": "text",
+            "id": "heading",
+           "label": "Add the heading here"
+      },
+       {
+        	"type": "text",
+            "id": "subhead",
+           "label": "Add the sub heading here"
+      },
+       {
+        	"type": "richtext",
+            "id": "form_head",
+           "label": "Add the form heading here"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom Contact Form"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,177 @@
+{%- assign values_limit = settings.pcard_limit_values_number -%}
+{%- assign rest_values = 0 -%}
+
+{%- if values_limit == 0 or is_product_card != true -%}
+  {%- assign values_limit = 99 -%}
+{%- elsif option.values.size > values_limit -%}
+  {%- assign rest_values = option.values.size | minus: values_limit -%}
+{%- endif -%}
+
+{%- case design -%}
+  {%- when 'dropdown' -%}
+    <div class="inline-flex flex-wrap">
+      <label for="{{ option.name }} {{ option.position }}"></label>
+      <div class="sf__select-bordered">
+        <select
+          {% comment %}id="{{ option.name }} {{ option.position }}"{% endcomment %}
+          class="sf-product-variant-option-dropdown h-11 border border-color-border rounded w-full pl-4 pr-10 cursor-pointer"
+        >
+          {% for value in option.values %}
+            <option
+              {% if option.selected_value == value %}selected{% endif %}
+              class="product-option-item"
+              data-option-position="{{ option.position }}"
+              data-value="{{- value | escape -}}"
+            >
+              {{- value -}}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  {% when 'image' %}
+    <div class="inline-flex flex-wrap">
+      {% for value in option.values %}
+        {%- if forloop.index0 < values_limit -%}
+          <div
+            {% if option.selected_value == value %}data-selected="true"{% endif %}
+            class="product-option-item border border-color-border w-16 h-16 flex items-center justify-center mr-2 mb-2 cursor-pointer"
+            data-option-position="{{ option.position }}"
+            data-option-type="image"
+            data-value="{{- value | escape -}}"
+          >
+            {{- value -}}
+          </div>
+        {%- endif -%}
+      {% endfor %}
+      {% render 'product-option-rest-values',
+        class: 'sf-po__option-button',
+        product_handle: product_handle,
+        rest_values: rest_values
+      %}
+    </div>
+  {% when 'color' %}
+    <div class="inline-flex flex-wrap">
+      {% for value in option.values %}
+      {%- assign ga_option_avail = false -%}
+        {%- for variant in product.variants -%}
+          {%- if variant.available  -%}
+            {%- if variant.title contains value -%}
+      			{%- assign ga_option_avail = true -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if forloop.index0 < values_limit -%}
+          <div class="sf__tooltip-item sf__tooltip-top">
+            <div class="sf__variant-swatch flex justify-center items-center">
+              <div
+                {% if option.selected_value == value %}data-selected="true"{% endif %}
+                class="product-option-item flex items-center justify-center cursor-pointer text-white {% unless ga_option_avail %}ga-soldout-opt{% endunless %}"
+                data-option-position="{{ option.position }}"
+                data-option-type="color"
+                data-value="{{- value | escape -}}"
+              >
+                {{- value -}}
+              </div>
+            </div>
+            <span class="sf__tooltip-content capitalize">{{- value -}}</span>
+            <script>
+              
+              if(window.hasOwnProperty('ga_pc_colorBtn_imgData')){
+                ga_pc_colorBtn_imgData['{{product.id}}'] = {
+                    {%- for color in product.options_by_name['color'].values -%}
+                            {%- assign loop_control = false -%}
+
+                            {%- for variant in product.variants -%}
+                              {%- if loop_control -%}
+                                {%- if variant.title contains color and variant.image.id != empty -%}
+                                  {%- assign id = variant.image.id -%}
+                                  {%- for image in product.images -%}
+                                    {%- if image.id == id -%}
+                                      "{{color}} hover" : "{{ image | img_url:'500x' }}",
+                                      {%- break -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                {%- endif -%}
+                                {%- break -%}
+                              {%- endif -%}
+                              {%- if variant.title contains color and variant.image.id != empty -%}
+                                  {%- assign id = variant.image.id -%}
+                                  {%- for image in product.images -%}
+                                    {%- if image.id == id -%}
+                                      "{{ color }}":"{{ image | img_url:'500x' }}",
+                                      {%- assign loop_control = true -%}
+                                      {%- break -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                              {%- endif -%}
+                            {%- endfor -%}
+
+                          {%- endfor -%}
+
+                          {%- for image in product.images -%}
+                            {%- if forloop.index == 1 -%}
+                              "default" : "{{ image | img_url:'500x' }}",
+                              {%- continue -%}
+                            {%- endif -%}
+                            {%- if forloop.index == 2 -%}
+                              "default hover" : "{{ image | img_url:'500x' }}",
+                              {%- break -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                };
+              }
+              
+            </script>
+          </div>
+        {%- endif -%}
+      {% endfor %}
+      {% render 'product-option-rest-values',
+        class: 'color-design',
+        product_handle: product_handle,
+        rest_values: rest_values
+      %}
+    </div>
+  {% when 'button' %}
+    <div class="inline-flex flex-wrap{% if is_size %} mr-4{% endif %}">
+      {% for value in option.values %}
+        {%- if forloop.index0 < values_limit -%}
+          <div
+            {% if option.selected_value == value %}data-selected="true"{% endif %}
+            class="kl product-option-item sf-po__option-button"
+            data-option-position="{{ option.position }}"
+            data-option-type="{{ design }}"
+            data-value="{{- value | escape -}}"
+          >
+            {{- value -}}
+          </div>
+        {%- endif -%}
+      {% endfor %}
+      {% render 'product-option-rest-values',
+        class: 'sf-po__option-button',
+        product_handle: product_handle,
+        rest_values: rest_values
+      %}
+    </div>
+  {%- else -%}
+    <div class="inline-flex flex-wrap{% if is_size %} mr-4{% endif %}" style="margin: 0 -5px;">
+      {% for value in option.values %}
+        {%- if forloop.index0 < values_limit -%}
+          <div
+            {% if option.selected_value == value %}data-selected="true"{% endif %}
+            class="kk product-option-item sf-po__option-button rounded"
+            data-option-position="{{ option.position }}"
+            data-option-type="default"
+            data-value="{{- value | escape -}}"
+          >
+            {{- value -}}
+          </div>
+        {%- endif -%}
+      {% endfor %}
+      {% render 'product-option-rest-values',
+        class: 'sf-po__option-button default-design',
+        product_handle: product_handle,
+        rest_values: rest_values
+      %}
+    </div>
+{%- endcase -%}

@@ -1,0 +1,130 @@
+{% assign gCollection = collections['gift-cards'] %}
+  <div class="ga-gc-container">
+    <div class="ga-gc-inner container">
+      <div class="ga-gc-left-content-wrapper">
+        <div class="ga-gc-title">
+          <h1>Gift Cards</h1>
+        </div>
+        <div class="ga-gc-content">
+          <p>Select your design and the denomination amount, fill in the required details, add to your cart and proceed with your order.</p>
+          <p>Your gift card will be emailed to the recipient and is valid for 4 month's from the date of purchase.</p>
+        </div>
+      </div>
+      {% if gCollection != blank %}
+        <div class="ga-gc-right-content-wrapper">
+          {% for product in gCollection.products %}
+          	<div class="ga-ga-product">
+              <div class="ga-gc-img-wrapper">
+                <a href="{{shop.url}}{{product.url}}"><img src="{{ product.featured_image | img_url:'1000x' }}" alt="" class="ga-gc-img"></a>
+              </div>
+              <div class="ga-gc-select-wrapper">
+                <a href="{{shop.url}}{{product.url}}" class="ga-gc-select-btn">select</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+<style>
+  
+  .ga-gc-container {
+    margin-top: 115px;
+    margin-bottom:103px;
+}
+
+.ga-gc-title>h1 {
+    font-family: 'Arapey', serif;
+    color: #040506;
+    font-size: 2.3125rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.ga-gc-content>p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #4a4a4a;
+    letter-spacing: 0.28px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.ga-gc-left-content-wrapper {
+    width: 33.333%;
+    padding-right: 87px;
+}
+
+.ga-gc-inner {
+    display: flex;
+}
+
+.ga-gc-right-content-wrapper {
+    width: 66.666%;
+    padding-left: 15px;
+    display: flex;
+}
+
+.ga-ga-product {
+    padding: 0 15px;
+    margin-bottom: 30px;
+    width: 50%;
+}
+
+.ga-gc-img {
+    width: 100%;
+}
+
+.ga-gc-img-wrapper {
+    margin-bottom: 10px;
+}
+
+.ga-gc-select-btn {
+    text-decoration: none;
+    border: 1px solid #040506;
+    border-radius: 5px;
+    opacity: 0.66;
+    padding: 2px 9px;
+    color: #040506;
+    font-size: 11px;
+    display: inline-block;
+    text-align: center;
+}
+  
+  
+/*  responsiveness  */
+  
+  @media (max-width:576px){
+
+    .ga-gc-inner {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .ga-gc-left-content-wrapper {
+        width: 100%;
+        padding: 0;
+    }
+    
+    .ga-gc-title>h1 {
+        font-size: 20px;
+    }
+    
+    .ga-gc-right-content-wrapper {
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+    }
+    
+    .ga-ga-product {
+        padding: 0;
+        width: 100%;
+    }
+    
+}
+  
+/*  end responsiveness  */
+  
+</style>
+

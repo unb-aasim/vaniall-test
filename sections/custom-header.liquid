@@ -1,0 +1,1711 @@
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+<script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+
+<style>
+  .hide-menu {
+    display: none;
+  }
+  .menu-background {
+    /* display: none; */
+    /* width: 100%; */
+    height: 300px;
+    background-color: #f9f7f1;
+    position: absolute;
+    /* top: 100%; */
+  }
+  .header-logo {
+    flex: 0 0 50%;
+  }
+  @media (min-width: 1200px){
+    .header-logo {
+    flex: 0 0 10%;
+  }
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+   .submenu::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 35px;
+  width: 20%;
+  border-top: 3px solid #614730; /* Adjust the color and thickness as needed */
+}
+
+  .submenu {
+    display: none !important; /* Hide submenu by default */
+    position: absolute;
+    top: 102%;
+    left: -35px;
+    background-color: #fff !important; /* Override background color */
+    padding: 50px 20px 23px 20px;
+    margin: 0 !important; /* Reset margin */
+    list-style: none !important; /* Remove default list styles */
+    min-width: 150px !important; /* Set minimum width */
+    z-index: 1000 !important; /* Ensure submenu appears above other elements */
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 1px 0;
+  }
+
+  .submenu li {
+    margin: 0 !important; /* Reset margin */
+  }
+
+  .submenu li a {
+    padding: 0.3rem 1rem !important; /* Set padding */
+    display: block !important; /* Ensure block display */
+    color: #6e171d !important; /* Set text color */
+    text-decoration: none !important; /* Remove underline */
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 27px;
+    letter-spacing: 1px;
+    text-wrap: nowrap;
+  }
+
+  
+  .menu-item {
+    position: relative; /* Ensure submenu is positioned relative to the parent */
+    /* color: #614730; */
+    /* font-weight: 500; */
+    /* text-transform: uppercase; */
+    padding: 25px 44px 25px 0;
+    /* font-size: 15px; */
+  }
+
+  .menu-item .menu-item-anchor{
+    color: {{section.settings.menu_items_color}};
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 15px;
+  }
+
+  
+   {% if template contains 'index' or template contains 'reward-details' %}
+
+     .menu-item {
+    position: relative; 
+    /* color: #614730; */
+    /* font-weight: 500; */
+    /* text-transform: uppercase; */
+     }
+     /* .site-header .menu-item a{
+  color: #614730;
+}
+  
+
+ .site-header .sf-menu-button svg path {
+  stroke: #614730 !important; 
+ } */
+
+     .site-header svg .st0 {
+  fill: #614730 !important;
+}
+  {% endif %}
+  
+.menu-background:after {
+    content: "";
+    display: none;
+    width: 10000px;
+    height: 100%;
+    background: #F9F7F1;
+    position: absolute;
+    left: -3000px;
+    top: 25px;
+    right: 0;
+    z-index: 0;
+  border-top: 1px solid rgba(97, 71, 48, 0.3);
+} 
+ .menu-item:hover .submenu,
+.menu-item:hover .menu-background:after
+/* .menu-item:hover ~ .submenu-hide-element */
+  {
+  display: block !important;
+}
+
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    z-index: 90;
+    position: absolute;
+    width: 100%;
+    background: #F9F7F1;
+  }
+
+  {% if template contains 'index' or template contains 'reward-details' %}
+
+    .site-header {
+       display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    z-index: 90;
+    position: absolute;
+    width: 100%;
+    background: transparent;
+  }
+
+.header-logo svg .cls-1,
+ .header-logo svg .cls-2 {
+  fill: #ffffff;
+}
+    .menu-item .menu-item-anchor{
+    color: white;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 15px;
+  }
+
+ .site-header.hovered-bg .header-logo svg .cls-1 {
+  fill: #816650; 
+}
+
+ .site-header.hovered-bg .header-logo svg .cls-2 {
+  fill: #e0b07e; 
+}
+.site-header .header-logo svg .cls-1 {
+  fill: white; 
+}
+
+ .site-header .header-logo svg .cls-2 {
+  fill: white; 
+}
+ .site-header {
+  transition: background-color 0.3s; 
+}
+
+ .site-header.hovered-bg {
+  background-color: #F9F7F1;
+}
+
+.site-header .menu-item .menu-item-anchor {
+  color: #614730 !important;
+}
+
+ .site-header:hover .menu-item .menu-item-anchor {
+  color: #614730 !important;
+}
+.site-header .menu-open path{
+  stroke:white !important;
+}
+.site-header .menu-open path{
+  stroke:#614730 !important;
+}
+.site-header:hover .menu-open path{
+  stroke:#614730 !important;
+}
+
+.site-header svg .st0 {
+  fill: white !important;
+}
+ 
+.site-header svg .st0 {
+  fill: #614730 !important;
+}
+ .site-header:hover svg .st0 {
+  fill: #614730 !important;
+}
+
+ .site-header .sf-menu-button svg path {
+  stroke: #614730 !important; 
+ }
+ .site-header:hover .sf-menu-button svg path {
+  stroke: #614730 !important; 
+ }
+
+  {% endif %}
+  
+
+  .header-logo img {
+    height: 40px;
+  }
+
+  .header-nav ul {
+    list-style: none;
+    display: flex;
+  }
+
+  /* .header-nav li {
+    margin: 0 10px;
+  } */
+
+  .header-icons {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-icon {
+    margin-left: 10px;
+    position: relative;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+  }
+
+  /* .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
+    z-index: 1000;
+    overflow-y: auto; /* Enable scrolling if content exceeds viewport */
+    padding: 20px; /* Add padding for content */
+    box-sizing: border-box; /* Include padding in height calculation */
+    transform: translateY(-100%); /* Move menu off-screen initially */
+    transition: transform 0.3s ease; /* Smooth transition for opening/closing */
+  }
+ */
+  /* .mobile-menu.active {
+    transform: translateY(0); /* Move menu into view when active */
+  } */
+
+  .mobile-menu nav {
+    display: block; /* Ensure nav is visible */
+    margin-top: 20px; /* Add spacing from top */
+  }
+
+  .mobile-nav ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .mobile-nav li {
+    margin: 10px 0;
+  }
+
+  .header-menu-toggle {
+    display: none;
+  }
+
+  .mobile-serach-popup-text {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .svg-logo svg {
+      width: 101.29px !important;
+      height: 30px !important;
+    }
+    .mobile-menu-size {
+      width: 20.12px;
+      height: 13.42px;
+    }
+
+  /* Reordering items for mobile */
+  /* .mb-all-list li[data-index="5"] {
+    order: -1;
+  } */
+
+  /* .menu-item[data-index="4"] {
+    order: 2;
+  }
+
+  .menu-item[data-index="3"] {
+    order: 3;
+  }
+
+  .menu-item[data-index="2"] {
+    order: 4;
+  }
+
+  .menu-item[data-index="5"] {
+    order: 5;
+  } */
+
+    .mobile-menu {
+      display: block;
+    }
+    .logo, .searchbar-icons {
+      display: none !important;
+    }
+    .searchbar {
+    flex: 0 0 100%
+  }
+    .popup-searchbar {
+      display: block !important;
+    }
+    .mobile-serach-popup-text {
+    display: block !important;
+      font-size: font-size: 15px !important;
+      font-weight: 500;
+  }
+    
+
+
+    .mobile-nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .mobile-nav li {
+      margin: 10px 0;
+    }
+  }
+  @media screen and (max-width: 1200px) {
+      .header-menu-toggle {
+      display: inline-block;
+      cursor: pointer; /* Add cursor style for better UX */
+    }
+     .header-nav {
+      display: none;
+    }
+     .svg-logo svg {
+      width: 173.09px;
+      height: 49.84px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .popuphide, .popup-content {
+  display: none !important;
+}
+  }
+.popuphide {
+  display: block;
+}
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background: rgba(0, 0, 0, 0.5); */
+    justify-content: center;
+    align-items: flex-start;
+   z-index: 10000;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.popup {
+    opacity: 1;
+    transform: scale(1);
+}
+  
+.popup-content {
+    background: #f6eddd;
+    /* padding: 20px; */
+    border-radius: 10px;
+    width: 98%;
+    /* max-width: 1200px; */
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    position: relative;
+    margin-top: 7.5rem;
+    height: 80%;
+}
+
+.popup-image .popup-banner-image {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+    border-radius: 14.21px;
+}
+
+.popup-menu nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.popup-menu nav ul li {
+    margin: 10px 0;
+}
+
+.popup-menu nav ul li a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+}
+
+.close-button {
+    position: absolute;
+    top: 9%;
+    right: 8%;
+    font-size: 16px;
+    cursor: pointer;
+    color: #6e171d;
+    font-weight: 500;
+  line-height: 27.2px;
+}
+
+  .close-button svg{
+    width: 35px;
+    height: 35px;
+  }
+
+
+  .popup-overlay{
+    content= "";
+     position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    background: rgba(0,0,0,0.7);
+    transition-duration: .6s;
+
+    
+  }
+
+  
+
+  /* .close-button::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background-color: #6E171D;
+    border-radius: 50%;
+    margin: 3px 12px;
+} */
+
+  .popup-menu-1, .popup-menu-2 {
+    padding: 0 30px
+  }
+  .popup-menu-1 ul li a {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 56px;
+    color: #333333;
+  }
+  .popup-menu-2 ul li a {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #333333;
+  }
+  .search-container input::placeholder {
+    color: #333333 !important;
+    opacity: 0.5 !important;
+    font-size: 12px;
+    font-weight: 400;
+    line-height; 27px;
+  }
+  .head {
+    margin: 30px 0 34px;
+    color: #6e171d;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 27.2px;
+    text-transform: uppercase;
+  }
+  .pop-btn {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 25.5px;
+    text-transform: uppercase;
+    border: 1px solid #6e171d;
+    color: #6e171d;
+    padding: 7px 22px 5px 22px;
+    border-radius: 20px;
+  }
+  .popup-menu-2 {
+     margin: 30px 0;
+    flex: 0 0 45%
+  }
+  .popup-menu-1 {
+    flex: 0 0 50%
+  }
+   .popup-menu-2 ul{
+     margin: 51px 20px 20px;
+  }
+  .additional-link {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    line-height: 23.8px;
+    text-transform: uppercase;
+    color: #333333; 
+    display: block;
+  }
+   .search-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 3px !important;
+            font-size: 10px;
+            border: none !important;
+            border-bottom: 1px solid #000 !important; /* Only border-bottom */
+           background-color: unset !important;
+            outline: none;
+          border-radius: 0 !important;
+         text-transform: uppercase;
+        }
+
+        .search-input:focus {
+            border-bottom-color: #007BFF; /* Change color on focus */
+        }
+
+/* .sf-menu-button svg {
+    transition: all 0.3s ease;
+} */
+
+.menu-close {
+    display: none;
+}
+.closebtn {
+ font-size: 35px;
+    color: #6E171D;
+    font-weight: 100;
+}
+
+  .submenu-hide-element {
+    display: none;
+    gap: 20px;
+    position: absolute;
+    left: 0;
+    top: 465%;
+    z-index: 999999999;
+    width: 100%;
+    border-top: 1px solid #000;
+  }
+  .submenu-hide-element-alignment {
+    display: flex;
+    height: 40px;
+    gap: 20px;
+    padding: 13px 15px;
+  }
+  .submenu-hide-element a{
+       color: #6E171D;
+       font-weight: 400;
+       text-transform: uppercase;
+      cursor: pointer;
+        height: auto;
+  }
+
+  @media screen and (max-width: 1241px) {
+    .submenu-hide-element {
+    left: 24px;
+    top: 380%;
+  }
+  }
+
+  /* ----------------------------------------------------- mobile navigation css------------------------------------------------------------------- */
+
+  /* Mobile menu container */
+.mobile-menu {
+  display: none;
+  padding: 20px 52px 20px 20px;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f3f1ec;
+  z-index: 100 !important;
+  overflow-y: auto; /* To ensure scrolling if content overflows */
+  background-image: url('https://vanillamoon.in/cdn/shop/files/Group_13.png?v=1714622838');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: bottom;
+}
+
+/* Mobile navigation */
+.mobile-nav {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Menu list */
+.mb-all-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+
+/* Dropdown button styling */
+.dropdown-btn {
+  display: block;
+  padding: 10px 0;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  margin-bottom: 2px;
+  position: relative;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(32, 28, 27, 0.7);
+}
+
+/* Arrow styling */
+.dropdown-btn .arrow {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Dropdown content */
+.dropdown-content {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: none;
+  /* background: #f8f8f8; */
+}
+
+/* Dropdown items */
+.dropdown-content li {
+  padding: 10px 15px;
+}
+
+/* Dropdown item links */
+.dropdown-content a {
+  text-decoration: none;
+  color: #333;
+  display: block;
+  font-size: 16px;
+}
+
+/* Dropdown item links on hover */
+.dropdown-content a:hover {
+  background: #ddd;
+}
+
+/* Hide dropdown arrow when submenu is visible */
+.dropdown-content.show {
+  display: block;
+}
+/* Arrow styling (hidden by default) */
+.arrow {
+ 
+  transition: transform 0.3s ease; /* Smooth rotation */
+}
+
+/* Show arrow for menu items with submenus */
+.has-submenu .arrow {
+  /* display: inline-block; /* Show arrow for items with submenus */ */
+}
+
+/* Arrow rotation for dropdown open */
+.dropdown-btn .arrow.rotate {
+  transform: rotate(180deg); /* Arrow pointing down */
+}
+
+/* Adjusting rotation when menu item is clicked */
+.dropdown-btn .arrow {
+  transform: rotate(0deg); /* Arrow pointing up */
+  margin: -10px 0px;
+}
+.mb-banner img {
+  width: 100%;
+  margin-top: 30px;
+}
+.mb-section-2 ul li {
+  font-size: 14px;
+  /* padding: 0 10px; */
+  font-weight: 500;
+  line-height: 28px;
+  color: #201C1B;
+  opacity: 0.7;
+}
+.two-links {
+    padding: 5px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    display: none;
+}
+.two-links a {
+  color: #6e171d;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19.12px;
+}
+
+  /* .two-links a:nth-child(2){display: none;} */
+  
+.sub-menu-alignment {
+  display: flex;
+}
+
+
+
+ 
+.submenu img {
+  max-width: 500px;
+  max-height: 240px;
+  border-radius: 6px;
+} 
+
+.mobile-socialmedia {
+  display: flex;
+  /* gap: 10px; */
+  margin-top: 46px;
+}
+ .mobile-socialmedia .separate-line::after {
+    content: '';
+    display: inline-block;
+    width: 0.1px;
+    height: 7.82px;
+    background-color: #614730;
+    margin: 8px;
+    /* opacity: 0.5; */
+}
+/* predictive search */
+.pred-search{
+    position: absolute;
+    top: calc(100% + 5px);
+    width: 100%;
+    overflow-y: auto;
+    background: white;
+    max-height: 480px;
+    z-index:50;
+    border-radius: 5px;
+    left: 50%;
+    transform: translate(-50%);
+}
+@media screen and (max-width: 1279px) {
+    .pred-search{
+        width: 120%;
+    }
+}
+@media screen and (max-width: 1023px) {
+    .pred-search {
+        width: 90vw;
+    }
+}
+@media screen and (max-width: 767px) {
+    .pred-search {
+        top: 100%;
+        width: 100vw;
+        border: none;
+    }
+}
+.pred-search-wrapper{
+  display:flex;
+  border: 1px solid rgb(238,238,238);
+}
+.pred-search-group{
+  flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 0;
+}
+.pred-search-products{
+  
+}
+.pred-search-bottom{
+  display:flex;
+  justify-content:center;
+}
+
+.pred-search-bottom button{
+  width: 100%;
+  display:flex;
+    border: 1px solid rgb(238,238,238);
+    padding: 15px;
+    color: rgb(102,102,102);
+    align-items: center;
+}
+.pred-search-products-heading{
+  font-weight:500;
+  font-size:22px;
+  margin:0 15px 12px;
+}
+.pred-search-list{
+  display: flex;
+    flex-direction: column;
+  column-gap: 20px;
+    row-gap: 12px;
+}
+
+@media screen and (min-width: 1280px) {
+    .pred-search-products-heading {
+        margin: 0 30px 12px;
+    }
+}
+.pred-result-item {
+    margin-bottom: 12px;
+  display: flex;
+  align-items:center;
+    padding: 4px 15px;
+    color: rgb(102,102,102);
+    transition: all 0.25s ease;
+}
+.pred-result-content{
+  flex-grow: 1;
+    padding-left: 15px;
+  font-size:16px;
+}
+.pred-result-img{
+  flex: 0 0 65px;
+    position: relative;
+}
+.pred-result-img img{
+  max-width: 100%;
+  height: auto;
+  filter:brightness(0.95);
+}
+@media screen and (min-width: 1280px) {
+    .pred-result-item {
+        padding: 4px 30px;
+    }
+}
+@media screen and (min-width: 1280px) {
+    .pred-search-bottom button{
+        padding:15px 30px;
+    }
+}
+@media screen and (max-width: 767px) {
+    .searchbar-inner{
+      margin-top:25px;
+    }
+}
+/* -------------------------------------------------------------------------search bar popup---------------------------------------------------------------- */
+
+  .hide-popup-searchbar {
+    display: none;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    /* height: 100%; */
+  
+  }
+  .popup-searchbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #F9F7F1;
+    position: absolute;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 20px;
+    transition: top 0.3s ease-in-out;
+  }
+  .hide-popup-searchbar.active {
+  display: flex; /* Show the popup when active */
+}
+  .searchbar-icons {
+     display: flex;
+    align-items: center;
+  }
+  .searchbar {
+    flex: 0 0 60%
+  }
+  .logo{
+    flex: 0 0 10%;
+  }
+  
+  /* .submenu-hide-element:hover{
+    display: block !important;
+  } */
+</style>
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+     {
+      "type": "image_picker",
+      "id": "header_logo_colorful",
+      "label": "Header Logo Colorful"
+    },
+    {
+      "type": "link_list",
+      "id": "header_menu",
+      "label": "Header Menu",
+      "default": "main-menu"
+    },
+     {
+      "type": "image_picker",
+      "id": "popup_logo",
+      "label": "Popup Logo"
+    },
+     {
+      "type": "image_picker",
+      "id": "popup_banner",
+      "label": "Popup Banner"
+    },
+    {
+      "type": "link_list",
+      "id": "popup_menu_1",
+      "label": "Popup Menu 1"
+    },
+    {
+      "type": "link_list",
+      "id": "popup_menu_2",
+      "label": "Popup Menu 2"
+    },
+    {
+          "type": "image_picker",
+          "id": "mb_banner",
+          "label": "Add The Mobile Banner Image"
+        },
+    {
+      "type": "color",
+      "id": "menu_items_color",
+      "label": "Menu Items Color"
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_icon",
+      "label": "Show Account Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "search",
+      "label": "Search",
+      "options": [
+        {
+          "value": "hide",
+          "label": "Hide"
+        },
+        {
+          "value": "show_icon",
+          "label": "Show icon"
+        },
+        {
+          "value": "show_full",
+          "label": "Show full search box"
+        }
+      ],
+      "default": "show_icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_icon",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link1",
+      "label": "Added New Arrivals",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "link1_url",
+      "label": "Add The New Arrivals Url",
+    },
+    {
+      "type": "text",
+      "id": "link2",
+      "label": "Added Sale",
+      "default": "Sale"
+    },
+    {
+      "type": "url",
+      "id": "link2_url",
+      "label": "Add The Sale Url",
+    },
+  ],
+  "blocks": [
+    {
+      "type": "submenu",
+      "name": "Submenu",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_dropdown",
+          "label": "Enable Dropdown",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Title"
+        },
+        {
+          "type": "url",
+          "id": "menu_title_url",
+          "label": "Menu Url"
+        },
+        {
+          "type": "link_list",
+          "id": "submenu_links",
+          "label": "Submenu Links"
+        },
+         {
+          "type": "checkbox",
+          "id": "enable_collection_banner",
+          "label": "Enable Collection Banner",
+          "default": true
+        },
+         {
+          "type": "image_picker",
+          "id": "collection_banner",
+          "label": "Add The Collection Banner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Header",
+      "blocks": [
+        {
+          "type": "submenu"
+        }
+      ]
+    }
+  ]
+}
+
+{% endschema %}
+
+
+
+<style>
+      .template-index #MainContent, .page-contact-new #MainContent, .page-reward-details #MainContent {
+      padding-top: 0!important; 
+    }
+</style>
+
+
+
+
+
+<section class="site-header hovered-bg" data-section-id="{{ section.id }}" data-section-type="header">
+  <div class="container" style="margin-top: 0">
+    <div class="header-content">
+      <div class="header-logo">
+        {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}
+            <a href="{{ shop.url }}" class="svg-logo">
+             <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 501.11 145.03">
+                  <g>
+                    <g id="Layer_1">
+                      <g>
+                        <path class="cls-2" d="M152,57.56l2.18-.56v-4.4s0-51.37,0-51.37h-9.34v47.4c-24.65,0-44.7-21.12-45.26-47.4h-8.8c.56,31.49,24.55,56.83,54.06,56.83,2.43,0,4.82-.17,7.16-.51"/>
+                        <path class="cls-2" d="M9.89,58.07c29.51,0,53.49-25.34,54.06-56.83h-8.8c-.56,26.28-20.61,47.4-45.26,47.4V1.23H.56v55.74l2.42.62c2.27.31,4.58.47,6.92.47"/>
+                        <path class="cls-2" d="M72.54,1.23c.44,32.57,19.61,60.28,46.47,71.3-17.24,7.07-31.32,21.02-39.3,38.71,2.02,4.41,3.72,9.02,5.06,13.79,7.75-26.88,30.77-46.58,58.19-47.44.62-.02,1.25-.03,1.88-.03h9.34v-10.07h-9.34c-.63,0-1.26,0-1.88-.03-33.5-1.06-60.42-30.21-60.97-66.23h-9.45Z"/>
+                        <path class="cls-2" d="M75.02,33.82c-2.02-4.41-3.72-9.02-5.06-13.79-7.75,26.88-30.77,46.58-58.19,47.44-.62.02-1.25.03-1.88.03H1.43s-.87,0-.87,0v10.07h9.34c.63,0,1.26,0,1.88.03,33.49,1.05,60.41,30.19,60.97,66.2h9.45c-.45-32.56-19.61-60.25-46.47-71.27,17.24-7.07,31.32-21.02,39.3-38.71"/>
+                        <path class="cls-2" d="M144.84,86.99c-29.5,0-53.48,25.33-54.06,56.8h8.8c.58-26.27,20.62-47.38,45.26-47.38v47.38h9.34v-35.38s0-20.34,0-20.34l-2.38-.61c-2.28-.31-4.6-.48-6.96-.48"/>
+                        <path class="cls-2" d="M9.89,86.97c29.51,0,53.49,25.34,54.06,56.83h-8.8c-.56-26.28-20.61-47.4-45.26-47.4v47.4H.55v-55.74l2.42-.62c2.27-.31,4.58-.47,6.92-.47"/>
+                        <path class="cls-1" d="M176.82,130.44v-45.21h5.2l18.28,27.68,18.37-27.68h5.12v45.21h-5.54v-35.3l-17.95,26.74-17.95-26.74v35.3h-5.54ZM260.18,126.33c5.07,0,9.28-1.73,12.62-5.2,3.33-3.47,4.99-7.87,4.99-13.2s-1.66-9.76-4.98-13.22c-3.31-3.47-7.54-5.2-12.64-5.2s-9.28,1.75-12.62,5.23c-3.33,3.48-4.99,7.88-4.99,13.2,0,5.33,1.66,9.73,4.99,13.2,3.34,3.47,7.55,5.2,12.62,5.2ZM260.16,131.61c-6.78,0-12.37-2.24-16.78-6.69-4.4-4.46-6.61-10.12-6.61-16.99s2.21-12.55,6.64-17.01c4.42-4.46,10-6.7,16.75-6.7,6.77,0,12.37,2.24,16.83,6.72,4.45,4.47,6.67,10.14,6.67,16.99s-2.22,12.52-6.65,16.99c-4.43,4.46-10.05,6.7-16.85,6.69ZM316.69,126.33c5.08,0,9.28-1.73,12.62-5.2,3.33-3.47,4.99-7.87,4.99-13.2s-1.66-9.76-4.98-13.22c-3.31-3.47-7.53-5.2-12.64-5.2s-9.28,1.75-12.62,5.23c-3.33,3.48-4.99,7.88-4.99,13.2s1.66,9.73,4.99,13.2c3.34,3.47,7.55,5.2,12.62,5.2ZM316.68,131.61c-6.78,0-12.37-2.24-16.78-6.69-4.4-4.46-6.61-10.12-6.61-16.99s2.21-12.55,6.64-17.01c4.42-4.46,9.99-6.7,16.75-6.7,6.77,0,12.37,2.24,16.83,6.72,4.45,4.47,6.67,10.14,6.67,16.99s-2.22,12.52-6.65,16.99c-4.43,4.46-10.05,6.7-16.85,6.69ZM353.41,130.44v-45.21h2.95l29.34,33.79v-33.79h5.62v45.21h-2.87l-29.43-33.79v33.79h-5.62Z"/>
+                        <path class="cls-1" d="M202.78,62.05h-3.61l-22.35-46.35h6.26l17.89,37.15,17.89-37.15h6.38l-22.46,46.35ZM238.72,44.16h20.41l-10.25-20.53-10.16,20.53ZM223.77,62.05l22.72-46.35h4.79l22.98,46.35h-6.26l-6.29-12.47h-25.61l-6.13,12.47h-6.18ZM284.73,62.05V15.7h3.02l30.09,34.64V15.7h5.76v46.35h-2.94l-30.17-34.64v34.64h-5.76ZM340.95,62.05V15.44h5.85v46.61h-5.85ZM364.17,62.05V15.7h5.76v41.02h30.27v5.33h-36.03ZM410.6,62.05V15.7h5.76v41.02h30.27v5.33h-36.03ZM465.02,44.16h20.41l-10.25-20.53-10.16,20.53ZM450.07,62.05l22.72-46.35h4.79l22.98,46.35h-6.26l-6.29-12.47h-25.61l-6.14,12.47h-6.18Z"/>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+            </a>
+        {% else %}
+          {% if section.settings.header_logo_colorful %}
+            <a href="{{ shop.url }}">
+              <img src="{{ section.settings.header_logo_colorful | img_url: '200x' }}" alt="{{ shop.name }}">
+            </a>
+          {% endif %}
+        {% endif %}
+      </div>
+      <nav class="header-nav" style="flex: 0 0 70%">
+       <ul class="menu">
+  {% for block in section.blocks %}
+    <li class="menu-item">
+      <!-- background-color: #dfa463; padding: 5px; border-radius: 3px; -->
+   <a class="menu-item-anchor" {% if block.settings.highlight %} style="color: #c30010 !important; font-weight: bold;" {% endif %} href="{{ block.settings.menu_title_url }}">{{ block.settings.menu_title }}</a>
+      {% if block.type == 'submenu' and block.settings.enable_dropdown %}
+        {% if block.settings.submenu_links.links %}
+          <ul class="submenu">
+            <div class="sub-menu-alignment">
+              <div>
+                {% for sublink in block.settings.submenu_links.links %}
+                  <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                {% endfor %}
+              </div>
+              <div>
+                {% if block.type == 'submenu' and block.settings.enable_collection_banner %}
+                  <img src="{{ block.settings.collection_banner | img_url : '240x240' }}" alt="{{ block.settings.collection_banner }}">
+                {% endif %}
+              </div>
+            </div>
+          </ul>
+          <div class="menu-background"></div>
+        {% endif %}
+      {% endif %}
+    </li>
+  {% endfor %}
+
+  <!-- Move submenu-hide-element outside of the loop -->
+  <div class="submenu-hide-element">
+    <div class="submenu-hide-element-alignment">
+    <a>New Arrival</a>
+    <a>View All</a>
+    </div>
+  </div>
+</ul>
+
+      </nav>
+      <div class="header-icons">
+        {% if section.settings.show_account_icon %}
+          {% render 'header-option-item__account', display_by: 'icon' %}
+        {% endif %}
+        <div class="search">
+          {% render 'header-option-item__search', header_settings: section.settings %}
+        </div>
+        {% if section.settings.show_cart_icon %}
+          {% render 'cart' %}
+        {% endif %}
+        <button class="header-menu-toggle" onclick="openNav()" aria-label="Toggle navigation menu" style="margin-left: 15px;">
+          {% render 'header-option-item__hamburger-button' %}
+        </button>
+        <button id="popupButton" class="popuphide" aria-label="Toggle navigation menu" style="margin-left: 25px;">
+          <a class="py-3.5 sf-menu-button mobile-menu-size">
+            <svg class="menu-open" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path  {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}stroke="#614730"{% else %}stroke="#6E171D"{% endif %} d="M21 7H3" stroke-width="1" stroke-linecap="round"/>
+              <path  {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}stroke="#614730"{% else %}stroke="#6E171D"{% endif %} d="M21 12H11" stroke-width="1" stroke-linecap="round"/>
+              <path  {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}stroke="#614730"{% else %}stroke="#6E171D"{% endif %} d="M21 17H5" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <svg class="menu-close" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path  {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}stroke="#fff"{% else %}stroke="#6E171D"{% endif %} d="M18 18.0007L6.63536 6.63609" stroke-width="1" stroke-linecap="round"/>
+              <path  {% if template contains 'index' or template contains 'contact-new' or template contains 'reward-details' %}stroke="#fff"{% else %}stroke="#6E171D"{% endif %} d="M18 6.63611L6.63536 18.0007" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </button>
+      </div>
+    </div>
+<div class="mobile-menu" style="display: none; padding: 20px 52px 20px 20px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100;">
+  <nav class="mobile-nav">
+    <div style="display: flex; gap: 5%; flex-direction: column;">
+      <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+      <div style="position: absolute; top: 20px; right: 60px;"></div>
+      <div>
+        <ul class="mb-all-list">
+          {% for block in section.blocks %}
+            <li data-index="{{ forloop.index }}">
+              <label for="btn-{{ forloop.index }}" data-index="{{ forloop.index }}" onclick="toggleDropdown(event)" class="dropdown-btn{% if block.type == 'submenu' and block.settings.enable_dropdown %} has-submenu{% endif %}">
+                <!-- background-color: #dfa463; padding: 5px; border-radius: 3px; -->
+                <a class="mob-menu-item-anchor" {% if block.settings.highlight %} style="color: #c30010 !important; font-weight: bold;" {% endif %} href="{{ block.settings.menu_title_url }}">{{ block.settings.menu_title }}</a>
+                {% if block.type == 'submenu' and block.settings.enable_dropdown %}
+                  <span class="arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.50006 8.08594L12.0001 13.5859L17.5001 8.08594L18.9141 9.49994L12.0001 16.4139L5.08606 9.49994L6.50006 8.08594Z" fill="#6e171d"/>
+                    </svg>
+                  </span>
+                {% endif %}
+              </label>
+              {% if block.type == 'submenu' and block.settings.enable_dropdown %}
+                <ul class="dropdown-content" style="display: none;">
+                  {% for sublink in block.settings.submenu_links.links %}
+                    <li style="padding: 0 10px;"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+          <div class="two-links">
+            {% if section.settings.link1 and section.settings.link2 %}
+              <a href="{{ section.settings.link1_url }}">{{ section.settings.link1 }}</a>
+              <a href="{{ section.settings.link2_url }}">{{ section.settings.link2 }}</a>
+            {% endif %}
+          </div>
+          <div class="mb-section-2">
+            <ul>
+              {% for popuplink1 in linklists[section.settings.popup_menu_1].links %}
+                <li><a href="{{ popuplink1.url }}">{{ popuplink1.title }}</a></li>
+              {% endfor %}
+            </ul>
+            <div class="mb-banner">
+              <img src="{{ section.settings.mb_banner | img_url : '240x240' }}" alt="{{ section.settings.mb_banner }}">
+            </div>
+            <div class="mobile-socialmedia">
+{% if settings.social_facebook_link != blank %}
+    <a target="_blank" class=" flex items-center separate-line" href="{{ settings.social_facebook_link }}" rel="noreferrer">
+          <svg height="14" width="7.49" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>
+        {% if settings.social_facebook_label != blank and show_label %}
+          <span class="pl-2.5 pr-4">{{ settings.social_facebook_label }}</span>
+        {% endif %}
+    </a>
+  {% endif %}
+  {% if settings.social_instagram_link != blank %}
+    <a target="_blank" class="flex items-center separate-line" href="{{ settings.social_instagram_link }}" rel="noreferrer">
+        <svg width="12.25" height="12.25" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+        {% if settings.social_instagram_label != blank and show_label %}
+          <span class="pl-2.5 pr-4">{{ settings.social_instagram_label }}</span>
+        {% endif %}
+    </a>
+  {% endif %}
+  {% if settings.contact_email %}
+    <a class="flex items-center" href="mailto:{{ settings.contact_email }}" rel="noreferrer">
+        <svg width="11.66" height="9.32" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.16591 1.27734H11.4884C11.7973 1.27841 12.0932 1.40155 12.3116 1.61995C12.53 1.83835 12.6531 2.13426 12.6541 2.44313V9.43537C12.6531 9.74423 12.53 10.0401 12.3116 10.2585C12.0932 10.4769 11.7973 10.6001 11.4884 10.6012H2.16591C1.85773 10.6001 1.56233 10.4775 1.34404 10.26C1.12575 10.0424 1.00212 9.74755 1 9.43939V2.44719C0.999998 2.13762 1.12273 1.84066 1.34125 1.62139C1.55977 1.40211 1.85634 1.27841 2.16591 1.27734Z" fill="#333333" stroke="#F3F1EC" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.6596 2.44357L6.82904 6.52462L1 2.44357" fill="#333333"/>
+<path d="M12.6596 2.44357L6.82904 6.52462L1 2.44357" stroke="#F3F1EC" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        {% if settings.social_mail_label and show_label %}
+          <!-- <span class="pl-2.5 pr-4">{{ settings.social_mail_label }}</span> -->
+        {% endif %}
+    </a>
+  {% endif %}
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+
+                          
+
+
+
+
+  <div class="hide-popup-searchbar"><div class="popup-searchbar">
+  <div class="logo">
+    {% if section.settings.header_logo_colorful %}
+        <a href="{{ shop.url }}">
+          <img src="{{ section.settings.header_logo_colorful | img_url: '200x' }}" alt="{{ shop.name }}">
+        </a>
+     {% endif %}
+  </div>
+  <div class="searchbar">
+    <!-- <h1 class="mobile-serach-popup-text">Search Our Products</h1> -->
+   <div class="w-full relative flex justify-center searchbar-inner">
+      <form
+              action="/search"
+              method="GET"
+              novalidate=""
+              class="relative w-full md:mx-28 flex border border-black"
+            >
+              <input type="hidden" name="type" value="product">
+              <input type="hidden" name="options[unavailable_products]" value="last">
+              <input type="hidden" name="options[prefix]" value="last">
+              <input type="hidden" name="options[fields]" value="title,vendor,product_type,variants.title">
+
+              <input
+                type="text"
+                name="q"
+                required=""
+                autocomplete="off"
+                placeholder="Search products"
+                aria-label="Search products"
+                class="w-full h-11"
+                style="border: none;"
+                data-search-input=""
+                id="search-input"
+              >
+              
+              <button id='enter-btn' type="submit" class="absolute top-px right-0 py-3 px-3.5">
+                <svg
+                  class="w-[18px] h-[18px]"
+                  version="1.1"
+                  id="Layer_1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  x="0px"
+                  y="0px"
+                  viewBox="0 0 20 20"
+                  style="enable-background:new 0 0 20 20;"
+                  xml:space="preserve"
+                >
+                  <path class="st0" fill="currentColor" d="M18.9,18.2l-4-4c1.3-1.4,2-3.2,2-5.3c0-4.4-3.6-7.9-7.9-7.9C4.6,1,1,4.5,1,8.9s3.6,7.9,7.9,7.9
+                      c2,0,3.8-0.7,5.2-1.9l4,4c0.1,0.1,0.2,0.1,0.3,0.1c0.1,0,0.2,0,0.3-0.1C19,18.7,19,18.4,18.9,18.2z M2,8.9C2,5.1,5.1,2,8.9,2
+                      c3.8,0,7,3.1,7,6.9s-3.1,6.9-7,6.9C5.1,15.8,2,12.7,2,8.9z"></path>
+                </svg>
+              </button>
+              <span class="invisible absolute top-0 right-0 py-2.5 px-3" data-spinner="">
+                <svg
+                  class="animate-spin w-[24px] h-[24px] "
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </span>
+              <span class="absolute top-0 p-3.5 invisible cursor-pointer text-[#777] right-8" data-clear-search="">
+                <svg
+                  class="w-[16px] h-[16px]"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 320 512"
+                >
+                  <path d="M193.94 256L296.5 153.44l21.15-21.15c3.12-3.12 3.12-8.19 0-11.31l-22.63-22.63c-3.12-3.12-8.19-3.12-11.31 0L160 222.06 36.29 98.34c-3.12-3.12-8.19-3.12-11.31 0L2.34 120.97c-3.12 3.12-3.12 8.19 0 11.31L126.06 256 2.34 379.71c-3.12 3.12-3.12 8.19 0 11.31l22.63 22.63c3.12 3.12 8.19 3.12 11.31 0L160 289.94 262.56 392.5l21.15 21.15c3.12 3.12 8.19 3.12 11.31 0l22.63-22.63c3.12-3.12 3.12-8.19 0-11.31L193.94 256z"></path>
+                </svg>
+              </span>
+            
+      </form>
+      <div class="pred-search" id="predictive-search-results">
+      </div>
+    </div>
+  </div>
+  <div class="searchbar-icons">
+     {% if section.settings.show_account_icon %}
+          <!-- <a href="/account" class="header-icon"> -->
+          {% render 'search-account', display_by: 'icon' %}
+          <!-- </a> -->
+        {% endif %}
+        {% if section.settings.show_cart_icon %}
+          <!-- <a href="/cart" class="header-icon"> -->
+          {% render 'search-cart' %}
+          <!-- </a> -->
+        {% endif %}
+  </div>
+</div></div>
+  
+
+<!-- ---------------------------------------------------------------popup navigation-------------------------------------------------------------------- -->
+
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span class="close-button">
+          <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+           <path d="M6 6L18 18" stroke="#6e171d" stroke-linecap="round" />
+           <path d="M18 6L6.00001 18" stroke="#6e171d" stroke-linecap="round" />
+      </svg>
+        </span>
+       <div style="display: flex; height: 100%;">
+        <div class="popup-image" style="flex: 0 0 40%; padding: 30px 60px 30px 40px; background: #DBB779; border-radius: 10px 0 0 10px;">
+          {% if section.settings.popup_logo %}
+            <img src="{{ section.settings.popup_logo | img_url: 'master' }}" alt="{{ section.settings.popup_logo }}" width="150px" style="padding-bottom: 40px">
+          {% endif %}
+          {% if section.settings.popup_banner %}
+            <img class="popup-banner-image" src="{{ section.settings.popup_banner | img_url: 'master' }}" alt="{{ section.settings.popup_banner }}" width="300px">
+          {% endif %}
+        </div>
+      <div style="display: flex; flex: 0 0 60%; padding: 35px; background-size: cover; border-radius: 10px;
+    background-position: center; background-image: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Frame_2_1.png?v=1724413348')">
+        <div class="popup-menu-1">
+            <div class="head">Home</div>
+                <ul>
+                   {% for popuplink1 in linklists[section.settings.popup_menu_1].links %}
+                    <li><a href="{{ popuplink1.url }}">{{ popuplink1.title }}</a></li>
+                    {% endfor %}
+                </ul>
+          <div style="position: absolute; bottom: 5%; display: flex; gap: 20%;">
+         <a href="{{ settings.social_facebook_link }}" class="additional-social" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" fill="#824646"/>
+</svg>
+</a>
+        <a href="{{ settings.social_instagram_link }}" class="additional-social" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.34 5.46C17.1027 5.46 16.8707 5.53038 16.6733 5.66224C16.476 5.79409 16.3222 5.98151 16.2313 6.20078C16.1405 6.42005 16.1168 6.66133 16.1631 6.89411C16.2094 7.12689 16.3236 7.34071 16.4915 7.50853C16.6593 7.67635 16.8731 7.79064 17.1059 7.83694C17.3387 7.88324 17.5799 7.85948 17.7992 7.76866C18.0185 7.67783 18.2059 7.52402 18.3378 7.32668C18.4696 7.12935 18.54 6.89734 18.54 6.66C18.54 6.34174 18.4136 6.03652 18.1885 5.81147C17.9635 5.58643 17.6583 5.46 17.34 5.46ZM21.94 7.88C21.9206 7.0503 21.7652 6.2294 21.48 5.45C21.2257 4.78313 20.83 4.17928 20.32 3.68C19.8248 3.16743 19.2196 2.77418 18.55 2.53C17.7727 2.23616 16.9508 2.07721 16.12 2.06C15.06 2 14.72 2 12 2C9.28 2 8.94 2 7.88 2.06C7.04915 2.07721 6.22734 2.23616 5.45 2.53C4.78168 2.77665 4.17693 3.16956 3.68 3.68C3.16743 4.17518 2.77418 4.78044 2.53 5.45C2.23616 6.22734 2.07721 7.04915 2.06 7.88C2 8.94 2 9.28 2 12C2 14.72 2 15.06 2.06 16.12C2.07721 16.9508 2.23616 17.7727 2.53 18.55C2.77418 19.2196 3.16743 19.8248 3.68 20.32C4.17693 20.8304 4.78168 21.2234 5.45 21.47C6.22734 21.7638 7.04915 21.9228 7.88 21.94C8.94 22 9.28 22 12 22C14.72 22 15.06 22 16.12 21.94C16.9508 21.9228 17.7727 21.7638 18.55 21.47C19.2196 21.2258 19.8248 20.8326 20.32 20.32C20.8322 19.8226 21.2283 19.2182 21.48 18.55C21.7652 17.7706 21.9206 16.9497 21.94 16.12C21.94 15.06 22 14.72 22 12C22 9.28 22 8.94 21.94 7.88ZM20.14 16C20.1327 16.6348 20.0178 17.2637 19.8 17.86C19.6403 18.2952 19.3839 18.6884 19.05 19.01C18.7256 19.3405 18.3332 19.5964 17.9 19.76C17.3037 19.9778 16.6748 20.0927 16.04 20.1C15.04 20.15 14.67 20.16 12.04 20.16C9.41 20.16 9.04 20.16 8.04 20.1C7.38089 20.1123 6.72459 20.0109 6.1 19.8C5.68578 19.6281 5.31136 19.3728 5 19.05C4.66809 18.7287 4.41484 18.3352 4.26 17.9C4.01586 17.2952 3.88044 16.6519 3.86 16C3.86 15 3.8 14.63 3.8 12C3.8 9.37 3.8 9 3.86 8C3.86448 7.35106 3.98295 6.70795 4.21 6.1C4.38605 5.67791 4.65626 5.30166 5 5C5.30381 4.65617 5.67929 4.3831 6.1 4.2C6.70955 3.98004 7.352 3.86508 8 3.86C9 3.86 9.37 3.8 12 3.8C14.63 3.8 15 3.8 16 3.86C16.6348 3.86728 17.2637 3.98225 17.86 4.2C18.3144 4.36865 18.7223 4.64285 19.05 5C19.3777 5.30718 19.6338 5.68273 19.8 6.1C20.0223 6.70893 20.1373 7.35178 20.14 8C20.19 9 20.2 9.37 20.2 12C20.2 14.63 20.19 15 20.14 16ZM12 6.87C10.9858 6.87198 9.99496 7.17453 9.15265 7.73942C8.31035 8.30431 7.65438 9.1062 7.26763 10.0438C6.88089 10.9813 6.78072 12.0125 6.97979 13.0069C7.17886 14.0014 7.66824 14.9145 8.38608 15.631C9.10392 16.3474 10.018 16.835 11.0129 17.0321C12.0077 17.2293 13.0387 17.1271 13.9755 16.7385C14.9123 16.35 15.7129 15.6924 16.2761 14.849C16.8394 14.0056 17.14 13.0142 17.14 12C17.1413 11.3251 17.0092 10.6566 16.7512 10.033C16.4933 9.40931 16.1146 8.84281 15.6369 8.36605C15.1592 7.88929 14.5919 7.51168 13.9678 7.25493C13.3436 6.99818 12.6749 6.86736 12 6.87ZM12 15.33C11.3414 15.33 10.6976 15.1347 10.15 14.7688C9.60234 14.4029 9.17552 13.8828 8.92348 13.2743C8.67144 12.6659 8.6055 11.9963 8.73398 11.3503C8.86247 10.7044 9.17963 10.111 9.64533 9.64533C10.111 9.17963 10.7044 8.86247 11.3503 8.73398C11.9963 8.6055 12.6659 8.67144 13.2743 8.92348C13.8828 9.17552 14.4029 9.60234 14.7688 10.15C15.1347 10.6976 15.33 11.3414 15.33 12C15.33 12.4373 15.2439 12.8703 15.0765 13.2743C14.9092 13.6784 14.6639 14.0454 14.3547 14.3547C14.0454 14.6639 13.6784 14.9092 13.2743 15.0765C12.8703 15.2439 12.4373 15.33 12 15.33Z" fill="#824646"/>
+</svg>
+</a>
+        <a href="mailto:{{ settings.social_mail_link }}" class="additional-social" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="#824646"/>
+</svg>
+</a>
+        </div>
+
+<div class="popup-overlay"></div> <!-- Overlay element -->
+  
+        </div>
+      <div class="popup-menu-2">
+              <a class="pop-btn" href="https://vanillamoon.in/collections/shop-all">SHOP NOW</a>
+                <ul>
+                   {% for popuplink2 in linklists[section.settings.popup_menu_2].links %}
+                    <li><a href="{{ popuplink2.url }}">{{ popuplink2.title }}</a></li>
+                    {% endfor %}
+                </ul>
+        <div class="search-container">
+        <form action="/search" method="GET" novalidate="">
+              <input type="hidden" name="type" value="product">
+              <input type="hidden" name="options[unavailable_products]" value="last">
+              <input type="hidden" name="options[prefix]" value="last">
+              <input type="hidden" name="options[fields]" value="title,vendor,product_type,variants.title">
+
+              <input type="text" class="search-input" name="q" required="" autocomplete="off" placeholder="Search" aria-label="Search products" class="w-full h-11" style="border: none;" data-search-input="">
+
+              
+              
+              
+            </form>
+    </div>
+
+        <div style="position: absolute; bottom: 5%; right: 5%;">
+         <a class="additional-link" href="https://vanillamoon.in/pages/contact-new">CONTACT</a>
+        <a class="additional-link" href="https://leinershoes.com/careers.php">RECRUIT</a>
+        </div>
+        </div>
+      </div>
+       </div>
+    </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const menuItems = document.querySelectorAll('.site-header');
+  const siteHeader = document.querySelector('.site-header');
+
+  // menuItems.forEach(item => {
+  //   item.addEventListener('mouseenter', function () {
+  //     siteHeader.classList.add('hovered-bg');
+  //   });
+
+  //   item.addEventListener('mouseleave', function () {
+  //     siteHeader.classList.remove('hovered-bg');
+  //   });
+  // });
+});
+
+</script>
+
+<script>
+// Show the popup search bar when the search div is clicked
+document.querySelector('.search').addEventListener('click', function(event) {
+  event.stopPropagation(); // Prevent the click event from bubbling up
+  document.querySelector('.hide-popup-searchbar').classList.add('active');
+});
+
+// Hide the popup search bar when clicking outside of it
+document.addEventListener('click', function(event) {
+  const popupSearchbar = document.querySelector('.hide-popup-searchbar');
+  const isClickInside = popupSearchbar.contains(event.target) || document.querySelector('.search').contains(event.target);
+
+  if (!isClickInside) {
+    popupSearchbar.classList.remove('active');
+  }
+});
+
+</script>
+<script>
+  function toggleDropdown(event) {
+    var label = event.target.closest('.dropdown-btn');
+    var dropdownContent = label.nextElementSibling;
+    var isVisible = dropdownContent.style.display === 'block';
+
+    // Hide all dropdown contents
+    var allDropdowns = document.querySelectorAll('.dropdown-content');
+    allDropdowns.forEach(function(dropdown) {
+      dropdown.style.display = 'none';
+    });
+
+    // Reset all arrows
+    var allArrows = document.querySelectorAll('.dropdown-btn .arrow');
+    allArrows.forEach(function(arrow) {
+      arrow.style.transform = 'rotate(0deg)';
+    });
+
+    // Toggle the clicked dropdown
+    if (!isVisible) {
+      dropdownContent.style.display = 'block';
+      label.querySelector('.arrow').style.transform = 'rotate(180deg)';
+    } else {
+      dropdownContent.style.display = 'none';
+      label.querySelector('.arrow').style.transform = 'rotate(0deg)';
+    }
+  }
+
+  document.querySelectorAll('.dropdown-btn').forEach(function(btn) {
+    btn.addEventListener('click', toggleDropdown);
+  });
+</script>
+<script>
+  function toggleDropdown(event) {
+    var label = event.target.closest('.dropdown-btn');
+    var dropdownContent = label.nextElementSibling;
+    var isVisible = dropdownContent.style.display === 'block';
+
+    // Hide all dropdown contents
+    var allDropdowns = document.querySelectorAll('.dropdown-content');
+    allDropdowns.forEach(function(dropdown) {
+      dropdown.style.display = 'none';
+    });
+
+    // Reset all arrows
+    var allArrows = document.querySelectorAll('.dropdown-btn .arrow');
+    allArrows.forEach(function(arrow) {
+      arrow.style.transform = 'rotate(0deg)';
+    });
+
+    // Toggle the clicked dropdown
+    if (!isVisible) {
+      dropdownContent.style.display = 'block';
+      label.querySelector('.arrow').style.transform = 'rotate(180deg)';
+    } else {
+      dropdownContent.style.display = 'none';
+      label.querySelector('.arrow').style.transform = 'rotate(0deg)';
+    }
+  }
+
+  document.querySelectorAll('.dropdown-btn').forEach(function(btn) {
+    btn.addEventListener('click', toggleDropdown);
+  });
+</script>
+
+
+<script>
+
+  // JavaScript to manage popup and overlay
+document.addEventListener("DOMContentLoaded", function () {
+    var popup = document.getElementById("popup");
+    var popupButton = document.getElementById("popupButton");
+    var closeButtonn = document.querySelector(".close-button");
+    var body = document.querySelector("body");
+    var html = document.querySelector("html");
+    var popupOverlay = document.querySelector(".popup-overlay"); // Select the overlay
+      
+    popupButton.addEventListener("click", function () {
+        popup.style.display = "flex";
+        popupOverlay.style.display = "block"; // Show the overlay
+        body.style.overflow = "hidden"; // Disable body scroll
+        html.style.overflow = "hidden"; // Disable html scroll
+    });
+
+    closeButtonn.addEventListener("click", function () {
+        popup.style.display = "none";
+        popupOverlay.style.display = "none"; // Hide the overlay
+        body.style.overflow = ""; // Re-enable body scroll
+        html.style.overflow = ""; // Re-enable html scroll
+    });
+
+    window.addEventListener("click", function (event) {
+        if (event.target === popupOverlay) {
+            popup.style.display = "none";
+            popupOverlay.style.display = "none"; // Hide the overlay
+            body.style.overflow = ""; // Re-enable body scroll
+            html.style.overflow = ""; // Re-enable html scroll
+        }
+    });
+});
+
+  
+</script>
+<script>
+function openNav() {
+  document.querySelector(".mobile-menu").style.width = "85%";
+    document.querySelector(".mobile-menu").style.display = 'block';
+}
+ function closeNav() {
+    document.querySelector(".mobile-menu").style.display = 'none';
+  }
+</script>
+  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-input');
+    const resultsContainer = document.getElementById('predictive-search-results');
+    let controller = null; // For aborting previous requests
+
+    // Debounce function to limit API calls
+    function debounce(fn, delay) {
+        let timeout;
+        return function(...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => fn.apply(this, args), delay);
+        };
+    }
+
+    async function fetchPredictiveSearch(query) {
+        if (controller) controller.abort();
+        controller = new AbortController();
+        
+        try {
+            const response = await fetch(
+                `/search/suggest.json?q=${encodeURIComponent(query)}&resources[type]=product&resources[limit]=6&resources[options][unavailable_products]=last&resources[options][fields]=title,product_type,variants.title`,
+                {
+                    signal: controller.signal
+                }
+            );
+            
+            const data = await response.json();
+            showPredictiveResults(data.resources.results.products);
+        } catch (error) {
+            if (error.name !== 'AbortError') {
+                console.error('Predictive search error:', error);
+            }
+        }
+    }
+
+    function showPredictiveResults(products) {
+        resultsContainer.innerHTML = `
+            <div class="pred-search-wrapper">
+              <div class="pred-search-group">
+                <div class="pred-search-products">
+                    <h2 class="pred-search-products-heading">Products</h2>
+                    <div class="pred-search-list">
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="pred-search-bottom">
+                <button id='view-all-btn'>View All</button>
+            </div>
+        `;
+        if (products.length === 0) {
+            resultsContainer.classList.add('hidden');
+            return;
+        }
+        const resultsHTML = products.map(product => `
+            <a href="${product.url}" class="pred-result-item">
+                <div class="pred-result-img">
+                    <image src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="pred-result-content">
+                    ${product.title}
+                </div>
+            </a>
+        `).join('');
+        const listContainer = resultsContainer.querySelector('.pred-search-list');
+        listContainer.innerHTML = resultsHTML;
+        resultsContainer.classList.remove('hidden');
+
+        document.getElementById('view-all-btn').addEventListener('click', function() {
+            document.getElementById('enter-btn').click();
+            console.log("btn clicked");
+        });
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', debounce(e => {
+        const query = e.target.value.trim();
+        if (query.length >= 1) {
+            fetchPredictiveSearch(query);
+        } else {
+            resultsContainer.classList.add('hidden');
+        }
+    }, 300));
+
+    // Close results when clicking outside
+    document.addEventListener('click', e => {
+        if (!e.target.closest('#predictive-search-results') && !e.target.closest('#search-input')) {
+            resultsContainer.classList.add('hidden');
+        }
+    });
+
+    // Handle keyboard navigation
+    searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            resultsContainer.classList.add('hidden');
+        }
+    });
+});
+  
+</script>

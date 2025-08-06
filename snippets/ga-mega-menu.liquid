@@ -1,0 +1,83 @@
+{% assign menu = mobile_menu %}
+{% if mobile_menu == blank %}
+  {% assign menu = main_menu %}
+{% endif %}
+
+<div id="ga-overlay-menu-wrapper-elem"
+    class="ga-menu-overlay-wrapper sf-menu-wrapper sf-menu-wrapper-mobile touch-none inset-0">
+    <div class="sf-menu__content overscroll-contain z-50 text-black overflow-x-hidden h-full">
+        <div class="flex flex-col">
+            <div class="ga-menu-overlay-mc sf-menu-content flex-grow flex justify-between">
+                <div class="ga-nav-left-menu w-1/3 sf-menu-links pt-8">
+                  {% for link in linklists[menu].links %}
+                    {% if link.links != blank %}
+                        <li class="list-none sf-link flex items-center" data-url="{{ link.url }}">
+                            <a href="{{ link.url }}" class="w-full flex items-center justify-between relative">
+                                <span>{{ link.title }}</span>
+                            </a>
+                            <span class="sf__toggle-submenu-mb flex items-center justify-center">{% render 'icon', name: 'chevron-right', size: 'small' %}</span>
+                            <div class="sf-sub-links hidden absolute inset-y-0 bg-white flex-col left-full w-full">
+                                <div class="h-full overflow-y-scroll overscroll-contain">
+                                    <button class="back p-4 font-medium flex items-center ">
+                                      {% render 'icon', name: 'arrow-left', size: 'small' %}
+                                      {% capture btn_text %}{{ 'layout.back' | t }}{% endcapture %}
+                                      {% if btn_text contains 'translation missing' %}
+                                        {% capture btn_text %}Back{% endcapture %}
+                                      {% endif %}
+                                      <span class="ml-3">{{ btn_text }}</span>
+                                    </button>
+                                  <ul class="pb-4">
+                                    {% render 'mega-menu-link' for link.links as link %}
+                                  </ul>
+                                </div>
+                            </div>
+                        </li>
+                    {% else %}
+                      {% render 'mega-menu-link' with link as link %}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              	<div class="ga-nav-right-menu w-1/3 sf-menu-links pt-8">
+                    {% for link in linklists['nav-right-menu'].links %}
+                      {% if link.links != blank %}
+                          <li class="list-none sf-link flex items-center" data-url="{{ link.url }}">
+                              <a href="{{ link.url }}" class="w-full flex items-center justify-between relative">
+                                  <span>{{ link.title }}</span>
+                              </a>
+                              <span class="sf__toggle-submenu-mb flex items-center justify-center">{% render 'icon', name: 'chevron-right', size: 'small' %}</span>
+                              <div class="sf-sub-links hidden absolute inset-y-0 bg-white flex-col left-full w-full">
+                                  <div class="h-full overflow-y-scroll overscroll-contain">
+                                      <button class="back p-4 font-medium flex items-center ">
+                                        {% render 'icon', name: 'arrow-left', size: 'small' %}
+                                        {% capture btn_text %}{{ 'layout.back' | t }}{% endcapture %}
+                                        {% if btn_text contains 'translation missing' %}
+                                          {% capture btn_text %}Back{% endcapture %}
+                                        {% endif %}
+                                        <span class="ml-3">{{ btn_text }}</span>
+                                      </button>
+                                    <ul class="pb-4">
+                                      {% render 'mega-menu-link' for link.links as link %}
+                                    </ul>
+                                  </div>
+                              </div>
+                          </li>
+                      {% else %}
+                        {% render 'mega-menu-link' with link as link %}
+                      {% endif %}
+                    {% endfor %}
+                  	<div class="ga-header-search-wrapper">
+                      <form action="{{shop.url}}/search" method="get">
+                         <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Search" name="q">
+                      </form>
+                  	</div>
+                </div>
+              	<div class="ga-header-nav-img-wrapper w-1/3 pt-8">
+                  <a href="{{ settings.filters_banner_url }}">
+                   <img style="width: 95%;" class="lazyload" src="{{settings.header_overlay_img.src | img_url : '10x'}}" data-src="{{settings.header_overlay_img.src | img_url : '1000x'}}" alt="">
+                  </a>
+                </div>
+              {%comment%}{% render 'mega-menu-customer', section: section %}{%endcomment%}
+            </div>
+        </div>
+    </div>
+</div>

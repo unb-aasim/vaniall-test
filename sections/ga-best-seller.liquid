@@ -1,0 +1,295 @@
+<div class="ga-bs-wrapper">
+    <div class="ga-bs-inner">
+      <div class="ga-bs-title">
+        <h1>BEST SELLERS</h1>
+        <div class="arrow-block">
+          <div class="desk-arrow desk-product-prev"><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/back.svg?v=1644835461"></div>
+            <div class="desk-arrow desk-product-next"><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/simple_next.svg?v=1644835954"></div>
+        </div>
+      </div>
+      <div class="ga-bs-product-cards-container seller-slider swiper-container swiper-container-horizontal swiper-container-ios">
+        <div class="ga-bs-product-cards swiper-wrapper">
+          {% for block in section.blocks %}
+
+          {% assign img     = block.settings.image %}
+          {% assign product = block.settings.product_handle %}
+          {%- capture product_cp_classes -%}
+            {% unless product.compare_at_price > product.price %} hidden{% endunless %} prod__compare_price line-through text-color-secondary
+          {%- endcapture -%}
+
+          <div class="ga-bs-product-card product swiper-slide">
+            <div class="ga-bs-img-warpper">
+              <a href="{{shop.url}}{{product.url}}"><img src="{{img | img_url :'1000x'}}" alt="  " class="ga-bs-img"></a>
+            </div>
+            <div class="gs-bs-content">
+                 <div class="ga-bs-shop-now-wrapper">
+                <a href="{{shop.url}}{{product.url}}">SHOP NOW</a>
+              </div>
+              <div class="gs-bs-content-main">
+                <div class="ga-bs-head"><a href="{{shop.url}}{{product.url}}">{{ product.title }}</a></div>
+                <div class="ga-bs-vendor">{{ product.metafields.magento.sub_title }}</div>
+                <div class="ga-bs-price">
+                  <div class="product-prices{% if product.compare_at_price > product.price %} price--on-sale{% endif %}">
+                    <span>MRP </span> 
+                    <span class="{{ product_cp_classes }}">
+                      {{ product.compare_at_price | money }}
+                    </span>
+                    <span class="prod__price text-color-regular-price">
+                      {{ product.price | money }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="swiper-button-prev mob-product-prev"></div>
+          <div class="swiper-button-next mob-product-next"></div>
+      </div>
+    </div>
+  </div>
+
+<style>
+  
+.ga-bs-wrapper .arrow-block {
+    position: absolute;
+    top: 0;
+    right: 15px;
+    width: auto;
+    margin-top: 10px;
+}
+  
+@media (max-width: 584px) {
+  .ga-bs-wrapper .arrow-block {
+    display: none;
+  }
+}
+.ga-bs-wrapper .arrow-block .desk-arrow {
+  float: left;
+  width: 15px;
+  margin-left: 20px;
+  cursor: pointer;
+}
+.ga-bs-wrapper .arrow-block .desk-arrow.swiper-button-disabled {
+  opacity: 0.35;
+}
+.ga-bs-wrapper .arrow-block .desk-arrow img {
+  float: left;
+  width: 100%;
+}
+.ga-bs-wrapper .seller-slider {
+  width: 100%;
+  margin: 30px 0;
+}
+.ga-bs-wrapper .seller-slider .product {
+  float: left;
+  width: 100%;
+}
+.ga-bs-wrapper .seller-slider .product .img-slot {
+  float: left;
+  width: 100%;
+}
+.ga-bs-wrapper .seller-slider .product .img-slot img {
+  float: left;
+  width: 100%;
+}
+
+.ga-bs-wrapper .mob-product-prev {
+  background-image: url("https://cdn.shopify.com/s/files/1/0604/0764/4317/files/back.svg?v=1644835461");
+  background-size: 14px;
+  width: 30px;
+  height: 30px;
+  background-color: #f4f4f4;
+  border-radius: 100%;
+  left: 15px;
+  top: 45%;
+  display: none;
+}
+@media (max-width: 584px) {
+  .ga-bs-wrapper .mob-product-prev {
+    display: block;
+  }
+}
+.ga-bs-wrapper .mob-product-next {
+  background-image: url("https://cdn.shopify.com/s/files/1/0604/0764/4317/files/simple_next.svg?v=1644835954");
+  background-size: 14px;
+  width: 30px;
+  height: 30px;
+  background-color: #f4f4f4;
+  border-radius: 100%;
+  right: 15px;
+  top: 45%;
+  display: none;
+}
+@media (max-width: 584px) {
+  .ga-bs-wrapper .mob-product-next {
+    display: block;
+  }
+}
+
+  
+</style>
+
+
+<style>
+  
+  .shopify-section .ga-bs-wrapper {
+ margin: 70px 0 20px;
+}
+
+.ga-bs-wrapper .ga-bs-inner {
+  padding: 0 15px;
+}
+
+.ga-bs-wrapper .ga-bs-title>h1 {
+  font-family: 'Arapey', serif;
+  font-size: 28px;
+  line-height: 1.4;
+  color: #040506;
+  text-align: center;
+  margin-left:-70px;
+}
+  
+  .shopify-section .ga-bs-wrapper {
+    position: relative;
+}
+  
+  .ga-bs-wrapper .gs-bs-content {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.ga-bs-wrapper .ga-bs-head {
+    font-size: 14px;
+    color: #3B3B3B;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.ga-bs-wrapper .ga-bs-vendor {
+    font-size: 14px;
+    font-weight: 300;
+    color: #1F1F1F;
+    line-height: 1.4;
+}
+
+.ga-bs-wrapper  .prod__compare_price, .ga-bs-wrapper .prod__price {
+    margin-right: 10px;
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgb(59, 59, 59);
+}
+
+.ga-bs-wrapper .ga-bs-shop-now-wrapper {
+    width: 80px;
+    height: 25px;
+    border: 1px solid #3B3B3B;
+    font-weight: bold;
+    font-size: 10px;
+    color: #3B3B3B;
+    text-align: center;
+    line-height: 24px;
+    cursor: pointer;
+}
+  
+  .ga-bs-wrapper .gs-bs-content-main{
+    width:calc(100% - 80px);
+  }
+  
+  @media (max-width: 1023px){
+    .ga-bs-wrapper .swiper-container:not(.swiper-container-initialized) .swiper-slide {
+        min-width: auto;
+    }
+}
+  
+  @media (max-width:584px){
+    .ga-bs-wrapper .ga-bs-title>h1{
+      margin-left:0;
+    }
+    
+  }
+  
+  @media (max-width: 584px) {
+    .ga-bs-wrapper .gs-bs-content{
+       flex-direction: column-reverse;
+        align-items: center;
+        min-height: 125px;
+    }
+  .ga-bs-wrapper .gs-bs-content-main {
+    width: 100%;
+    text-align: center;
+  }
+
+    .ga-bs-wrapper .ga-bs-shop-now-wrapper{
+        margin-top:15px;
+    }
+}
+  
+  .ga-bs-wrapper .ga-bs-img-warpper>img {
+    aspect-ratio: 514/767;
+    width:100%;
+}
+  
+</style>
+
+<script>
+  
+   var swiper3 = new Swiper('.swiper-container', {
+                spaceBetween: 35,
+                slidesPerView: 4,
+     			slidesPerGroup:4,
+                navigation: {
+                    nextEl: '.desk-product-next',
+                    prevEl: '.desk-product-prev',
+                },
+                breakpoints:{
+                    1024:{
+                        spaceBetween: 10,
+                        slidesPerView: 3,
+                        slidesPerGroup:3
+                    },
+                    584:{
+                        spaceBetween: 10,
+                        slidesPerView: 2,
+                      	slidesPerGroup:2,
+                        navigation: {
+                            nextEl: '.mob-product-next',
+                            prevEl: '.mob-product-prev',
+                        },
+                    }
+                }
+            }); 
+  
+</script>
+
+
+
+{% schema %}
+
+  {
+  "name":"Best Sellers",
+  "blocks":[
+          {
+              "type":"tab",
+              "name":"Add Product",
+              "settings":[
+                  {
+                      "type":"image_picker",
+                      "label":"Choose card image",
+                      "id":"image",
+                      "info":"Leave it blank to use product default variant featured Image."
+                  },
+                  {
+                      "type":"product",
+                      "label":"Choose Product",
+                      "id":"product_handle"
+                  }
+              ]
+          }
+      ]
+  }
+
+{% endschema %}

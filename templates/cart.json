@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "cart-template",
+      "settings": {}
+    },
+    "recent-viewed-products": {
+      "type": "recent-viewed-products",
+      "settings": {
+        "heading": "Recently Viewed Products",
+        "container": "container",
+        "columns": 4,
+        "column_gap": 30,
+        "enable_slider": true
+      }
+    },
+    "16594148056d6a234f": {
+      "type": "custom-code",
+      "settings": {
+        "custom_css": ".color-options li>a[data-color='Multi'] {\n    background: linear-gradient(90deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);\n  }\n\n  .sf__toolbar-wrapper .font-medium.hidden.md\\:block .sf__custom-select {\n    display: inline-block;\n  }\n\n  .sf__toolbar-wrapper .font-medium.hidden.md\\:block {\n    font-size: 12px;\n    font-weight: 300;\n    letter-spacing: 1px;\n    color: #7d7d7d;\n    padding-right: 3px;\n  }\n\n  .sf__pcard .sf__pcard-image:hover .sf__pcard-action {\n    display: none !important;\n  }\n\n  .sf__pcard .sf__pcard-image:hover .spc__main-img {\n    opacity: 1 !important;\n  }\n\n  .sf__pcard .sf__pcard-image:hover .spc__main-img.spc__img-only {\n    opacity: 1 !important;\n  }\n\n  /* .sf__pcard .sf__pcard-image:hover .spc__hover-img{display: none !important;}*/\n  .sf__pcard .sf__pcard-image:hover .spc__hover-img {\n    transform: scale3d(1, 1, 1);\n  }\n\n  /* end */\n  .sf__product-listing .sf__col-item .sf__pcard-image .spc__main-img {\n    transition: all 100ms ease;\n    filter: brightness(0.96);\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-image .spc__hover-img {\n    filter: brightness(0.96)\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-image .spc__main-img:hover {\n    filter: brightness(0.85);\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-image:hover .spc__main-img {\n    transform: scale(1.1);\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-quick-add {\n    left: 5px;\n    right: 5px;\n    bottom: 5px;\n    transform: translateY(0);\n    transition: opacity 0.75s ease;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-quick-add>.sf-pqv__button {\n    border-radius: 0;\n    padding: 0;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-quick-add>.sf-pqv__button:hover {\n    background: white;\n    box-shadow: none;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-quick-add>.sf-pqv__button>span {\n    font-size: 14px;\n    font-weight: 400;\n    line-height: 45px;\n    letter-spacing: 2.79px;\n    text-transform: uppercase;\n    color: #000;\n    -webkit-font-smoothing: auto;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-content>.mt-3 {\n    margin-top: 16px;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-content .sf__pcard-name {\n    font-size: 14px;\n    font-weight: 400;\n    letter-spacing: 1.12px;\n    line-height: 1.4;\n    -webkit-font-smoothing: auto;\n    text-transform: uppercase;\n    margin-bottom: 0;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-content .product-prices>span:not(.hidden) {\n    margin-top: 5px;\n    margin-right: 10px;\n    display: inline-block;\n    font-size: 14px;\n    color: rgb(74, 74, 74);\n    font-weight: 300;\n    line-height: 1.4;\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-content .sf__pcard-vendor {\n    margin-bottom: 0;\n    font-size: 12px;\n    font-weight: 300;\n    text-transform: capitalize;\n    line-height: 1.4;\n    color: rgb(31, 31, 31);\n    -webkit-font-smoothing: auto;\n  }\n\n  .sf__pcard-content .pcard-variant-option {\n    justify-content: center;\n  }\n\n  .sf__pcard-content .sf__tooltip-item {\n    padding: 0;\n    margin-right: 10px;\n  }\n\n  .sf__pcard-content .sf__variant-swatch .product-option-item {\n    box-shadow: 0 0 0 1px #aaa, inset 0 0 0 1px #fff;\n    /* opacity: 0; */\n    transition: opacity 0.75s ease;\n  }\n\n  .sf__pcard-content .sf__variant-swatch .product-option-item:hover {\n    box-shadow: 0 0 0 1px #aaa, inset 0 0 0 2px #fff;\n  }\n\n  .sf__product-listing .sf__col-item:hover .sf__pcard-content .sf__variant-swatch .product-option-item {\n    opacity: 1;\n  }\n\n  .sf__product-listing .sf__col-item {\n    margin-bottom: 0;\n  }\n\n  .sf__collection-container {\n    justify-content: space-between;\n  }\n\n  .sf__collection-container>#CollectionProductGrid {\n    flex-basis: calc(100% - 285px);\n  }\n\n  .sf__product-listing .sf__col-item .sf__pcard-image .spc__main-img>.sf-image {\n    padding-bottom: 43px;\n  }\n\n  /* product sale badge */\n  .sf__image-box>.sf__pcard-tags {\n    top: 1rem;\n    left: 1rem;\n    right: 1rem;\n  }\n\n  .sf__image-box>.sf__pcard-tags>.prod__tag {\n    margin: 0;\n    background: none;\n    justify-content: space-between;\n    width: 100%;\n    padding: 0;\n  }\n\n  .sf__pcard-tags .ga-cpc-saletag-onsale {\n    margin: 0;\n    padding: 5px 15px;\n    font-family: 'Lato', sans-serif;\n    font-size: 0.75rem;\n    font-weight: 400;\n    letter-spacing: 1px;\n    color: #4a4a4a;\n    background: url(https://cdn.shopify.com/s/files/1/0604/0764/4317/files/saletag.svg?v=1644479571);\n    background-repeat: no-repeat;\n    line-height: 1.4;\n    background-size: 24px;\n  }\n\n  .sf__pcard-tags .ga-cpc-saletag-percentage {\n    font-size: 0.85rem;\n    font-weight: 400;\n    color: #4a4a4a;\n    line-height: 1.4;\n    text-transform: lowercase;\n    padding: 5px;\n  }\n\n\n.sf__pcard-quick-add {\n    display: none !important;\n}"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recent-viewed-products",
+    "16594148056d6a234f"
+  ]
+}

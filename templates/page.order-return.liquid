@@ -1,0 +1,176 @@
+<div class="basic-page">
+  <div class="basic-page-header">
+    <div class="row">
+      <h1>Return or Exchange</h1>
+    </div>
+  </div>
+  <div class="section-text-one basic-page-description">
+    <div class="rte">
+      {{ page.content }}
+    </div>
+  </div>
+  <div class="type-two main-form">
+    {% form 'contact' %}
+      {% if form.posted_successfully? %}
+        <p class="form-success">
+          {{ 'contact.form.post_success' | t }}
+        </p>
+      {% endif %}
+
+      <div class="op-errors">
+         {{ form.errors | default_errors }}
+      </div>
+
+      <input type="hidden" name="contact[subject]" value="Return or exchange"/>
+      <div class="form-row">
+        <label for="ContactFormName" class="op-label">{{ 'contact.form.name' | t }}</label>
+        <input
+         class="op-input"
+          type="text"
+          name="contact[name]"
+          id="ContactFormName"
+          value="{% if form[name] %}{{ form[name] }}{% elsif customer %}{{ customer.name }}{% endif %}"
+        >
+      </div>
+      <div class="form-row">
+        <label for="ContactFormEmail" class="op-required op-label">{{ 'contact.form.email' | t }}</label>
+        <input
+            class="op-input"
+          type="email"
+          name="contact[email]"
+          id="ContactFormEmail"
+          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          required
+        >
+      </div>
+      <div class="request-type type">
+        <label for="request-type" class="op-label op-required">Type: </label>
+        <select id="request-type" name="contact[request_type]" required>
+         <option></option>
+          <option>Exchange</option>
+          <option>Returns</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="ContactFormOrderID" class="op-required op-label"> Order Number </label>
+        <input
+            class="op-input"
+          name="contact[orderID]"
+          id="ContactFormPhone"
+          type="text"
+          value=""
+          required
+        >
+      </div>
+      <div class="form-row">
+        <label for="ContactFormPhone" class="op-label">{{ 'contact.form.phone' | t }}</label>
+        <input
+            class="op-input"
+          type="tel"
+          name="contact[phone]"
+          id="ContactFormPhone"
+          value="{% if form[phone] %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          pattern="[0-9\-]*"
+        >
+      </div>
+      <div class="form-row">
+        <label for="ContactFormMessage" class="op-required op-label">{{ 'contact.form.message' | t }}</label>
+        <textarea
+          rows="5"
+          name="contact[body]"
+          id="ContactFormMessage"
+          required
+        >
+                    {%- if form.body -%}
+                    {{- form.body -}}
+                    {%- endif -%}
+                </textarea>
+      </div>
+      <div class="form-row submit">
+        <input type="submit" class="button" value="{{ 'contact.form.send' | t }}">
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+
+<style>
+
+  .op-input {
+  margin: 0;
+  padding: 0;
+  padding-right: 1rem;
+  border: none !important;
+  border-radius: 0 !important;
+  width: 100%;
+  display: block;
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  border-bottom: 1px solid #bfbfbf !important;
+}
+.op-errors li {
+  font-size: 14px;
+  text-align: center;
+  color: red;
+}
+.op-label {
+  display: block;
+  padding-top: 12px;
+  padding-right: 15px;
+  margin-bottom: 10px;
+  width: 100%;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #4a4a4a;
+  position: relative;
+}
+.op-required::after {
+  content: "*";
+  color: #e02b27;
+  position: absolute;
+  top: 5px;
+  font-size: 1.25rem;
+}
+body.page-order-return .basic-page {
+  padding-top: 100px;
+  max-width: 500px;
+  margin-inline: auto;
+}
+body.page-order-return .basic-page .basic-page-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+body.page-order-return .basic-page h1 {
+  font-size: 33px !important;
+  font-family: "Arapey" !important;
+}
+body.page-order-return .basic-page form#contact_form textarea {
+  width: 100%;
+}
+body.page-order-return .basic-page form#contact_form .submit {
+  text-align: center;
+  margin-top: 20px;
+}
+body.page-order-return .basic-page form#contact_form .type select {
+  color: #4a4a4a;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 1px;
+  width: 100%;
+  border-bottom: 1px solid #bfbfbf;
+}
+@media (max-width: 1000px) {
+  body.page-order-return .basic-page {
+    padding-inline: 15px;
+  }
+}
+
+  .form-success {
+      text-align: center;
+      color: green;
+    }
+
+</style>

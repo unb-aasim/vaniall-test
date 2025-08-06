@@ -1,0 +1,65 @@
+{% style %}
+  .video {
+    width: 100%;
+    height: auto;
+  }
+  .mobile-video {
+    display: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .mobile-video {
+      display: block;
+    }
+    .desktop-video {
+      display: none;
+    }
+  }
+{% endstyle %}
+
+<div class="video-container">
+  <a href="{{ section.settings.video_desktop_link }}">
+    <video class="video desktop-video" loop muted autoplay playsinline>
+      <source src="{{ section.settings.video_desktop }}" type="video/mp4">
+    </video>
+  </a>
+  <a href="{{ section.settings.video_mobile_link }}">
+    <video class="mobile-video" loop muted autoplay playsinline>
+      <source src="{{ section.settings.video_mobile }}" type="video/mp4">
+    </video>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Video",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_desktop",
+      "label": "Desktop Video"
+    },
+    {
+      "type": "text",
+      "id": "video_mobile",
+      "label": "Mobile Video"
+    },
+    {
+      "type": "url",
+      "id": "video_desktop_link",
+      "label": "Desktop Video Link"
+    },
+    {
+      "type": "url",
+      "id": "video_mobile_link",
+      "label": "Mobile Video Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Video"
+    }
+  ]
+}
+{% endschema %}

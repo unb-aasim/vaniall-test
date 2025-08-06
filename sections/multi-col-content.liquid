@@ -1,0 +1,97 @@
+{%- liquid
+  assign title = section.settings.title
+  assign columns = section.blocks
+-%}
+
+<div class="multi-col-content-wr">
+  <div class="inner">
+    <div class="content">
+      {% if title != blank %}
+        <div class="title">
+          <h2 class="op-section-title">{{ title }}</h2>
+        </div>
+      {% endif %}
+      {% if columns != blank %}
+         <div class="row">
+            {% for col in columns %}
+               <div class="col">
+                  <div class="img-wr">
+                     <a href="{{ col.settings.ctc_url }}">
+                        <img
+                           loading="lazy"
+                           src="{{ col.settings.image | image_url: width: 720 }}"
+                           alt=""
+                        >
+                     </a>
+                  </div>
+                  <div class="text">
+                     <div class="caption">
+                        <h4>{{ col.settings.caption }}</h4>
+                     </div>
+                     <div class="info">
+                        <p>{{ col.settings.info }}</p>
+                     </div>
+                     {% if col.settings.ctc_label != blank %}
+                        <div class="ctc">
+                            <a href="{{ col.settings.ctc_url }}">{{ col.settings.ctc_label }}</a>
+                        </div>
+                     {% endif %}
+                  </div>
+               </div>
+            {% endfor %}
+         </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Multi column content",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "col",
+      "name": "Col",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "text",
+          "label": "Caption",
+          "id": "caption"
+        },
+        {
+          "type": "textarea",
+          "label": "Info",
+          "id": "info"
+        },
+        {
+          "type": "text",
+          "label": "Link label",
+          "id": "ctc_label"
+        },
+        {
+          "type": "url",
+          "label": "Link url",
+          "id": "ctc_url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi column content"
+    }
+  ]
+}
+{% endschema %}

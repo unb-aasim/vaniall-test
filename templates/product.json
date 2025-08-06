@@ -1,0 +1,320 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gapreproduct": {
+      "type": "ga-pre-product",
+      "settings": {}
+    },
+    "c5d11cd5-d4e7-4f1e-8cc3-56331bb7fe7c": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        "section {padding-top: 54px; text-transform: uppercase; text-align: center; font-family: \"Avenir LT Std\"; color: red; letter-spacing: 1px;}"
+      ],
+      "settings": {
+        "custom_liquid": "Mother's day sale",
+        "custom_class": "pdt-page-heading"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "container": "container",
+        "text_alignment": "left",
+        "hide_current": false,
+        "hide_on_mb": false
+      }
+    },
+    "174134280837d66e84": {
+      "type": "apps",
+      "blocks": {
+        "schema_breadcrumbs_by_bogdan_product_block_7epfDR": {
+          "type": "shopify://apps/schema-breadcrumbs-by-bogdan/blocks/product-block/b5b4b35d-8c76-40f1-b83c-b869ed5c50ef",
+          "settings": {
+            "home": "Home",
+            "home_link": "/",
+            "menu": "new-menu",
+            "separator": "/",
+            "custom_class": "",
+            "bb_show_hide": true,
+            "hide_product": false,
+            "bb_show_more": false,
+            "enable_custom_feature": false,
+            "bb_custom_inheritance": true,
+            "bb_capitalize": true,
+            "bb_font_size": 13,
+            "bb_padding": 55,
+            "bb_mobile_padding": 55,
+            "bb_top_padding": 55,
+            "bb_mobile_top_padding": 55,
+            "bb_margin": 0,
+            "bb_mobile_margin": 0,
+            "bb_align": "left",
+            "bb_color": "#000000",
+            "bb_hover_color": "#999999",
+            "bb_home_color": "",
+            "truncator": 20
+          }
+        }
+      },
+      "block_order": [
+        "schema_breadcrumbs_by_bogdan_product_block_7epfDR"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "",
+        "custom_class": ""
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_saving": true
+          }
+        },
+        "d95e9eb9-ad84-4364-ab1f-ed2f25d45880": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"pdt-tax-note\">\nInclusive of all taxes\n</div>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "size_title": "size"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_atc_button": true,
+            "show_dynamic_checkout": false
+          }
+        },
+        "addons": {
+          "type": "addons",
+          "settings": {
+            "show_atcp": false,
+            "show_ask_a_question": false,
+            "show_social": true
+          }
+        },
+        "0c2aaa20-510d-4b5e-89e4-9512758d29c8": {
+          "type": "description",
+          "settings": {}
+        },
+        "1f25ae39-20f0-4030-95d1-01956efb997f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"bottom-block__text\">\n                \n                <div class=\"ga-product-details-wrapper\">\n  <div class=\"ga-pd-head\">\n    <h5>Specifications</h5>\n  </div>\n  <div class=\"ga-pd-lc\">\n    <p>{{ product.metafields.global.details_left }}</p>\n  </div>\n  <div class=\"ga-pd-rc\">\n    <p><p>{{ product.metafields.global.details_right }}</p></p>\n  </div>\n</div>\n              </div>"
+          }
+        },
+        "d98db3b7-9608-4043-94df-e5852c747ab6": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care Information",
+            "content": "<p>We recommend the following care instructions to prolong the life of the shoes.</p><p><strong>Leather uppers </strong>apply a neutral leather shoes cream regularly and wipe clean with a dry soft cloth.</p><p><strong>Embellished uppers </strong>these are hand embroidered and are therefore delicate. Please wear with caution as sequins, beads and crystals will fall off if adequate care is not taken.</p><p><strong>Suedes and Nubucks</strong> to clean, gently brush or sponge surface to remove marks and stains. Periodic application of a waterproof spray is also recommended.</p><p><strong>Fabric uppers</strong> use a fabric cleaner with a white cloth to clean the surface of fabric shoes.</p><p> <strong>Heel Tips</strong> are replaceable and should be checked regularly for wear and tear and repaired by a reputed repairer when necessary.</p><p><strong>Leather Soles</strong> are porous and should not be worm in wet conditions. Should your shoes become wet, let them dry naturally, away from direct sunlight. Wet shoes and boots should not be dried y artificial heat, as this will cause irreparable damage to the natural leather.</p>",
+            "liquid": "",
+            "default_open": false
+          }
+        },
+        "6fd79931-90f6-4981-b171-b69becc41406": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Return and Exchange",
+            "content": "<p>We accept return or exchange requests within 3 days of order receipt. Returns will be entertained with a credit note. Exchanges will be undertaken subject to size availability. We do not offer refunds.</p><p>A one-time product exchange will be done free of cost. Thereafter shipping and handling charges per order shall be applied for all exchanges & return requests. </p><p>At present this return or exchange service is available within India only. We do not offer this service on international orders.</p><p>Credit codes issued are valid for 60 days and can be redeemed either directly on our website or in our stores.</p><p>If 2 or more COD orders are cancelled in a season, we will not accept any more COD orders from that customer. In this case any further orders undertaken will have to be prepaid.</p><p>We do not accept return or exchange requests for made to order, customized, personalized or monogrammed products.</p><p>Please ensure that all merchandise being returned or exchanged is returned new, unused, and in the original packaging. Returns that do not meet these criteria will not be accepted.</p><p>Vanilla Moon reserves the right to refuse or accept a return or exchange.</p>",
+            "liquid": "",
+            "default_open": false
+          }
+        },
+        "997e9cf1-5dce-42df-b560-2824efdd3774": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Manufacturer / Importer Details",
+            "content": "<p>Manufactured by:<br/>Leiner Shoes Pvt. Ltd.<br/>B 19 Hosiery Complex<br/>Phase 2 Extension, Noida 201305, Uttar Pradesh</p><p>Country of origin: India</p><p>Marketed by:<br/>Leiner Shoes Pvt. Ltd.<br/>UG 11, Daryacha, 39 Hauz Khas Village, New Delhi 110016</p>",
+            "liquid": "",
+            "default_open": false
+          }
+        },
+        "4e58180b-8c10-4b0d-a955-8803fd289fb1": {
+          "type": "shipping",
+          "settings": {
+            "show_delivery_times": true,
+            "deliver_text": "Estimated Delivery INDIA:",
+            "deliver_days": "4",
+            "show_shipping_text": true,
+            "shipping_text": "<p><strong>Free Shipping & Returns in India</strong></p>"
+          }
+        },
+        "4bbc3a86-525b-4cb6-aca0-5838834382a9": {
+          "type": "trust_badge",
+          "settings": {
+            "trust_badges_text": "<p>Safe & secure payments</p>",
+            "trust_badges_image": "shopify://shop_images/iconmonstr-lock-10-64.png",
+            "trust_badges_image_width": "10%",
+            "position": "below"
+          }
+        },
+        "collapsible_tab_jGqtP9": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Collapsible tab",
+            "content": "<p>We recommend the following care instructions to prolong the life of the shoes.</p><p><strong>Leather uppers </strong>apply a neutral leather shoes cream regularly and wipe clean with a dry soft cloth.</p><p><strong>Embellished uppers </strong>these are hand embroidered and are therefore delicate. Please wear with caution as sequins, beads and crystals will fall off if adequate care is not taken.</p><p><strong>Suedes and Nubucks</strong> to clean, gently brush or sponge surface to remove marks and stains. Periodic application of a waterproof spray is also recommended.</p><p><strong>Fabric uppers</strong> use a fabric cleaner with a white cloth to clean the surface of fabric shoes.</p><p> <strong>Heel Tips</strong> are replaceable and should be checked regularly for wear and tear and repaired by a reputed repairer when necessary.</p><p><strong>Leather Soles</strong> are porous and should not be worm in wet conditions. Should your shoes become wet, let them dry naturally, away from direct sunlight. Wet shoes and boots should not be dried y artificial heat, as this will cause irreparable damage to the natural leather.</p>",
+            "liquid": "",
+            "default_open": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "d95e9eb9-ad84-4364-ab1f-ed2f25d45880",
+        "variant_picker",
+        "buy_buttons",
+        "addons",
+        "0c2aaa20-510d-4b5e-89e4-9512758d29c8",
+        "1f25ae39-20f0-4030-95d1-01956efb997f",
+        "d98db3b7-9608-4043-94df-e5852c747ab6",
+        "6fd79931-90f6-4981-b171-b69becc41406",
+        "997e9cf1-5dce-42df-b560-2824efdd3774",
+        "4e58180b-8c10-4b0d-a955-8803fd289fb1",
+        "4bbc3a86-525b-4cb6-aca0-5838834382a9",
+        "collapsible_tab_jGqtP9"
+      ],
+      "custom_css": [
+        ".sf__accordion-item .sf__accordion-content {opacity: 1;}",
+        ".sf__accordion-item .sf__accordion-button:after {border: none;}"
+      ],
+      "settings": {
+        "container": "container",
+        "layout": "layout-6",
+        "show_atwl": false,
+        "enable_history_state": true,
+        "show_zoom_button": false,
+        "show_nav_media_mobile": true,
+        "show_pagination_mobile": false,
+        "enable_video_autoplay": false,
+        "use_sticky_atc": false,
+        "use_sticky_atc_on_mobile": true,
+        "enable_dynamic_checkout": false,
+        "sticky_atc_wishtlist": true,
+        "sticky_atc_compare": false
+      }
+    },
+    "product-details-tabs": {
+      "type": "product-details-tabs",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "header": "Product description"
+          }
+        },
+        "tab": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "header": "Shipping & Return",
+            "content": "<p>Shipping cost is based on weight. Just add products to your cart and use the Shipping Calculator to see the shipping price.</p><p>We want you to be 100% satisfied with your purchase. Items can be returned or exchanged within 30 days of delivery.</p>",
+            "content_page": ""
+          }
+        },
+        "8c2d8d85-952c-4e14-b399-478ccdbdadcd": {
+          "type": "reviews",
+          "settings": {
+            "header": "Reviews",
+            "container": "container",
+            "custom_liquid": ""
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "tab",
+        "8c2d8d85-952c-4e14-b399-478ccdbdadcd"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "container",
+        "bg_color": "",
+        "default_open": true
+      }
+    },
+    "product_recommendations_2_64kCya": {
+      "type": "product-recommendations-2",
+      "settings": {
+        "heading_title": "You may also like"
+      }
+    },
+    "recent-viewed-products": {
+      "type": "recent-viewed-products",
+      "disabled": true,
+      "settings": {
+        "heading": "Recently Viewed Products",
+        "container": "container-fluid",
+        "columns": 4,
+        "column_gap": 30,
+        "enable_slider": true
+      }
+    },
+    "1646039292a18faa2b": {
+      "type": "apps",
+      "blocks": {
+        "fbe2aa46-e8bb-403a-ac6f-3280091cd048": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "fbe2aa46-e8bb-403a-ac6f-3280091cd048"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "",
+        "custom_class": ""
+      }
+    },
+    "165675417706bbfb0d": {
+      "type": "gaNewletter",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "gapreproduct",
+    "c5d11cd5-d4e7-4f1e-8cc3-56331bb7fe7c",
+    "breadcrumb",
+    "174134280837d66e84",
+    "main",
+    "product-details-tabs",
+    "product_recommendations_2_64kCya",
+    "recent-viewed-products",
+    "1646039292a18faa2b",
+    "165675417706bbfb0d"
+  ]
+}

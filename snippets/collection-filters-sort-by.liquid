@@ -1,0 +1,36 @@
+<!-- <span x-text="products.length"></span>  -->
+<span class="ga-sort-by-label">SORT BY</span>
+{%comment%}
+<div class="sf__custom-select">
+  <select name="sort_by" aria-describedby="a11y-refresh-page-message">
+    {%- for option in collection.sort_options -%}
+      <option 
+        value="{{ option.value | escape }}"
+              data-value="{{ option.value | escape }}"
+             
+        {% if option.value == sort_by %} selected="selected"{% endif %}
+        data-index="{{ forloop.index0 }}"
+      >
+        {{ option.name | escape }}
+      </option>
+    {%- endfor -%}
+  </select>
+</div>
+{%endcomment%}
+
+	<div class="ga_sf__custom-select">
+  
+ <select id="ga-custom-sort-select" class="ga_custom_sort_select" @change.prevent="sortHandler($event); $nextTick(()=>{ga_after_filter();});">
+    <option value="default" disabled>Featured</option>
+    <option value="best-seller">Best Sellers</option>
+    <!-- <option value="title-asc">Alphabetically, A-Z</option> -->
+    <!-- <option value="title-desc">Alphabetically, Z-A</option> -->
+    <option value="price-asc">Price - Low to High</option>
+    <option value="price-desc">Price - High to Low</option>
+    <!-- <option value="date-desc">Date, old to new</option> -->
+    <option value="date-asc">Newest</option>
+  </select>
+  
+</div>
+
+  

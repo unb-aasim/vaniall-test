@@ -1,0 +1,135 @@
+<section class="product-recommendations-section">
+  <h2 class="product-recommendations-title sf-product__section-heading">{{ section.settings.heading_title }}</h2>
+  <div class="product-recommendations"></div>
+</section>
+
+<style>
+  .product-recommendations-section {
+    padding: 20px 0;
+    max-width: 1300px;
+    margin-inline: auto;
+  }
+  .product-recommendations-title {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.07rem;
+    line-height: 1.1;
+    padding: 0px;
+    margin: 0px;
+    margin-bottom: 20px;
+    color: #000000;
+    text-align: left;
+  }
+  .product-recommendations-section .product-recommendations {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .product-recommendations-section .recommendation {
+    flex: 0 0 calc(100%/4 - 10px*3/4);
+  }
+  .product-recommendations-section .recommendation img {
+    max-width: 100%;
+    filter: brightness(0.96);
+  }
+  .product-recommendations-section .recommendation-title {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.07rem;
+    text-transform: uppercase;
+    color: #000;
+  }
+  .product-recommendations-section .content {
+    margin: 10px 15px;
+  }
+  .product-recommendations-section .recommendation-price span {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #4a4a4a;
+    margin-left: 6px;
+  }
+  @media (max-width: 749px) {
+  .product-recommendations-section {
+    padding:20px 0;
+    max-width: max-content;
+  }
+  .product-recommendations-title {
+    padding: 0 15px;
+  }
+  .product-recommendations-section .recommendation {
+    flex: 0 0 calc(100%/1.3 - 10px*1/1.3);
+  }
+  .product-recommendations-section .product-recommendations {
+    flex-wrap: nowrap;
+    justify-content: unset;
+    overflow-x: auto;
+    padding:0 15px;
+  }
+  .product-recommendations-section .product-recommendations::-webkit-scrollbar {
+    display: none;
+  }
+  }
+</style>
+
+<script>
+  function fetchProductRecommendations(productId, limit = 4) {
+    const apiUrl = `${window.Shopify.routes.root}recommendations/products.json?product_id=${productId}&limit=${limit}`;
+    
+    fetch(apiUrl)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Failed to fetch product recommendations: ${response.statusText}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        const productRecommendationsSection = document.querySelector('.product-recommendations');
+        if (productRecommendationsSection && data.products.length > 0) {
+          productRecommendationsSection.innerHTML = data.products.map(product => `
+            <div class="recommendation">
+              <a href="${product.url}">
+                <img src="${product.featured_image}" alt="${product.title}">
+                <div class="content">
+                <p class="recommendation-title">${product.title}</p>
+                <p class="recommendation-price">MRP  <span>  ${formatPrice(product.price)}</span></p>
+                </div>
+              </a>
+            </div>
+          `).join('');
+        } else {
+          console.warn('No product recommendations available.');
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching product recommendations:', error);
+      });
+  }
+
+  function formatPrice(price) {
+    return `Rs.${(price / 100).toFixed(2)}`;
+  }
+
+  fetchProductRecommendations('{{ product.id }}', 4);
+</script>
+
+{% schema %}
+{
+  "name": "Product Recommendation 2",
+  "settings": [
+    {
+    "type": "text",
+    "label": "Title",
+    "id": "heading_title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendation 2"
+    }
+  ]
+}
+{% endschema %}

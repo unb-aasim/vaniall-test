@@ -1,0 +1,18 @@
+<!-- c -->
+{%comment%}
+  {%- if sold_out and settings.show_badge_soldout -%}
+  <span class="flex prod__tag prod__tag--soldout">
+      {{ 'layout.products.product.sold_out' | t }}
+  </span>
+  {%- endif -%}
+{%endcomment%}
+
+{%unless product.available %}
+  {% unless product.tags contains 'coming-soon' %}
+    <span class="flex ga-prod__tag--soldout">
+          {{ 'layout.products.product.sold_out' | t }}
+    </span>
+  {% endunless %}
+{%endunless%}
+
+<!-- end c -->

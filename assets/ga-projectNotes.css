@@ -1,0 +1,25 @@
+/* 
+
+Important notes:
+
+1. product page: liquid block liquid hard changed.
+
+*/
+
+/* code */
+
+{% comment %}
+        <pre>
+        {% for color_option in product.options_by_name['Color'].values %}
+
+            {% assign vars2 = product.variants | where: "option1", color_option %}
+
+             {% for va in vars2 %}
+              {% if forloop.index <3 %}
+                  <img src="{{ va.image | img_url }}">
+              {% endif %}
+            {% endfor %}
+
+        {% endfor %}
+        </pre>
+     {% endcomment %}

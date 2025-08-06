@@ -1,0 +1,73 @@
+{%- for color in product.options_by_name['color'].values -%}
+        {%- if forloop.index == 1 -%}
+            {%- if product.metafields.global.c1_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c1_desc }}  
+                </p>
+            {%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- if forloop.index == 2 -%}
+            {%- if product.metafields.global.c2_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c2_desc }}  
+                </p>
+            {%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
+
+        {%- if forloop.index == 3 -%}
+            {%- if product.metafields.global.c3_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c3_desc }}  
+                </p>
+            {%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
+
+        {%- if forloop.index == 4 -%}
+            {%- if product.metafields.global.c4_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c4_desc }}  
+                </p>
+            {%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
+
+        {%- if forloop.index == 5 -%}
+            {%- if product.metafields.global.c5_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c5_desc }}  
+                </p>
+            {%- endif -%}
+		  {%- continue -%}
+        {%- endif -%}
+
+		{%- if forloop.index == 6 -%}
+            {%- if product.metafields.global.c6_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c6_desc }}  
+                </p>
+            {%- endif -%}
+		  {%- continue -%}
+        {%- endif -%}
+		
+		{%- if forloop.index == 7 -%}
+            {%- if product.metafields.global.c7_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c7_desc }}  
+                </p>
+            {%- endif -%}
+		  {%- continue -%}
+        {%- endif -%}
+
+		{%- if forloop.index == 8 -%}
+            {%- if product.metafields.global.c8_desc != blank -%}
+                <p data-sd-color="{{ color }}" >
+                  {{ product.metafields.global.c8_desc }}  
+                </p>
+            {%- endif -%}
+		  {%- continue -%}
+        {%- endif -%}
+
+{%- endfor -%}

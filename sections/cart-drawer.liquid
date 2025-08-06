@@ -1,0 +1,392 @@
+{% assign f_cart_countdown = shop.metafields['foxecom-bs-kit']['cart-countdown'] %}
+{% assign bag = all_products['vanilla-moon-shoe-bag'] %}
+<div
+  style="--tw-bg-opacity: 0;"
+  class="scd__wrapper touch-none hidden transition-colors duration-300 bg-black fixed z-[100] inset-0"
+>
+  <div class="scd__content transition-transform duration-300 translate-x-0 translate-x-full ml-auto min-h-full md:w-[450px] bg-white z-50">
+    <button class="scd__close p-2 cursor-pointer absolute">
+      {% render 'icon', name: 'times', size: 'large' %}
+    </button>
+    <form action="{{ routes.cart_url }}" method="post" class="checkout-form flex flex-col h-full" novalidate>
+      <div class="scd__header mx-6 py-4 md:pt-6">
+        <h3 class="text-2xl font-medium">Cart</h3>
+        {% if f_cart_countdown.show_on_drawer == true and template.name != 'cart' %}
+          {% render 'foxkit-cart-countdown' %}
+        {% endif %}
+        {% render 'foxkit-cart-goal' %}
+
+        {%- if cart.items.size > 0 -%}
+          <div class="ga-fs-text">You are eligibile for free shipping!</div>
+        {% endif %}
+      </div>
+
+      <div class="scd__body sf__custom_scroll overscroll-contain px-6 pb-4 flex flex-col flex-grow">
+        {%- if cart.items.size > 0 -%}
+          <div class="scd__items">
+            <div id="upsell-item" class="scd-item" data-index="">
+              <div class="scd-item__inner flex items-start">
+                <div class="scd-item__image">
+                  <a href="/products/vanilla-moon-shoe-bag" class="ga-u-img block" style="--aspect-ratio:0.675">
+                    <img src="{{ bag.images[0].src | img_url : '500x' }}" alt="">
+                  </a>
+                  <div class="ga-a-cart">
+                    <span is="add-bag-btn" data-v-id="{{bag.variants[0].id}}" data-id="{{bag.id}}"> Add </span>
+                  </div>
+                </div>
+                <div class="scd-item__info">
+                  <a href="/products/vanilla-moon-shoe-bag" class="font-medium hover:underline"
+                    >Never refuse to reuse!</a
+                  >
+                  <div class="scd-item__variant mb-1">
+                    <p class="ga-p-desc">
+                      Add a trendy, up-cycled shoe bag to your purchase. With mesh on the reverse for visibility and
+                      ventilation, this versatile bag is your perfect travel and shoe storage companion. All proceeds
+                      from the sale of these bags are donated to different impact initiatives.
+                      <a href="{{bag.url}}">Read more</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% for item in cart.items %}
+              {% render 'cart-drawer-item', item: item %}
+            {% endfor %}
+          </div>
+        {%- else -%}
+          <div class="scd-empty-msg">
+            {{ 'cart.general.empty' | t }}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="scd__footer py-4 px-6">
+        {% render 'cart-addons' %}
+        <div class="scd__summary mb-4 pt-4" data-cart-summary>
+          <div data-discounts>
+            <ul class="scd-cart__discounts" role="list" data-discounts-list>
+              {% unless cart.cart_level_discount_applications.size == 0 %}
+                {% for discount in cart.cart_level_discount_applications %}
+                  <li>
+                    {% render 'icon', name: 'discount' %}
+                    <span>{{ discount.title | upcase }}&nbsp;(-{{ discount.total_allocated_amount | money }})</span>
+                  </li>
+                {% endfor %}
+              {% endunless %}
+            </ul>
+          </div>
+          <div class="s-text">
+            <span>Shipping & taxes calculated at checkout</span>
+          </div>
+          <!--
+            <a class="ga-checkout" href="/checkout" data-cart-subtotal>
+              <span class="c-text font-medium">Checkout</span>
+              <span class="scd__subtotal-price font-medium sf-currency" data-cart-subtotal-price>{{ cart.total_price | money }}</span>
+            </a>
+          -->
+          <!-- Magic Checkout 1CC Begins -->
+          {%- if shop.metafields.magic_checkout.oneClickCheckoutEnabled == false -%}
+            <a class="ga-checkout" href="/checkout" data-cart-subtotal>
+              <span class="c-text font-medium">Checkout</span>
+              <span class="scd__subtotal-price font-medium sf-currency" data-cart-subtotal-price>
+                {{- cart.total_price | money -}}
+              </span>
+            </a>
+          {%- else -%}
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px"
+              ><input type="checkbox" id="magic-gift-card-cart-drawer-checkbox">Pay via gift card</label
+            >
+
+            <!-- <a onclick="handleMagicClickOnDrawer(event)" class="ga-checkout" data-cart-subtotal>
+              <span class="c-text font-medium">Checkout</span>
+              <span class="scd__subtotal-price font-medium sf-currency" data-cart-subtotal-price>
+                {{- cart.total_price | money -}}
+              </span>
+            </a> -->
+             <a href="/checkout" class="ga-checkout" data-cart-subtotal>
+              <span class="c-text font-medium">Checkout</span>
+              <span class="scd__subtotal-price font-medium sf-currency" data-cart-subtotal-price>
+                {{- cart.total_price | money -}}
+              </span>
+            </a> 
+          {%- endif -%}
+
+          <!-- Magic Checkout 1CC Ends -->
+        </div>
+        <div class="flex flex-col items-center">
+          {% assign show_terms = false %}
+          {% if settings.agree_text != blank and settings.show_agree_on_cart %}
+            {% render 'agree-terms-checkbox' %}
+            {% assign show_terms = true %}
+          {% endif %}
+
+          {% comment %}
+            <button type="submit" class="sf__btn sf__btn-primary w-full scd__checkout mb-3" name="checkout"{% if show_terms %} data-terms-action disabled{% endif %}>
+              {{ 'cart.general.checkout' | t }}
+            </button>
+
+
+            <a class="underline" href="{{ routes.cart_url }}">
+              {{ 'cart.general.viewcart' | t }}
+            </a>
+          {% endcomment %}
+        </div>
+        {% if settings.cart_drawer_trust_badge %}
+          <div class="scd__trust-badge mt-2">
+            <img
+              src="{{ settings.cart_drawer_trust_badge | img_url: '840x' }}"
+              loading="lazy"
+              width="400"
+              height="100"
+              alt="Trust secure badge"
+            >
+          </div>
+        {% endif %}
+      </div>
+      <div class="scd__overlay inset-0"></div>
+    </form>
+  </div>
+</div>
+
+<style>
+    .ga-a-cart span {
+      display: block;
+      border: 1px solid #303030;
+      max-width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      color: #ffffff;
+      background: #303030 !important;
+      margin-top: 10px;
+      padding: 2px;
+      cursor: pointer;
+      font-size: 14px;
+  }
+
+    a.ga-u-img {
+      width: 110px;
+      height: 110px;
+      margin-top: 10px;
+      margin-left: 0px;
+  }
+
+
+
+   #shopify-section-cart-drawer .scd-item__image {
+      min-height: 135px;
+  }
+
+  #shopify-section-cart-drawer  .scd__close {
+      top: 3.7vw;
+      right: 6%;
+  }
+      p.ga-p-desc {
+      text-transform: initial;
+      padding-bottom: 11%;
+  }
+
+    select {
+
+      color: black;
+      font-family: 'Lato';
+      opacity: 0.8;
+      letter-spacing: 1px;
+  }
+
+    #shopify-section-cart-drawer .notification {display:none !important;}
+
+
+    .s-text,
+    #shopify-section-cart-drawer .scd-empty-msg{
+      color: #7D7D7D;
+      font-size: 14px;
+      margin-bottom: 15px;
+  }
+
+
+    a.ga-checkout > .c-text:after {
+      content: '•';
+      padding-left: 30px;
+      padding-right: 30px;
+  }
+
+    #shopify-section-cart-drawer  .scd__wrapper .scd__footer .scd__subtotal-price {
+      padding: 0px;
+      margin-bottom: 0px;
+      color: inherit;
+      font-size: inherit;
+      font-weight: 500;
+      -webkit-font-smoothing: auto;
+      line-height: 1.4;
+      text-shadow: none;
+  }
+
+    a.ga-checkout {
+      padding: 15px;
+      background: #1C1B1B;
+      width: 100%;
+      display: flex;
+      color: white;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      text-transform: uppercase;
+      font-size: 15px;
+      font-family: 'Lato';
+  }
+
+    #shopify-section-cart-drawer .scd__content {
+      background: #E5E5E5 !important;
+          padding-top: 4%;
+  }
+
+    #shopify-section-cart-drawer .scd__header h3 {
+      text-align: left;
+      padding-left: 40px;
+      font-size: 18px;
+      letter-spacing: 1px;
+      padding-right: 40px;
+      text-transform: uppercase;
+  }
+
+    .ga-fs-text {
+      padding-left: 40px;
+      border-top: 1px solid #D6D6D6;
+      border-bottom: 1px solid #D6D6D6;
+      padding-right: 40px;
+      padding-top: 8px;
+      margin-top: 4%;
+      padding-bottom: 8px;
+      color: #7D7D7D;
+      font-size: 14px;
+  }
+    #shopify-section-cart-drawer  .scd__body {
+      padding-left: 10%;
+      padding-right: 10%;
+  }
+
+    #shopify-section-cart-drawer  .scd__items .scd-item:last-child .scd-item__inner {
+      border-bottom: 0px !important;
+  }
+
+     #shopify-section-cart-drawer  .scd__wrapper .scd-item__quantity{gap:0px;}
+
+    #shopify-section-cart-drawer  .scd__wrapper .scd-item__info .scd-item__price {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1;
+      color: #303030;
+  }
+
+    #shopify-section-cart-drawer .scd__wrapper .scd-item__quantity {
+      gap: 0px;
+      border: 1px solid #d6d6d6;
+      border-radius: 0px !important;
+
+  }
+
+    #shopify-section-cart-drawer  .scd__wrapper .scd-item__quantity input{
+
+          height: 28px;
+      width: 31px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #shopify-section-cart-drawer  .scd__wrapper .scd-item__btn{border-color:#D6D6D6 !important;     font-size: 17px;   border: 0px !important;}
+
+     #shopify-section-cart-drawer .scd__wrapper .scd-item__quantity input{border:0px !important}
+
+   #shopify-section-cart-drawer   p.scd-item__variant-option {
+      letter-spacing: 0.5px !important;
+      font-size: 12.5px !important;
+      margin-right: 0px !important;
+      color: #606060 !important;
+  }
+
+  #shopify-section-cart-drawer  .scd__wrapper .scd-item__info .scd-item__prices {
+      margin: 0px;
+      margin-top: -3px;
+  }
+
+   #shopify-section-cart-drawer  .scd__wrapper .scd__body .scd-item__info > a {
+      display: inline-block;
+      font-family: 'Lato';
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+     text-decoration:none !important;
+      color: #303030;
+      padding-bottom: 0.25rem;
+  }
+
+   #shopify-section-cart-drawer  p.scd-item__variant-option {
+      font-size: 12.5px;
+      margin-right: 0px;
+      color: #606060;
+  }
+
+   #shopify-section-cart-drawer  .scd-item__info {
+      padding-top: 3%;
+  }
+    #shopify-section-cart-drawer  .scd-item__inner {
+      padding-top: 5%;
+      border-bottom: 1px solid #D6D6D6;
+      /* border-top: 1px solid #D6D6D6; */
+  }
+
+    #shopify-section-cart-drawer  .scd-item {
+      padding: 0px;
+  }
+
+     #shopify-section-cart-drawer   .scd-item__remove {
+      font-size: 14px;
+      opacity: 1;
+      letter-spacing: 0.5px !important;
+      font-size: 12.5px !important;
+      margin-right: 0px !important;
+      color: #606060 !important;
+      padding-right: 0px !important;
+  }
+
+     #shopify-section-cart-drawer .scd__footer {
+      padding-top: 0;
+      background: transparent;
+      box-shadow: none;
+      border-top: 1px solid #d6d6d6;
+  }
+
+    #shopify-section-cart-drawer .scd__wrapper .scd-item__info .scd-item__variant{
+      flex-direction:row;
+      justify-content:space-between;
+    }
+
+    #shopify-section-cart-drawer  .scd__header {
+      text-align: left;
+      margin: 0px;
+      padding: 0px;
+     /* border-top: 1px solid #D6D6D6;
+      border-bottom: 1px solid #D6d6d6;*/
+  }
+
+     #shopify-section-cart-drawer .scd-item__image img {
+      filter: brightness(0.9);
+  }
+
+
+
+     #shopify-section-cart-drawer .scd-item__image{border:0px;}
+
+    .has-upsell .ga-a-cart{display:none !important}
+
+
+    @media(max-width:800px){
+
+        a.ga-u-img {
+          width: 65px;
+          height: 65px;
+          margin-top: 10px;
+          margin-left: 0px;
+      }
+    }
+</style>

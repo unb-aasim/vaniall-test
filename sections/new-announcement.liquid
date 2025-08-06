@@ -1,0 +1,303 @@
+<style>
+    .ann-offer-timer {
+      display: inline-block;
+      margin-left: 0;
+  }
+    @media screen and (max-width: 1000px){
+      .ann-para-bold{
+        display: flex;
+      }
+
+  }
+
+    @media screen and (max-width: 720px){
+      .announcement-slider--mobile span{
+            padding: 0 3px !important;
+          }
+
+  }
+    @media screen and (max-width: 480px) {
+      .content {
+        /* border-top-left-radius: 12px; */
+        /* border-top-right-radius: 12px; */
+        /* margin-top: 5px; */
+      }
+      .announcement-bar-wr{
+        /* margin:0 5px; */
+      }
+    }
+
+      @media(max-width:786px)
+      {
+        .mobile_top_left.barcurr-showCurrencyOnly.baCountry-modern.baDropdownStyle {
+        right: 0 !important;
+          top: -1px !important;
+          .bacurr-dropdownChoices {
+        background: #E8E4D9;
+    ;
+    }
+
+
+      }
+</style>
+
+{%- liquid
+  assign color = section.settings.color
+  assign bg = section.settings.bg
+-%}
+
+
+{% if section.settings.show_announcement == true %}
+  <section class="announcement-bar-wr">
+    <div
+      class="close"
+      onclick="this.closest('.announcement-bar-wr')?.classList.add('hidden'); this.closest('.bacurr-choiceDesign')?.classList.add('hidden')"
+    >
+      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.8174 4.61035L4.61052 13.8172" stroke="#6E171D"/>
+        <path d="M13.8027 13.8174L4.59587 4.61052" stroke="#6E171D"/>
+      </svg>
+    </div>
+    <div class="content" style="color: {{ color }}; {% if  bg != blank %}background: {{ bg }};{% endif %}">
+      <ga-slider
+        class="announcement-slider-wr hdl-slider-wr"
+      >
+        {% for block in section.blocks %}
+          {%- liquid
+            assign text = block.settings.text
+            assign url = block.settings.link
+          -%}
+          <div class="slide">
+            {% if text != blank %}
+              {% if url != blank %}
+                {{ text | link_to: url }}
+              {% else %}
+                {{ text }}
+              {% endif %}
+            {% endif %}
+            {% if section.settings.show-timer %}
+             <div class="ann-offer-timer">
+              <p class="ann-para-bold">
+                <span class="hours" id="ann-timer-hour"></span>
+                <span>H</span>
+                <span>:</span>
+                <span class="minutes" id="ann-timer-minute"></span>
+                <span>M</span>
+                <span>:</span>
+                <span class="seconds" id="ann-timer-second"></span>
+                <span>S</span>
+              </p>
+            </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </ga-slider>
+      <div
+        class="announcement-slider--mobile"
+      >
+        {%- for index in (0..0) -%}
+          {% for block in section.blocks %}
+            {%- liquid
+              assign text = block.settings.text
+              assign url = block.settings.link
+            -%}
+            {% if text != blank %}
+              <span>
+                {% if url != blank %}
+                  {{ text | link_to: url }}
+                {% else %}
+                  {{ text }}
+                {% endif %}
+
+              {% if section.settings.show-timer %}
+                <div class="ann-offer-timer">
+                  <p class="ann-para-bold">
+                    <span class="hours" id="ann-timer-hour"></span>
+                    <span>H</span>
+                    <span>:</span>
+                    <span class="minutes" id="ann-timer-minute"></span>
+                    <span>M</span>
+                    <span>:</span>
+                    <span class="seconds" id="ann-timer-second"></span>
+                    <span>S</span>
+                  </p>
+                </div>
+                {% endif %}
+              </span>
+            {% endif %}
+          {% endfor %}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <style>
+        .announcement-slider--mobile {
+            display: none;
+            width: 100%;
+            height:auto;
+            overflow: hidden;
+
+            /* animation: marquee 70s linear infinite; */
+
+        }
+
+        .announcement-slider--mobile span {
+            display: inline-block;
+            padding-inline: 20px;
+            font-size: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+
+
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @media (max-width: 720px){
+          .announcement-slider-wr {
+              display: none;
+          }
+
+          .announcement-slider--mobile {
+              display: block;
+              /* display: inline-block; */
+             text-align: center;
+                padding: 8px 0 6px;
+        }
+            .baDropdownStyle.barcurr-showCurrencyOnly .bacurr-choiceDesign {
+        top: -2px !important;
+
+      }
+          .baDropdownStyle .bacurr-choiceDesign:after {
+                margin-bottom: 1px;
+              }
+
+    .announcement-slider--mobile span{display: block;}
+
+          }
+        }
+
+        /* ////////////////// */
+
+        .announcement-slider--mobile {
+      width: 100%;
+      overflow: hidden; /* Hides anything outside the container */
+      position: relative;
+    }
+
+    .announcement-slider--mobile span {
+      display: inline-block;
+      white-space: nowrap; /* Prevents the text from wrapping */
+      animation: marquee 20s linear infinite; /* Adjust the speed as needed */
+    }
+
+    .announcement-slider--mobile a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Marquee animation */
+    @keyframes marquee {
+      0% {
+        transform: translateX(100%); /* Start from the right edge */
+      }
+      100% {
+        transform: translateX(-100%); /* End at the left edge */
+      }
+    }
+
+    /* Duplicate the text in the background without adding extra HTML */
+    .announcement-slider--mobile span::after {
+      content: attr(data-text);
+      visibility: hidden;
+      position: absolute;
+      left: 100%;
+    }
+  </style>
+  {% endif %}
+
+<script>
+  let deadline2 = new Date("{{ section.settings.timer }}").getTime();
+  let x2 = setInterval(function () {
+    let now2 = new Date().getTime();
+    let t2 = deadline2 - now2;
+
+    let hours2 = Math.floor(t2 / (1000 * 60 * 60));
+    let minutes2 = Math.floor((t2 % (1000 * 60 * 60)) / (1000 * 60));
+    let seconds2 = Math.floor((t2 % (1000 * 60)) / 1000);
+
+    for (let i = 0; i <= 1; i++) {
+      document.querySelectorAll(".hours")[i].innerHTML = hours2;
+      document.querySelectorAll(".minutes")[i].innerHTML = minutes2;
+      document.querySelectorAll(".seconds")[i].innerHTML = seconds2;
+    }
+
+    if (t2 < 0) {
+      clearInterval(x2);
+      for (let i = 0; i <= 1; i++) {
+        document.querySelectorAll(".hours")[i].innerHTML = "0";
+        document.querySelectorAll(".minutes")[i].innerHTML = "0";
+        document.querySelectorAll(".seconds")[i].innerHTML = "0";
+      }
+    }
+  }, 1000);
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": true
+    },
+    {
+    "type": "color",
+        "label": "Color",
+        "id": "color",
+        "default": "#000000"
+    },
+    {
+        "type": "color_background",
+        "label": "Background",
+        "id": "bg"
+    },
+    {
+    "type": "text",
+    "id": "timer",
+    "label": "Countdown timer",
+    "default": "feb 14, 2025 23:59:00"
+    },
+    {
+      "type": "checkbox",
+      "id": "show-timer",
+      "label": "Show timer",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+        "type": "text",
+        "name": "Text",
+        "settings": [
+            {
+                "type": "text",
+                "label": "Text",
+                "id": "text"
+            },
+            {
+                "type": "url",
+                "label": "Link",
+                "id": "link"
+            }
+        ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,198 @@
+
+    <style>
+        .points-container {
+             padding: 60px 158px 86px 158px;
+        }
+        .points-alignment {
+             max-width: 1100px;
+             margin: 0 auto;
+        }
+      .points-box img{
+           width: 66px;
+           height: 66px;
+        }
+        .points-grid-container {
+            display: grid;
+            column-gap: 50px;
+            row-gap: 63px;
+            padding: 10px;
+            margin: 30px 0px 0;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .points-box .points-signup-para,
+        .points-celebrate-para,
+        .points-followinsta,
+        .points-placeorder,
+        .points-placeorder,
+        .points-Customerreward,
+        .points-Friendreward {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 19.2px;
+            color: #333333;
+          opacity: .7;
+        }
+
+        .points-head h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 40.8px;
+            letter-spacing: -2%;
+            text-align: center;
+            color: #333333;
+        }
+
+        .points-box {
+            background-color: white;
+            /* color: white; */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 235px;
+            padding: 26px;
+            flex-direction: column;
+            display: flex;
+            height: 222px;
+            width: 306px;
+            font-size: 24px;
+            border-radius: 8px;
+            /* margin: 0 auto; */
+           filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        .points-box .points-para {
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 36px;
+          text-align: center;
+         color: #333333;
+        }
+
+        /* 3 boxes per row for laptops (screen width 1024px and above) */
+        @media (min-width: 1024px) {
+            .points-grid-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 50px;
+               place-items: center;
+                
+            }
+              .points-box {
+               /* width: auto; */
+            }
+        }
+
+      @media (max-width: 1270px) {
+         .points-box .points-para {
+            font-size: 25px;
+            font-weight: 500;
+            line-height: 25px;
+        }
+           .points-box {
+               width: auto;
+            }
+      }
+
+        /* 2 boxes per row for tablets (screen width 768px to 1023px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .points-grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+            .points-box {
+               width: auto;
+            }
+            .points-container {
+                padding: 20px;
+            }
+        }
+
+        /* 1 box per row for mobile devices (screen width below 768px) */
+        @media (max-width: 767px) {
+            .points-grid-container {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 20px;
+            }
+              .points-box {
+               width: auto;
+            }
+            .points-container {
+                padding: 40px 20px;
+            }
+          .points-box .points-para{
+            font-size: 20px;
+          }
+          .points-head h1{
+            font-size: 26px;
+          }
+        }
+    </style>
+ <div class="points-container" style="background-color: {{ section.settings.background_color }}">
+   <div class="points-alignment">
+     <div class="points-head">
+         <h1 class="points-heading">{{ section.settings.heading }}</h1>
+     </div>
+     <div class="points-grid-container">
+         {% for block in section.blocks %}
+             <div class="points-box">
+                 <p class="points-signup-para">{{ block.settings.title }}</p>
+                 <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image }}">
+                 <p class="points-para">{{ block.settings.points }}</p>
+             </div>
+         {% endfor %}
+     </div>
+   </div>
+ </div>
+
+
+  {% schema %}
+ {
+   "name": "Earn Points",
+   "settings": [
+     {
+       "type": "text",
+       "id": "heading",
+       "label": "Section Heading",
+       "default": "More ways to earn points"
+     },
+     {
+       "type": "color",
+       "id": "background_color",
+       "label": "Background Color",
+       "default": "#F3F1EB"
+     }
+   ],
+   "blocks": [
+     {
+       "type": "box",
+       "name": "Box",
+       "settings": [
+         {
+           "type": "text",
+           "id": "title",
+           "label": "Title",
+           "default": "Signup"
+         },
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         },
+         {
+           "type": "text",
+           "id": "points",
+           "label": "Points",
+           "default": "2000 Points"
+         }
+       ]
+     }
+   ],
+   "presets": [
+     {
+       "name": "Earn Points",
+       "category": "Custom"
+     }
+   ]
+ }
+ {% endschema %}
+ 

@@ -1,0 +1,562 @@
+<style>
+  .blog_list_container {
+    max-width: 100%;
+    padding: 0 30px;
+    margin: 0 auto;
+  }
+  .img_container {
+    margin-bottom: 120px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .img_container img {
+  display: block;
+  }
+  .img_container .hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  }
+  .blog_list_container .img_date {
+    background: rgba(112, 112, 112, 0.5);
+    border-radius: 2px;
+    position: absolute;
+    top: 5%;
+    left: 3%;
+    padding: 0 3px;
+    border: 0.5px solid #707070;
+  }
+  .blog_list_container .img_date time {
+    color: #fff;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .sf-aside-content .recent_post {
+    grid-column: 1 / -1;
+  }
+  .article_card_author {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    padding: 20px 0;
+  }
+  .article_card_author span.sf__blog-cardTags {
+    font-size: 14px;
+    line-height: 100%;
+    font-weight: 400;
+    color: rgba(37, 37, 37, 0.8);
+  }
+  .article_card_author span.author_name {
+    font-size: 14px;
+    line-height: 100%;
+    color: rgba(37, 37, 37, 0.8);
+    font-style: italic;
+   }
+    h3.sf__blog-cardTitle a {
+    font-size: 22.5px;
+    line-height: 34px;
+    color: rgba(70, 54, 42, 1);
+    }
+  .sf__blog-card .sf__blog-cardContent .sf__blog-cardTitle {
+    margin: 20px 0 15px 0; 
+   }
+  .sf__blog-card .sf__blog-cardContent .sf__blog-cardExcerpt {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: rgba(79, 79, 79, 0.8);
+    font-weight: 400;
+  }
+  .sf__blog-card .sf__blog-cardContent .sf__blog-cardReadmore {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    color: #000000CC;
+  }
+  .sf__blog-card .sf__blog-cardContent .sf__blog-cardReadmore:before {
+    background-color: #000000CC;
+    bottom: 16%;
+  }
+  .read_more_container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sf-sharing__socials  span.share_title {
+    font-size: 12px;
+    font-weight: 400;
+    color: #25252599;
+    margin-right: 15px;
+  }
+  .sf-sharing__socials a svg {
+    height: 13px;
+    width: 13px;
+    color: #25252599;
+    fill: #25252599;
+  }
+  .sf-sharing__socials .sf-sharing__socials-list { 
+    align-items: center;
+  }
+  .blog_list_container .sf__blog-card:hover .sf__blog-cardImage img {
+    transform: scale(1);
+  }
+  .blog_list_container .overlay {
+    position: absolute;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    height: 100%;
+    top: 0;
+    transform: translateY(100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+   }
+  .sf__blog-card:hover .overlay {
+   transform: translateY(0);
+  }
+  .blog_list_container .sf__blog-card .overlay span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 15px;
+    line-height: 18px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .sf-block-aside .sf-aside-title {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #0000004D;
+  font-weight: 400;
+  color: #252525CC;
+  }
+  .blog_list_container .grid {
+    row-gap: 60px;
+    column-gap: 50px;
+  }
+  @media (max-width: 768px) {
+   .blog_list_container {
+    max-width: 100%;
+    margin: 0 20px;
+    padding: 0;
+   } 
+   .blog_list_container .grid {
+    row-gap: 35px;
+    }
+   .sf__blog-card .sf__blog-cardContent .sf__blog-cardTags {
+     margin-bottom: 0; 
+     font-size: 13px;
+   }
+   .article_card_author span.author_name {
+    font-size: 11px;
+    line-height: 100%;
+   }
+   .sf__blog-card .sf__blog-cardContent {
+    padding-top: 0px;
+   }
+   .article_card_author {
+    padding: 16px 0;
+   }
+   .sf__blog-card .sf__blog-cardContent .sf__blog-cardTitle {
+    margin: 15px 0 15px 0;
+   }
+    h3.sf__blog-cardTitle a {
+    font-size: 20px;
+    line-height: 28px;
+    }
+    .sf__blog-card .sf__blog-cardContent .sf__blog-cardReadmore {
+    font-size: 12px;
+    }
+    .sf-block-aside {
+    margin-top: 24px;
+    }
+    .sf-block-aside .sf-aside-title {
+    font-size: 22px;
+    }
+    .blog_list_container .img_date time {
+    font-size: 11px;
+    line-height: 16px;
+    }
+  .img_container {
+    margin-bottom: 50px;
+  }
+  main#MainContent {
+  padding-top: 72px;
+  }
+  }
+
+  .img_container .img-content {
+    position: absolute;
+  }
+
+  .img_container .blog-heading, .img_container .blog-sub-heading {
+    color: #fff;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .img_container .blog-heading {
+    font-size: 3.2rem;
+  }
+
+  .img_container .blog-sub-heading {
+    font-size: 20px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .img_container:hover .hover-img {
+      opacity: 1;
+    }
+  }
+  @media screen and (max-width: 1200px) {
+    .img_container .blog-heading {
+      font-size: 2.2rem;
+    }
+  
+    .img_container .blog-sub-heading {
+      font-size: 1.6rem;
+    }
+  }
+  @media screen and (max-width: 900px) {
+    .img_container .blog-heading {
+      font-size: 2rem;
+    }
+  
+    .img_container .blog-sub-heading {
+      font-size: 1.4rem;
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .img_container .blog-heading {
+      font-size: 1.6rem;
+    }
+  
+    .img_container .blog-sub-heading {
+      font-size: 18px;
+      line-height: 22px;
+    }
+  }
+</style>
+{%- assign item = section.settings -%}
+{%- paginate blog.articles by item.blog_list -%}
+{% capture container %}
+    {{ section.settings.container }}
+{% endcapture %}
+<section
+  data-section-type="blog-template"
+  data-section-id="{{ section.id }}"
+  class="pb-10 lg:pb-12 xl:pb-24">
+  <div class="img_container">
+    <!-- <img class="default-img" src="{{ section.settings.img1 | image_url }}" width="100%" height="auto"> -->
+    <picture>
+      <source media="(max-width: 768px)" srcset="{{ section.settings.img1-mob | image_url }}">
+      <img class="default-img" src="{{ section.settings.img1 | image_url }}" alt="Header Image" height="auto" width="100%">
+    </picture>
+    <img class="hover-img" src="{{ section.settings.img2 | image_url }}" width="100%" height="auto">
+    
+    <div class="img-content">
+      <h1 class="blog-heading">{{ section.settings.heading }}</h1>
+      <p class="blog-sub-heading">{{ section.settings.sub-heading }}</p>
+    </div>
+  </div>
+  <div class="blog_list_container">
+    {% comment %}<div class="sf__page-header section__header">
+      <h1 class="text-center section__heading">{{ blog.title }}</h1>
+      {% render 'breadcrumb', justify: 'center' %}
+    </div>
+      {% endcomment %}
+    <div class="mx-auto">
+        {% if item.show_sidebar and section.blocks != blank %}
+          {%- case item.layout -%}
+            {%- when 'left_column' -%}
+            <div class="flex flex-wrap flex-row-reverse -mx-4">
+              <div class="w-full lg:w-9/12 px-4">
+                  <div class="grid grid-cols-1 {% if section.settings.view == 'grid' %} md:grid-cols-{{ section.settings.show_item_per_row | minus: 1 }} lg:grid-cols-{{ section.settings.show_item_per_row }}{% endif %} gap-8">
+                    {%- for article in blog.articles -%}
+                        {% render 'article-card', article: article, view: item.view %}
+                    {% endfor %}
+                  </div>
+                {%- if paginate.pages > 1 -%}
+                <div class="flex justify-center my-7 lg:my-16">
+                  {%- render 'pagination', paginate: paginate -%}
+                </div>
+                {%- endif -%}
+              </div>
+              <div class="w-full lg:w-3/12 px-4">
+                {% include 'blog-sidebar' %}
+              </div>
+            </div>
+            {%- else -%}
+            <div class="flex flex-wrap -mx-4">
+              <div class="w-full lg:w-9/12 px-4">
+                  <div class="grid grid-cols-1 {% if section.settings.view == 'grid' %}grid-cols-2 md:grid-cols-{{ section.settings.show_item_per_row | minus: 1 }} lg:grid-cols-{{ section.settings.show_item_per_row }}{% endif %} gap-8">
+                    {%- for article in blog.articles -%}
+                        {% render 'article-card', article: article, view: item.view %}
+                    {% endfor %}
+                  </div>
+                {%- if paginate.pages > 1 -%}
+                <div class="flex justify-center my-7 lg:my-16">
+                  {%- render 'pagination', paginate: paginate -%}
+                </div>
+                {%- endif -%}
+              </div>
+              <div class="w-full lg:w-3/12 px-4">
+                {% include 'blog-sidebar' %}
+              </div>
+            </div>
+          {%- endcase -%}
+        {% else %}
+            <div class="grid grid-cols-1 {% if section.settings.view == 'grid' %}grid-cols-2 md:grid-cols-{{ section.settings.show_item_per_row | minus: 1 }} lg:grid-cols-{{ section.settings.show_item_per_row }}{% endif %} gap-8">
+                {%- for article in blog.articles -%}
+                    {% render 'article-card', article: article, view: item.view %}
+                {% endfor %}
+            </div>
+          {%- if paginate.pages > 1 -%}
+          <div class="flex justify-center mt-7 lg:mt-15">
+            {%- render 'pagination', paginate: paginate -%}
+          </div>
+          {%- endif -%}
+        {% endif %}
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Blog pages",
+  "settings": [
+    {
+    "type": "image_picker",
+    "id": "img1",
+    "label": "Image1"
+    },
+    {
+    "type": "image_picker",
+    "id": "img1-mob",
+    "label": "Image1 Mobile"
+    },
+    {
+    "type": "image_picker",
+    "id": "img2",
+    "label": "Image2"
+    },
+    {
+    "type": "text",
+    "id": "heading",
+    "label": "Heading"
+    },
+    {
+    "type": "text",
+    "id": "sub-heading",
+    "label": "Sub Heading"
+    },
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+        "type": "select",
+        "id": "container",
+        "label": "Container type",
+        "default": "container-fluid",
+        "options": [
+            {
+                "value": "container-fluid",
+                "label": "Default"
+            },
+            {
+                "value": "w-full",
+                "label": "Full width"
+            },
+            {
+                "value": "container",
+                "label": "Use container box"
+            }
+        ]
+    },
+    {
+      "type": "header",
+      "content": "Sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "label": "Show sidebar",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Placement",
+      "default": "right_column",
+      "options": [
+        {
+          "value": "left_column",
+          "label": "Left column"
+        },
+        {
+          "value": "right_column",
+          "label": "Right column"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "layout"
+    },
+    {
+      "type": "select",
+      "id": "view",
+      "label": "Layout",
+      "default": "grid",
+      "options": [
+        {
+          "label": "Grid",
+          "value": "grid"
+        },
+        {
+          "label": "List",
+          "value": "list"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "blog_list",
+      "label": "Posts to show",
+      "default": 6,
+      "min":2,
+      "max":12,
+      "step":1
+    },
+    {
+      "type":"range",
+      "id":"show_item_per_row",
+      "label":"Posts per row",
+      "min":2,
+      "max":6,
+      "step":1,
+      "default":3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "categories",
+      "name": "Widget categories",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Categories"
+        },
+        {
+          "type": "link_list",
+          "id": "list_blog",
+          "label": "Select categories menu"
+        }
+      ]
+    },
+    {
+      "type": "instagram",
+      "name": "Widget Instagram",
+      "limit": 1,
+      "settings": [
+          {
+              "type": "text",
+              "id": "title",
+              "label": "Title",
+              "default": "Instagram"
+          },
+          {
+            "type": "range",
+            "min": 4,
+            "max": 24,
+            "step": 1,
+            "id": "images_count",
+            "label": "Images to show",
+            "default": 4
+          }
+      ]
+  },
+    {
+      "type": "tags",
+      "name": "Widget tags",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tags"
+        }
+      ]
+    },
+    {
+      "type": "recent_post",
+      "name": "Widget recent posts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Recent Post"
+        },
+        {
+          "type": "blog",
+          "id": "sidebar_recent_blog_name",
+          "label": "Blog Name"
+        },
+        {
+          "type": "text",
+          "id": "sidebar_recent_blog_count",
+          "label": "Post Count",
+          "info": "Integer",
+          "default": "3"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_tags",
+          "label": "Show tags",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_author",
+          "label": "Show author",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_date",
+          "label": "Show date",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_excerpt",
+          "label": "Show excerpt",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "truncate",
+          "label": "Show Words",
+          "default": "15",
+          "info": "Integer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

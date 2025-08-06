@@ -1,0 +1,106 @@
+<section
+  id="newsletter-template--15640911675549__1644585426e35343d2"
+  class="sf__newsletter-section sf__newsletter-section-template--15640911675549__1644585426e35343d2"
+>
+  <div class="container section-my">
+    <div class="flex flex-wrap items-stretch">
+      <div class="w-full">
+        <div class="sf__newsletter-content px-4 md:px-0">
+          <div
+            class="newsletter__form-heading flex flex-wrap flex-col items-center text-center mb-6 md:mb-10 justify-center"
+          >
+            <div class="ga-nl-msg">DON'T MISS OUT</div>
+            <h3
+              class="hidden-br-mobile text-xl md:text-2xl xl:text-5xl text-black leading-tight rte"
+            >
+              Sign up and receive 10% off your first full priced order
+            </h3>
+            <div class="mt-3 w-full text-black opacity-40 rte">
+              <p>
+                Get the first look at new products, collaborations, events,
+                sales and more
+              </p>
+            </div>
+          </div>
+          <div class="newsletter__form-input w-full mx-auto">
+            <form
+              method="post"
+              action="/contact#ContactSubscribe"
+              id="ContactSubscribe"
+              accept-charset="UTF-8"
+              class="sf-newsletter"
+            >
+              <input type="hidden" name="form_type" value="customer" /><input
+                type="hidden"
+                name="utf8"
+                value="✓"
+              />
+
+              <input type="hidden" name="contact[tags]" value="newsletter" />
+
+              <div
+                class="flex items-center justify-center md:flex-row flex-col"
+              >
+                <div
+                  class="sf__newsletter-form-group sf__form-group-minimal flex md:w-1/4 w-full border-b-2 border-black"
+                >
+                  <input
+                    type="email"
+                    name="contact[email]"
+                    id="ContactSubscribe-email"
+                    value=""
+                    placeholder="EMAIL ADDRESS"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required=""
+                    class="w-full block pl-0 pr-4 placeholder-gray-500 placeholder-opacity-75 text-black bg-transparent py-2 newsletter__input-st"
+                  />
+                  <button
+                    type="submit"
+                    name="commit"
+                    class="newsletter-button flex flex-none items-center justify-center text-black"
+                  >
+                    <span>Submit</span>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="flex justify-center items-center newsletter__agreement-text"
+              >
+                <div class="agree-terms">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked=""
+                      name="agree_terms"
+                      value="yes"
+                      required=""
+                    />
+                    <span
+                      ><p>
+                        By subscribing to our newsletter you agree to our
+                        <a href="https://www.vanillamoon.in/terms.php"
+                          >terms of services.</a
+                        ><br />We’ll manage information about you as described
+                        in our
+                        <a href="https://www.vanillamoon.in/privacy_policy.php"
+                          >privacy policy.</a
+                        >
+                      </p></span
+                    >
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %} { "name": "GA Newsletter", "presets": [ { "name": "GA Newsletter" }
+] } {% endschema %}

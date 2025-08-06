@@ -1,0 +1,220 @@
+<!-- <div class="form-success hide" data-reset-success>
+  {{ 'customer.recover_password.success' | t }}
+</div> -->
+<div class="text-center sf__page-header section__header">
+  <h1 class="section__heading">{{ 'customer.login.title' | t }}</h1>
+  {% render 'breadcrumb', container: 'container', justify: 'center' %}
+</div>
+<div class="sf-customer__forms pb-7 md:pb-15 md:w-11/12 lg:w-3/4 xl:w-2/3 2xl:w-1/2 md:flex mx-auto">
+  <div class="sf-customer__login mx-4 lg:mx-10 md:w-1/2">
+    <h3 class="text-2xl font-medium mb:3 md:mb-6">
+      {%comment%} {{ 'customer.login.title' | t }} {%endcomment%}
+      REGISTERED CUSTOMERS
+    </h3>
+    <p>If you have an account, sign in with your email address or phone number.</p>
+    {% render 'form__login' %}
+  </div>
+  <div class="sf-customer__reset-password hidden mx-4 lg:mx-10 md:w-1/2">
+    <h3 class="text-2xl font-medium">{{ 'customer.recover_password.title' | t }}</h3>
+    <p class="mt-4 mb-2 text-color-secondary">{{ 'customer.recover_password.subtext' | t }}</p>
+    {% render 'form__recover-password' %}
+  </div>
+  <div class="mx-4 lg:mx-10 md:w-1/2 mt-12 md:mt-0">
+    <h3 class="text-2xl font-medium mb-6">
+      {%comment%}{{ 'customer.login.new_customer' | t }}{%endcomment%}
+      NEW CUSTOMERS
+    </h3>
+    <p class="mb-6 text-color-secondary">
+        {%comment%}{{ 'customer.register.description' | t }}{%endcomment%}
+      	Creating an account has many benefits: check out faster, keep more than one address, track orders and more.
+    </p>
+    <a
+      class="sf__btn sf__btn-primary"
+      href="{{ routes.account_register_url }}"
+    >
+      {%comment%}{{ 'customer.register.title' | t }}{%endcomment%}
+      create an account
+    </a>
+  </div>
+</div>
+
+<script>
+  setTimeout(()=>{
+    document.querySelector(`body.template-login a[href="/account/register"]`)?.removeAttribute("style");
+  }, 2000);
+</script>
+
+
+<style>
+  
+#MainContent .sf__page-header {
+  display: none;
+}
+
+#MainContent .sf-customer__forms {
+  margin-top: 50px;
+  width: auto;
+  max-width: 800px;
+  margin-bottom: 4rem;
+  justify-content: space-between;
+}
+
+.sf-customer__forms .sf-customer__login {
+  margin: 0;
+  width: 48.8%;
+}
+
+.sf-customer__forms>div:nth-child(3) {
+  margin: 0;
+  width: 48.8%;
+}
+
+.sf-customer__forms h3 {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgb(232, 232, 232);
+}
+
+.sf-customer__forms p {
+  margin-bottom: 1rem;
+  font-size: 16px;
+  font-weight: 300;
+  color: #4a4a4a;
+  line-height: 1.4;
+}
+
+.sf-customer__forms label {
+  display: inline-block;
+  padding-top: 12px;
+  padding-right: 15px;
+  margin-bottom: 1rem;
+  width: 100%;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #4a4a4a;
+  position: relative;
+}
+
+.sf-customer__forms input {
+  margin: 0;
+  padding: 0;
+  padding-right: 1rem;
+  border: none;
+  border-radius: 0;
+  width: 100%;
+  display: block;
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  border-bottom: 1px solid rgb(191, 191, 191);
+}
+
+.sf-customer__forms .sf-customer__reset-password-btn {
+  float: right;
+  margin: 0;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.sf-customer__forms .sf__btn-primary {
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+  margin-right: 8px;
+  padding: 7px 15px;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.sf-customer__forms label.ga-email::before {
+  content: "*";
+  color: #e02b27;
+  position: absolute;
+  top: 5px;
+  left: 43px;
+  font-size: 1.25rem;
+}
+
+.sf-customer__forms label.ga-password::before {
+  content: "*";
+  color: #e02b27;
+  position: absolute;
+  top: 5px;
+  left: 70px;
+  font-size: 1.25rem;
+}
+
+.sf-customer__forms label.ga-password {
+  margin-bottom: 24px;
+}
+  
+  	
+									/*  responsiveness  */
+  
+@media (max-width:864px){
+        #MainContent .sf-customer__forms {flex-direction: column;align-items: center;max-width: 540px;}
+    
+    .sf-customer__forms>div:nth-child(3) {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+    
+    .sf-customer__forms .sf-customer__login {
+        width: 100%;
+    }
+
+        .sf-customer__forms .sf__btn-primary {
+        width: 100%;
+    }
+    
+    .sf-customer__forms .sf-customer__reset-password-btn {order: 1;align-self: flex-end;}
+    
+    .sf-customer__forms .sf-customer__login form#customer_login {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (max-width:584px){
+        #MainContent .sf-customer__forms {
+        margin-top: 46px;
+    }
+    
+    hr.ga-hr-top {
+        padding-top: 12px !important;
+    }
+    
+    .sf-customer__forms .sf-customer__login {
+        flex: 0 0 100%;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .sf-customer__forms>div:nth-child(3) {
+        width: 100%;
+        padding: 0 15px;
+        margin-top: 1.5rem;
+    }
+
+    .sf-customer__forms .sf-customer__login form#customer_login {
+        display: block;
+    }
+    
+    .sf-customer__forms .sf__btn-primary {
+        width: auto;
+    }
+    
+}
+
+  
+</style>

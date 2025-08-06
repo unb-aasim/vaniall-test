@@ -1,0 +1,23 @@
+{% if shop.customer_accounts_enabled or shop.customer_accounts_optional %}
+{% if display_by == 'icon' %}
+    <a href="{{ routes.account_url }}" class="{{ box_size | default: 'py-3.5' }}">
+        <span class="sf__tooltip-item block sf__tooltip-bottom sf__tooltip-style-2">
+            <!-- <img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Website_Header_2.jpg?v=1662038636" /> -->
+            {% render 'icon', name: 'user', size: 'medium' %}
+            <span class="sf__tooltip-content">{{ 'layout.customer.account' | t }}</span>
+        </span>
+    </a>
+{% else %}
+    <a href="{{ routes.account_url }}" class="{{ box_size }} px-4 py-5">
+      {% if customer %}
+         {%if customer.first_name != "" %}
+            HI, {{ customer.first_name | upcase }}
+        {%else%}
+          {{ 'layout.customer.account' | t | upcase }}
+        {%endif%}
+      {%else%}
+          {{ 'layout.customer.account' | t | upcase }}
+      {% endif %}
+    </a>
+{% endif %}
+{% endif %}

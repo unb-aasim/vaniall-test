@@ -1,0 +1,44 @@
+{% assign default = 'products.product.add_to_cart' | t %}
+{% if is_preorder == nil %}
+  {%- capture is_preorder -%}
+    {%- render 'check-preorder', product: product -%}
+  {%- endcapture -%}
+{% endif %}
+{%- assign is_preorder = is_preorder | append: '' -%}
+
+{% if is_preorder == "true" %}
+  {% capture btn_text %}
+    {{ 'products.product.preorder' | t }}
+  {% endcapture %}
+  {% if btn_text contains 'translation missing' %}
+    {% capture btn_text %}Pre-order{% endcapture %}
+  {% endif %}
+  <input type="hidden" name="properties[Pre-order item]" value="true">
+  <input type="hidden" name="properties[_foxDiscount[plugin]]" value="PreOrder">
+  <input type="hidden" name="properties[_foxDiscount[offer_id]]" value="{{ product.metafields.foxkit.preorder.id }}">
+{% endif %}
+
+<div style="flex-grow: 1;" class="flex flex-wrap items-end op-pdp-qty-wr">
+  <button type="submit" name="add" class="hdl-ga-theme-add-to-cart add-to-cart sf__btn flex-grow flex-shrink not-change relative {{ class }} {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}" data-atc-text="{{ btn_text | default: default }}">
+    {% render 'atc-spinner' %}
+    <span class="not-change atc-text">
+      {% if product.available %}
+        {{ btn_text | default: default }}
+      {% else %}
+        {{ 'products.product.sold_out' | t }}
+      {% endif %}
+    </span>
+  </button>
+
+  <div class="ga-atc-wr hidden sf__btn hdl-ga-atc-wr sf__btn flex-grow flex-shrink not-change relative sf__btn-primary">
+    <div class="ga-atc-inner">
+      {% if product.tags contains 'coming-soon' %}
+        {% assign notifyText = settings.pdp_coming_soon_text %}
+      {% else %}
+        {% assign notifyText = 'Notify Me' %}
+      {% endif %}
+      <div class="ga-atc-btn hdl-ga-atc-btn">{{ notifyText }}
+      </div>
+    </div>
+  </div>
+</div>

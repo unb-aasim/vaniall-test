@@ -1,0 +1,100 @@
+<div
+  class="sf__pcard cursor-pointer sf-prod__block sf__pcard-style-1 hdl-pc"
+  :class="isProductOnSell(p) ? 'sf__pcard--onsale' : '' "
+  data-view="card"
+>
+  <form
+    method="post"
+    action="/cart/add"
+    accept-charset="UTF-8"
+    class="product-form"
+    enctype="multipart/form-data"
+    novalidate="novalidate"
+    :data-product-id="p.id"
+    :data-product-handle="p.handle"
+  >
+    <div class="ga-pc-media-cr">
+      <div class="sf__pcard-image">
+        <div class="overflow-hidden cursor-pointer relative sf__image-box">
+          <!-- images -->
+          <div class="flex justify-center items-center">
+            <a :href=" '/products/' + p.handle " class="block w-full" x-html="html('productImages', p)"> </a>
+          </div>
+          <!-- tags -->
+          <div class="sf__pcard-tags absolute flex flex-wrap" x-html="html('productTags', p)"></div>
+          <!-- soldout -->
+          <span class="flex ga-prod__tag--soldout" x-show="isProductSoldOut(p)"> Sold Out </span>
+        </div>
+      </div>
+      <!-- quick view -->
+      <div class="ga-qv-wr">
+        <a class="ga-qv-btn" href="#" @click.prevent="pc_submitHandler(p)">
+          <span>Quick View</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 4.62158C9.55805 4.62277 7.16659 5.31669 5.10332 6.62274C3.04005 7.9288 1.38963 9.7934 0.34375 12C1.38867 14.2073 3.03887 16.0725 5.10235 17.3787C7.16584 18.6849 9.5578 19.3784 12 19.3784C14.4421 19.3784 16.8341 18.6849 18.8975 17.3787C20.961 16.0725 22.6112 14.2073 23.6562 12C22.6103 9.7934 20.9599 7.9288 18.8966 6.62274C16.8333 5.31669 14.4419 4.62277 12 4.62158ZM12 18.3783C9.8305 18.3691 7.70427 17.7709 5.8483 16.6476C3.99233 15.5242 2.47632 13.9178 1.46215 12C2.46911 10.0762 3.98347 8.46482 5.84106 7.34046C7.69865 6.21611 9.82859 5.62171 12 5.62171C14.1713 5.62171 16.3012 6.21611 18.1588 7.34046C20.0164 8.46482 21.5308 10.0762 22.5378 12C21.5236 13.9178 20.0076 15.5242 18.1516 16.6476C16.2956 17.7709 14.1694 18.3691 12 18.3783ZM12 8.33578C11.2752 8.33578 10.5668 8.55068 9.96423 8.95331C9.36166 9.35594 8.892 9.92821 8.61467 10.5978C8.33734 11.2673 8.26477 12.004 8.40616 12.7148C8.54754 13.4256 8.89652 14.0785 9.40897 14.591C9.92142 15.1034 10.5743 15.4524 11.2851 15.5938C11.9959 15.7352 12.7326 15.6626 13.4022 15.3853C14.0717 15.1079 14.644 14.6383 15.0466 14.0357C15.4492 13.4331 15.6642 12.7247 15.6642 12C15.6642 11.0282 15.2781 10.0962 14.5909 9.409C13.9038 8.72183 12.9718 8.33578 12 8.33578ZM12 14.6642C11.473 14.6642 10.9579 14.5079 10.5198 14.2152C10.0817 13.9224 9.7402 13.5063 9.53855 13.0195C9.3369 12.5327 9.28414 11.997 9.38694 11.4802C9.48974 10.9634 9.74348 10.4887 10.1161 10.1161C10.4887 9.74351 10.9634 9.48977 11.4802 9.38697C11.997 9.28417 12.5327 9.33694 13.0195 9.53858C13.5063 9.74023 13.9224 10.0817 14.2152 10.5198C14.5079 10.958 14.6642 11.4731 14.6642 12C14.6633 12.7063 14.3824 13.3835 13.8829 13.8829C13.3835 14.3824 12.7063 14.6634 12 14.6642Z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="sf__pcard-content text-left">
+      <div class="mt-3 lg:mt-5">
+        <div class="max-w-full w-full">
+          <h3 class="block text-base">
+            <a
+              :href=" '/products/' + p.handle "
+              class="block mb-[5px] leading-normal sf__pcard-name font-medium truncate-lines hover:text-color-secondary"
+              x-text="p.title"
+            ></a>
+          </h3>
+          <div class="product-rating">
+            <!-- <div x-html="getProductRating(p)"></div> -->
+          </div>
+          <span class="sf__pcard-vendor block uppercase text-xs mb-2" x-text="p.meta.subTitle"></span>
+        </div>
+
+        <div class="sf__pcard-price leading-normal">
+          <div class="product-prices">
+            <div class="prod__price text-color-regular-price" x-html="html('productPrice', p)"></div>
+          </div>
+        </div>
+
+        <div class="pcard-variant-option -mx-[5px] mt-3 flex flex-wrap items-center justify-start" data-colors="{{ product.title }}">
+          <div class="inline-flex flex-wrap" x-html="html('productOptionColor', p)"></div>
+        </div>
+
+        <div class="tooltip-wr">
+          <button
+            class="sf__tooltip-item sf__btn-icon sf-wishlist__button sf__tooltip-left sf__tooltip-style-1"
+            :data-product-handle="p.handle"
+          >
+            <span class="sf__tooltip-icon block">
+              <svg
+                class="w-[20px] h-[20px]"
+                version="1.1"
+                id="Layer_1"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px"
+                y="0px"
+                viewBox="0 0 20 20"
+                style="enable-background:new 0 0 20 20;"
+                xml:space="preserve"
+              >
+                <path fill="currentColor" class="st0" d="M17.6,3.5C16.6,2.6,15.4,2,14,2l0,0l0,0c-1.3,0-2.6,0.5-3.5,1.4l-0.4,0.4L10,3.9L9.9,3.8L9.5,3.4
+                	C8.6,2.5,7.4,2,6,2H6C4.6,2,3.4,2.5,2.5,3.4c-1.9,2-1.9,5.2,0,7.2l7.2,7.2C9.7,17.9,9.9,18,10,18c0.2,0,0.3-0.1,0.4-0.2l7.2-7.2
+                	C19.5,8.6,19.5,5.5,17.6,3.5z M16.8,9.8l-6.7,6.8L10,16.7l-0.1-0.1L3.2,9.8c-1.5-1.5-1.5-4.1,0-5.6C3.9,3.5,5,3,6,3
+                	C7,3,8.1,3.5,8.8,4.2l0.8,0.9C9.7,5.2,9.9,5.2,10,5.2c0.2,0,0.3-0.1,0.4-0.2l0.8-0.8C12,3.5,13,3.1,14,3.1c1,0,2,0.4,2.8,1.1
+                	C18.3,5.8,18.3,8.3,16.8,9.8z"></path>
+              </svg>
+            </span>
+
+            <span class="sf__tooltip-content sf-wishlist__button-content" data-revert-text="Remove from wishlist">
+              Add to wishlist
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

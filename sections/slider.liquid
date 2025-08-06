@@ -1,0 +1,161 @@
+<style>
+  .op-main-banner {
+    position: relative;
+  }
+  .op-main-banner img {
+    width: 100%;
+  }
+
+  .op-main-banner .sf-slider__controls-prev,
+  .op-main-banner .sf-slider__controls-next {
+    background-color: #0000001a;
+    width: 35px;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    border-radius: 50%;
+    background-size: 61%;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+  }
+
+  .op-main-banner .sf-slider__controls-next {
+    background-image: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/white_simple_next.svg?v=1644991258');
+    right: 8px;
+  }
+
+  .op-main-banner .sf-slider__controls-prev {
+    background-image: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/white_back.svg?v=1644991258');
+    left: 8px;
+  }
+
+  .op-main-banner .sf-slider__controls-prev:hover,
+  .op-main-banner .sf-slider__controls-next:hover {
+    background-color: black;
+  }
+
+  .op-main-banner .sf__dot {
+    background: white;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  .op-main-banner .swiper-pagination {
+    gap: 10px;
+  }
+
+  .op-main-banner .sf__dot-active {
+    opacity: 1;
+  }
+
+  @media(max-width: 1000px) {
+    .op-main-banner .sf-slider__controls-prev,
+    .op-main-banner .sf-slider__controls-next {
+      display: none;
+    }
+  }
+</style>
+
+<div class="swiper op-main-banner">
+  <div class="swiper-wrapper">
+    {% for block in section.blocks %}
+      <div class="swiper-slide">
+        <a href={{ block.settings.url }}>
+          <picture>
+            {% if block.settings.image_desktop != blank %}
+              <source srcset="{{ block.settings.image_desktop | image_url: width: 1000 }}" media="(min-width: 1000px)">
+            {% endif %}
+            <img
+              src="{%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 720 }}
+            {%- else -%}
+              {{ block.settings.image_desktop | image_url: width: 720 }}
+            {%- endif -%}"
+            alt="">
+          </picture>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+  <!-- If we need pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- If we need navigation buttons -->
+  {% comment %} <div class="sf-slider__controls-prev"></div> {% endcomment %}
+  {% comment %} <div class="sf-slider__controls-next"></div> {% endcomment %}
+</div>
+
+<script>
+  const swiper = new Swiper('.op-main-banner', {
+
+    // Optional parameters
+    loop: true,
+    {% comment %}
+      autoplay : {
+        delay: 10000
+      },
+    {% endcomment %}
+    effect: "fade",
+    fadeEffect: {
+      crossFade: !0
+    },
+    autoHeight: true,
+    autoplay: true,
+    autoplaySpeed: 4000,
+
+// If we need pagination
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: !0,
+      bulletClass: "sf__dot",
+      bulletActiveClass: "sf__dot-active",
+
+      renderBullet: function() {
+        return '<span class="sf__dot"><svg width="65px" height="65px" viewBox="0 0 72 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle class="time" stroke-width="5" fill="none" stroke-linecap="round" cx="33" cy="33" r="28"></circle></svg></span>'
+      }
+    },
+
+// Navigation arrows
+    //navigation: {
+     // nextEl: ".sf-slider__controls-next",
+      //prevEl: ".sf-slider__controls-prev"
+    //}
+
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Slider",
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "image_picker",
+            "label": "Image (mobile)",
+            "id": "image"
+          }, {
+            "type": "image_picker",
+            "label": "Image (desktop)",
+            "id": "image_desktop"
+          }, {
+            "type": "url",
+            "label": "Link",
+            "id": "url"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Slider"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,706 @@
+{%- assign st = section.settings -%}
+{%- assign filters_type = st.filters_type -%}
+{%- if st.show_filter == false and st.show_sorting -%}
+  {%- assign filters_type = 'storefront_filters' -%}
+{%- endif -%}
+{%- assign initial_column = st.grid_columns -%}
+{%- if st.grid_layout == 'list' -%}
+  {%- assign initial_column = 1 -%}
+{%- endif -%}
+
+
+<div class="loader-wrapper">
+    <div class="loader-bg">
+        <div class="loader">
+            <img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/loder.gif?v=1645447278">
+        </div>
+    </div>
+</div>
+
+<section
+  data-section-type="collection-template"
+  data-section-id={{ section.id }}
+  data-filters-type="{{ filters_type }}"
+  data-filters-position="{{ st.sidebar }}"
+  data-enable-filters="{{ st.show_filter }}"
+  data-enable-sorting="{{ st.show_sorting }}"
+  data-show-col-switchers="{{ st.show_columns_switcher }}"
+  data-pagination-type="{{ st.paginate_type }}"
+  data-product-count="{{ collection.products.size }}"
+  data-initial-column="{{ initial_column }}"
+  x-data="collection"
+>
+  <div class="{{ st.container }}{% if st.container == 'w-full' %} px-4 xl:px-[30px]{% endif %}">
+    <div class="sf__collection-container {% if st.show_filter %}sidebar__{{ st.sidebar }}{% endif %}">
+    {%- if st.show_filter or st.show_sorting -%}
+      {%- render 'collection-sidebar' -%}
+    {%- endif -%}
+    <!-- <div id="CollectionProductGrid" class="w-full {% unless st.sidebar == 'fixed' or st.show_filter == false %}xl:w-3/4 2xl:w-4/5{% endunless %}"> -->
+    <div id="CollectionProductGrid">
+      {%- if collection.products.length > 0 -%}
+
+      <div class="ga-filter-sort-wr">
+        {%- render 'collection-page-toolbar' -%}
+        <div class="ga-filter-mobile">
+          <div class="ga-fm-btn-wr">
+            <button type="button" class="ga-fm-btn hdl-ga-fm-btn">
+              Filters
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+          </div>
+          <div class="ga-fm-close-btn-wr hdl-ga-fm-close-btn-wr">
+            <button type="button" class="ga-fm-close-btn">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="#a8a6a6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      {%- endif -%}
+      {%- if st.show_filter -%}
+        {%- if filters_type == 'storefront_filters' -%}
+          {%- render 'collection-filters-facets' -%}
+        {%- else -%}
+          {%- render 'selected-tags-filter' -%}
+        {%- endif -%}
+      {%- endif -%}
+        {%- if collection.products.size == 0 -%}
+          <div class="empty-collection py-24 flex flex-col w-full items-center">
+            <span>{%- render 'icon', name: 'empty-collection', fill: '#9a9a9a' -%}</span>
+            
+            <p class="mt-5 text-color-subtext">
+                {% if collection.handle == 'boots' %}
+                    We have no boots on offer at the moment. Do <a href="mailto:mail@vanillamoon.in">contact us</a> for assistance. Our team is here to help you find what you need.
+                {% else %}
+                     {{ 'collections.general.no_matches' | t }}
+                {% endif %}
+          
+               
+            </p>
+          </div>
+        {%- else -%}
+          <div 
+            class="sf__product-listing sf__col-3" 
+            data-total-pages="{{ paginate.pages }}"
+            data-product-container
+          >
+            <div class="mt-6 flex flex-wrap -mx-2 xl:-mx-3">
+              <template x-for="(grp, gIndex) in products">
+                <div class="op-p-wr op">
+                  <template x-if="Array.isArray(grp)">
+                    <template x-for="p in grp">
+                      <div 
+                        class="sf__col-item w-6/12 md:w-4/12 px-2 xl:px-3 hdl-pc-cr"
+                        :class="view"
+                      >
+                      <div class="kl {{ p.title }}">
+                        {%- render 'alpine-pc', product: product -%}
+                      </div>
+                      </div>
+                    </template>
+                  </template>
+                  <template x-if="!Array.isArray(grp)">
+                    <div class="banner-wr">
+                      <div class="content" x-html="grp"></div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </div>
+          <!-- pagination -->
+          <div class="text-center mt-10 collection-pagination-cr" id="ga-collection-pagination">
+            <div  x-show="paginatedContent.pageData && paginatedContent.pageData.range.length">
+              <nav>
+                  <ul class="page-numbers">
+                    <li x-show="paginatedContent.pageData.range.length && (paginatedContent.pageData.range[0] != paginatedContent.pageData.current)">
+                        <a
+                        href="#shopify-section-annoucement"
+                        @click="paginate(paginatedContent.pageData.previous); $nextTick(()=>{ga_after_filter();});"
+                        class="next page-numbers"
+                        >&lt;&lt;</a>
+                    </li>
+                    <!-- simple pagination template -->
+                      <!-- <template  x-for="i in paginatedContent.pageData.range">
+                          <li>
+                          <a
+                              href="#shopify-section-annoucement"
+                              @click="paginate(i); $nextTick(()=>{ga_after_filter();});" :data-page="i" 
+                              x-text="i"
+                              :class="{'pg-current-page': i == paginatedContent.pageData.current}" 
+                          ></a>
+                          </li>
+                      </template> -->
+                    <!-- end simple -->
+                    <!-- modified pagination -->
+                      <!-- <template x-if="paginatedContent.pageData.last < 5">
+                        <template  x-for="i in paginatedContent.pageData.range">
+                          <li>
+                          <a
+                              href="#shopify-section-annoucement"
+                              @click="paginate(i); $nextTick(()=>{ga_after_filter();});" :data-page="i" 
+                              x-text="i"
+                              :class="{'pg-current-page': i == paginatedContent.pageData.current}" 
+                          ></a>
+                          </li>
+                        </template>
+                      </template>
+                      <template x-if="paginatedContent.pageData.last > 4">
+                        <template  x-for="(i, arr_i) in paginatedContent.pageData.range">
+                          <template x-if="arr_i < 3">
+                            <li>
+                              <a
+                                  href="#shopify-section-annoucement"
+                                  @click="paginate(i); $nextTick(()=>{ga_after_filter();});" :data-page="arr_i" 
+                                  x-text="i"
+                                  :class="{'pg-current-page': i == paginatedContent.pageData.current}" 
+                              ></a>
+                            </li>
+                          </template>
+                        </template>
+                      </template>
+                      <template x-if="paginatedContent.pageData.last > 4">
+                        <template  x-for="(i, arr_i) in paginatedContent.pageData.range">
+                          <template x-if="arr_i == 3">
+                            <li>
+                              <a
+                                  href="#shopify-section-annoucement"
+                              >...</a>
+                            </li>
+                          </template>
+                        </template>
+                      </template>
+                      <template x-if="paginatedContent.pageData.last > 4">
+                        <template  x-for="(i, arr_i) in paginatedContent.pageData.range">
+                          <template x-if="arr_i == 4">
+                            <li>
+                              <a
+                                  href="#shopify-section-annoucement"
+                                  @click="paginate(paginatedContent.pageData.last); $nextTick(()=>{ga_after_filter();});" 
+                                  :data-page="paginatedContent.pageData.last" 
+                                  x-text="paginatedContent.pageData.last"
+                                  :class="{'pg-current-page': i == paginatedContent.pageData.current}" 
+                              ></a>
+                            </li>
+                          </template>
+                        </template>
+                      </template> -->
+                    <!-- end modified pagination -->
+
+                    <!-- nicobar like pagination -->
+
+                      <!-- before -->
+                      <template x-if="paginatedContent.pageData.range[0] - 1  === paginatedContent.pageData.first">
+                        <li>
+                          <a
+                              href="#shopify-section-annoucement"
+                              @click="paginate(paginatedContent.pageData.first); $nextTick(()=>{ga_after_filter();});" 
+                              :data-page="paginatedContent.pageData.first" 
+                              x-text="paginatedContent.pageData.first"
+                          ></a>
+                        </li>
+                      </template>
+                      <template x-if="paginatedContent.pageData.range[0] - 1  > paginatedContent.pageData.first">
+                        <div class="flex">
+                          <li>
+                            <a
+                                href="#shopify-section-annoucement"
+                                @click="paginate(paginatedContent.pageData.first); $nextTick(()=>{ga_after_filter();});" 
+                                :data-page="paginatedContent.pageData.first" 
+                                x-text="paginatedContent.pageData.first"
+                            ></a>
+                          </li>
+                          <li>
+                            <a
+                                href="#shopify-section-annoucement"
+                            >...</a>
+                          </li>
+                        </div>
+                      </template>
+
+                      <!-- main -->
+                      <template x-for="i in paginatedContent.pageData.range">
+                          <li>
+                          <a
+                              href="#shopify-section-annoucement"
+                              class="pagination-link"
+                              @click="paginate(i); $nextTick(()=>{ga_after_filter();});" :data-page="i" 
+                              x-text="i"
+                              :class="{'pg-current-page': i == paginatedContent.pageData.current}" 
+                          ></a>
+                          </li>
+                      </template> 
+
+                      <!-- after -->
+                      <template x-if="paginatedContent.pageData.range[paginatedContent.pageData.range.length -1] + 1  === paginatedContent.pageData.last">
+                        <li>
+                          <a
+                              href="#shopify-section-annoucement"
+                              @click="paginate(paginatedContent.pageData.last); $nextTick(()=>{ga_after_filter();});" 
+                              :data-page="paginatedContent.pageData.last" 
+                              x-text="paginatedContent.pageData.last"
+                          ></a>
+                        </li>
+                      </template>
+                      <template x-if="paginatedContent.pageData.range[paginatedContent.pageData.range.length -1] + 1  < paginatedContent.pageData.last">
+                        <div class="flex">
+                          <li>
+                            <a
+                                href="#shopify-section-annoucement"
+                            >...</a>
+                          </li>
+                          <li>
+                            <a
+                                href="#shopify-section-annoucement"
+                                @click="paginate(paginatedContent.pageData.last); $nextTick(()=>{ga_after_filter();});" 
+                                :data-page="paginatedContent.pageData.last" 
+                                x-text="paginatedContent.pageData.last"
+                            ></a>
+                          </li>
+                        </div>
+                      </template>
+
+                    <!-- end nicobar -->
+
+                    <li x-show="paginatedContent.pageData.range.length && (paginatedContent.pageData.range[paginatedContent.pageData.range.length - 1] != paginatedContent.pageData.current)">
+                        <a
+                        href="#shopify-section-annoucement"
+                        @click="paginate(paginatedContent.pageData.next); $nextTick(()=>{ga_after_filter();});" 
+                        class="next page-numbers"
+                        >&gt;&gt;</a>
+                    </li>
+                  </ul>
+              </nav>
+            </div>
+          </div>
+          <!-- end pagination -->
+          <!-- no product found -->
+            <div class="ga-plp-npf-wr" x-show="products.length == 0">
+              <div class="ga-plp-npf-inner">
+                <div class="ga-plp-npf-content">No products found corresponding to the applied filters!</div>
+              </div>
+            </div>
+          <!-- end npf -->
+        {%- endif -%}
+    </div>
+    </div>
+  </div>
+
+  {% if st.show_sorting %}
+    {%- render 'sort-by-mobile' -%}
+  {% endif %}
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.page-numbers a').forEach(link => {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            
+            // Nuclear option for iOS - try everything
+            scrollToTopAggressive();
+        });
+    });
+    
+    function scrollToTopAggressive() {
+        // Method 1: Immediate scroll multiple ways
+        try { window.scrollTo(0, 0); } catch(e) {}
+        try { document.documentElement.scrollTop = 0; } catch(e) {}
+        try { document.body.scrollTop = 0; } catch(e) {}
+        
+        // Method 2: Target specific scrollable elements that iOS might be using
+        const scrollableElements = [
+            document.documentElement,
+            document.body,
+            document.querySelector('html'),
+            document.querySelector('body'),
+            // Check for common wrapper elements
+            document.querySelector('.wrapper'),
+            document.querySelector('.container'),
+            document.querySelector('#root'),
+            document.querySelector('#app')
+        ];
+        
+        scrollableElements.forEach(element => {
+            if (element) {
+                try { element.scrollTop = 0; } catch(e) {}
+                try { element.scrollTo && element.scrollTo(0, 0); } catch(e) {}
+            }
+        });
+        
+        // Method 3: Use scrollIntoView on a top element
+        const topElement = document.querySelector('header') || 
+                          document.querySelector('nav') || 
+                          document.querySelector('h1') ||
+                          document.body.firstElementChild ||
+                          document.body;
+                          
+        if (topElement && topElement.scrollIntoView) {
+            try {
+                topElement.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start',
+                    inline: 'nearest' 
+                });
+            } catch(e) {
+                // Fallback without smooth behavior
+                topElement.scrollIntoView(true);
+            }
+        }
+        
+        // Method 4: Multiple timeout attempts (iOS sometimes needs time)
+        const timeouts = [10, 50, 100, 200];
+        timeouts.forEach(delay => {
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+            }, delay);
+        });
+        
+        // Method 5: Focus on top element to trigger scroll
+        if (topElement && topElement.focus) {
+            try {
+                topElement.setAttribute('tabindex', '-1');
+                topElement.focus();
+                topElement.blur();
+                topElement.removeAttribute('tabindex');
+            } catch(e) {}
+        }
+        
+        // Method 6: Hash change trick (sometimes works on iOS)
+        if (window.location.hash) {
+            const currentHash = window.location.hash;
+            window.location.hash = '';
+            setTimeout(() => {
+                window.location.hash = currentHash;
+            }, 10);
+        } else {
+            window.location.hash = 'top';
+            setTimeout(() => {
+                window.location.hash = '';
+            }, 10);
+        }
+    }
+});
+</script>
+
+{% schema %}
+  {
+    "name": "Product listing",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "select",
+        "id": "container",
+        "label": "Container type",
+        "default": "container",
+        "options": [
+            {
+                "value": "container-fluid",
+                "label": "Default"
+            },
+            {
+                "value": "w-full",
+                "label": "Full width"
+            },
+            {
+                "value": "container",
+                "label": "Use container box"
+            }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "layout"
+      },
+      {
+        "type": "radio",
+        "id": "grid_layout",
+        "label": "Default layout",
+        "options": [
+          {
+            "label": "List",
+            "value": "list"
+          },
+          {
+            "label": "Grid",
+            "value": "grid"
+          }
+        ],
+        "default": "grid"
+      },
+      {
+        "type": "select",
+        "id": "grid_columns",
+        "label": "Products per row in Grid layout",
+        "info": "For devices with screen width greater than 1024px",
+        "options": [
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          },
+          {
+            "value": "4",
+            "label": "4"
+          },
+          {
+            "value": "5",
+            "label": "5"
+          }
+        ],
+        "default": "3"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_columns_switcher",
+        "label": "Show columns switcher",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Sorting and Filtering"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sorting",
+        "label": "Enable sorting",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_filter",
+        "label": "Enable filtering",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "filters_type",
+        "label": "Filters type",
+        "options": [
+          {
+            "label": "Filters by Shopify",
+            "value": "storefront_filters"
+          },
+          {
+            "label": "Filters by custom tags",
+            "value": "tags_filter"
+          }
+        ],
+        "default": "storefront_filters",
+        "info": "Note: the Filters by Shopify will be hidden if your collection contains more than 1000 products. [Learn more about filters](\/admin\/menus)"
+      },
+      {
+        "type": "select",
+        "id": "sidebar",
+        "label": "Filters position",
+        "options": [
+          {
+            "value": "leftColumn",
+            "label": "Left sidebar"
+          },
+          {
+            "value": "rightColumn",
+            "label": "Right sidebar"
+          },
+          {
+            "value": "fixed",
+            "label": "Off-canvas sidebar"
+          }
+        ],
+        "default": "leftColumn"
+      },
+      {
+        "type": "text",
+        "id": "sidebar_title",
+        "label": "Filters title",
+        "default": "Filters",
+        "info": "Leave blank to hide"
+      },
+      {
+        "type": "checkbox",
+        "id": "limit_height_widget",
+        "label": "Limit filter widget's height",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "limit_height",
+        "label": "Max height",
+        "default": 300,
+        "step": 10,
+        "min": 200,
+        "max": 600,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Filters result"
+      },
+      {
+        "type": "paragraph",
+        "content": "For Filters by Shopify only."
+      },
+      {
+        "type": "checkbox",
+        "id": "change_product_variant_on_fitlering",
+        "label": "Change product card variant on filtering",
+        "default": true,
+        "info": "Change product card options, price and image based on the variant after filtering."
+      },
+      {
+        "type": "header",
+        "content": "Pagination"
+      },
+      {
+        "type": "range",
+        "id": "pagination_limit",
+        "label": "Products per page",
+        "default": 12,
+        "min": 6,
+        "max": 24,
+        "step": 1
+      },
+      {
+        "type": "select",
+        "id": "paginate_type",
+        "label": "Pagination type",
+        "default": "paginate",
+        "options": [
+          {
+            "value": "paginate",
+            "label": "Paging by number"
+          },
+          {
+            "value": "loadmore",
+            "label": "Load more button"
+          },
+          {
+            "value": "infinite",
+            "label": "Infinite loading"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "filter",
+        "name": "Filter by tags",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "[Filter values correspond to the value \"Tags\" in the product.](https:\/\/docs.shopify.com\/manual\/your-store\/products\/edit-tags)"
+          },
+          {
+            "type": "paragraph",
+            "content": "The filters won't work with the tags include some special symbols such as %, $ and other currency symbols"
+          },
+          {
+          "type": "paragraph",
+          "content": "Note: if the tag contains no products, it will not appear."
+          },
+          {
+            "type": "select",
+            "id": "design_filtergroup",
+            "label": "Design",
+            "options": [
+              {
+                "value": "default",
+                "label": "List"
+              },
+              {
+                "value": "inrow",
+                "label": "Inline link"
+              },
+              {
+                "value": "button",
+                "label": "Button"
+              },
+              {
+                "value": "color",
+                "label": "Color"
+              }
+            ],
+            "default": "default"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Tags"
+          },
+          {
+            "type": "textarea",
+            "id": "filtergroup",
+            "label": "Tags List",
+            "default": "Vintage,tops,shirts",
+            "info": "Example: Vintage,tops,shirts..."
+          },
+          {
+            "type": "checkbox",
+            "id": "show_label",
+            "label": "Show color with label",
+            "default": false,
+            "info": "Work with filter colors"
+          },
+          {
+            "type": "checkbox",
+            "id": "use_accordion",
+            "label": "Enable collapsible",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "open_filtergroup",
+            "label": "Expand by default",
+            "default": true
+          }
+        ]
+      },
+      {
+        "type": "collections",
+        "name": "Collections list",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Collections"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu",
+            "info": "Only show items linked to a collection"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_image",
+            "label": "Show featured image",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "use_accordion",
+            "label": "Enable collapsible",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "open_filtergroup",
+            "label": "Expand by default",
+            "default": true
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

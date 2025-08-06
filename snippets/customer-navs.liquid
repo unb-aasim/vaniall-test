@@ -1,0 +1,53 @@
+
+
+<div class="md:px-4 xl:px-16 w-1/6 sf-customer__nav flex flex-col border-r border-color-border">
+    {% if customer.id %}
+      <a
+          href="{{ routes.account_url }}"
+          class="{% if request.path == routes.account_url %} active {% endif %}"
+      >
+          {%comment%}{{ 'customer.account.dashboard' | t }}{%endcomment%}
+          My account
+      </a>
+
+      <a
+          href="{{ shop.url }}{{ "/pages/ga-orders" }}"
+         class="{% if request.path ==  "/pages/ga-orders" %} active {% endif %}"
+      >
+          Orders
+      </a>
+	{% endif %}
+  
+    {% if settings.wishlist_page != blank %}
+    <a href="{{ pages[settings.wishlist_page].url }}"
+       class="{% if request.path ==  pages[settings.wishlist_page].url %} active {% endif %}">
+        {{ 'customer.account.wishlist' | t }}
+    </a>
+    {% endif %}
+  	
+  	{% if customer.id %}
+    <a
+        href="{{ routes.account_addresses_url }}"
+        class="{% if request.path == routes.account_addresses_url %} active {% endif %}"
+    >
+        {{ 'customer.account.addresses' | t }}
+    </a>
+  
+  	<a
+        href="#"
+    >
+        Account Information
+    </a>
+  
+  	<a
+        href="#"
+    >
+        Billing Agreements
+    </a>
+  
+  	
+    <a href="{{ routes.account_logout_url }}">
+        {{ 'customer.account.log_out' | t }}
+    </a>
+  	{% endif %}
+</div>

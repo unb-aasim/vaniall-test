@@ -1,0 +1,95 @@
+<!-- slick slider -->
+
+<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<!-- end ss -->
+
+<script>
+
+    wow = new WOW(
+      {
+        animateClass: 'animated',
+        offset:       100,
+        callback:     function(box) {
+          console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+        }
+      }
+    );
+    wow.init();
+  
+  
+let ga_menu_button = document.getElementById('ga-menu-button'),
+    ga_nav_left_menu_elems = document.querySelectorAll('.ga-nav-left-menu li'),
+    ga_nav_wrapper_child = document.querySelector('#ga-overlay-menu-wrapper-elem>.sf-menu__content'),
+    ga_anm_base = 'magictime',
+    ga_anm= 'slideUp',
+    ga_overlay_nav_elem = document.getElementById('ga-overlay-menu-wrapper-elem');
+
+    if(ga_menu_button){
+      ga_menu_button.addEventListener('click', function () {
+        if (this.classList.contains('clicked')) {
+         this.classList.remove('clicked');
+          ga_overlay_nav_elem.classList.remove('block-imp', 'hidden');
+          ga_nav_wrapper_child.classList.remove('-translate-x-full');
+          document.querySelector("html").style.overflowY = "auto";
+          ga_overlay_nav_elem.style.height = 0;
+        } else {
+          this.classList.add('clicked');
+          ga_overlay_nav_elem.style.height = 'auto';
+          ga_overlay_nav_elem.classList.add('block-imp');
+          document.querySelector("html").style.overflowY = "hidden";
+       }
+      });
+    }
+</script>
+
+
+
+<script>
+  
+  
+let ga_mm_r_menus = document.querySelectorAll(
+    ".ga-nav-right-menu>.list-none[data-url]>a"
+  ),
+  ga_mm_r_sub_menus = document.querySelectorAll(
+    ".ga-nav-right-menu .sf-sub-links"
+  );
+
+ga_mm_r_menus.forEach((elem) => {
+  elem.addEventListener("click", (event) => {
+    event.preventDefault();
+    let sub_menu = elem.parentElement.children[2];
+    ga_mm_r_sub_menus.forEach((elem) => {
+      if (elem.style.display == "block") {
+        $(elem).slideToggle();
+      }
+    });
+    if(sub_menu.style.display == "block"){
+      $sub_menu.hide();
+    }
+    $(sub_menu).slideToggle();
+  });
+});
+
+  
+  
+</script>
+
+
+<script type="text/javascript">
+  
+  
+    $(document).on({
+      click : function(e) {
+        e.preventDefault();
+        var current_url = window.location.href;
+        var msg = encodeURIComponent(current_url + "\n\n Hello Vanilla Moon. Can you please assist me? I was on this page on your website and would like the following information");
+        var phone = "+91 70428 73099";
+        var url = "https://api.whatsapp.com/send?phone="+phone+"&text="+msg;
+        window.open(url, '_blank');
+      }
+    }, ".ga-whatsapp-connect-button>.ga-wc-link");
+  
+  
+  
+  </script>				

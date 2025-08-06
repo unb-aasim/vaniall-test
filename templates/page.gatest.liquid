@@ -1,0 +1,6 @@
+{% layout none %}
+
+{%- assign product = all_products['test-product'] -%}
+{% if product.compare_at_price != blank %}
+  {{ product.compare_at_price | money_with_currency }}
+{% endif %}

@@ -1,0 +1,388 @@
+{% schema %}
+{
+  "name": "Store Locations",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Configure your store locations"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store_location",
+      "name": "Store Location",
+      "settings": [
+        {
+          "type": "text",
+          "id": "store_name",
+          "label": "Store Name",
+          "default": "Ambience Mall"
+        },
+        {
+          "type": "textarea",
+          "id": "store_address",
+          "label": "Store Address",
+          "default": "S 210, 2nd Floor, Vasant Kunj, New Delhi - 110070 Tel. +91 11 40870099"
+        },
+        {
+          "type": "image_picker",
+          "id": "store_image",
+          "label": "Store Image"
+        },
+        {
+          "type": "text",
+          "id": "store_link",
+          "label": "Store Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Locations",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="store-locations-container">
+  <div class="store-locations-box">
+    <div class="store-locations-list" >
+        <div class="locations-box">
+       <h1 class="store-locations-heading">Our Stores</h1>
+      <ul>
+          <div class="store-locations-progress-container">
+    <div class="store-locations-progress-bar"><span style="width: 20%;"></span></div>
+  </div>
+        {% for block in section.blocks %}
+        <div style="display: flex;"><li data-section="store_location_{{ forloop.index }}"> {{ block.settings.store_name }}</li><span></span></div>
+        {% endfor %}
+      </ul>
+      <div class="store-locations-progress-counter">01/{{ section.blocks | size }}</div>
+      </div>
+    </div>
+    <div class="store-locations-details">
+     <div class="details-box">
+      {% for block in section.blocks %}
+      <div class="store-locations-section" id="store_location_{{ forloop.index }}">
+        <div class="store-locations-content">
+          <h3>{{ block.settings.store_name }}</h3>
+          <div>
+            <p>{{ block.settings.store_address }}</p>
+            <a target="_blank" href="{{ block.settings.store_link }}"><img src="https://cdn.shopify.com/s/files/1/0604/0764/4317/files/location-pin.png?v=1726665472"></a>
+          </div>
+        </div>
+        <div class="store-locations-image">
+          {% if block.settings.store_image != blank %}
+          <img src="{{ block.settings.store_image | image_url }}" alt="{{ block.settings.store_name }}">
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .store-locations-container {
+   padding: 4rem 3rem;
+    max-width: 1450px;
+    margin: 0 auto;
+  }
+  .store-locations-heading {
+    /* margin-bottom: 2.4rem; */
+    font-weight: 800;
+    font-size: 36px;
+     color: #333333;
+  }
+  .store-locations-progress-container {
+    margin-bottom: 4rem;
+    font-size: 18px;
+    width: 65%;
+  }
+  .store-locations-progress-bar {
+   width: 100%;
+    max-width: 20.8rem;
+    background-color: #F3F3F3;
+    border-radius: 5px;
+    height: 2px;
+    position: relative;
+  }
+  .store-locations-progress-bar span {
+    display: block;
+    height: 100%;
+    background-color: grey;
+    border-radius: 5px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+ .store-locations-box {
+    display: flex;
+  }
+  .store-locations-list {
+    flex: 30%;
+    /* margin-right: 2.3rem; */
+    display: flex;
+    position: sticky;
+    top: 20px;
+    height: 50%;
+    flex-direction: column;
+  }
+  .store-locations-list ul {
+     list-style: none;
+    padding: 0;
+    margin-top: 2.5rem;
+  }
+  .store-locations-list ul li {
+    cursor: pointer;
+    padding: 10px 10px 10px 0px;
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  /* .store-locations-list ul li:hover {
+    background-color: #f0f0f0;
+  } */
+  .store-locations-progress-counter {
+    font-size: 14px;
+    position: absolute;
+    right: 16%;
+    top: 23%;
+    font-weight: 400;
+    color: #333333;
+    opacity: 0.4;
+    line-height: 16.8px;
+    display: none;
+  }
+  .store-locations-details {
+    flex: 55%;
+  }
+  .store-locations-section {
+    margin-top: 6.3rem;
+    display: flex;
+    border-radius: 10px;
+    /* margin-bottom: 10px; */
+    background: #F3F1EB;
+  }
+  .store-locations-section.active {
+    display: flex;
+  }
+  .store-locations-section:nth-child(n+1) {
+    margin-top: 3.75rem;
+}
+  .store-locations-section:nth-child(1) {
+    margin-top: 5.55rem;
+}
+  .store-locations-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 40%;
+    padding: 35px 35px 20px;
+  }
+
+  .store-locations-image {
+    flex: 60%;
+  }
+.store-locations-image img{
+  width: 100%;
+}
+  
+  .store-locations-content h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #333333;
+  }
+  .store-locations-content div p {
+      font-size: 16px;
+    font-weight: 400;
+    color: #333333;
+    margin-bottom: 20px;
+  }
+   .store-locations-content a {
+     font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+    line-height: 19.2px;
+  }
+
+.store-locations-content a img{
+  width: 18px;
+}
+
+  
+  /* .store-locations-content a::after{
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background-color: #000;
+  margin-left: 8px;
+  vertical-align: middle;
+  } */
+  .store-locations-image img {
+    flex: 70%;
+    max-width: 100%;
+    height: auto;
+  }
+  @media (max-width: 1058px) and (min-width: 993px) {
+    /* .store-locations-container {
+    padding: 2rem 1rem;
+} */
+    .store-locations-image img {
+    width: 100%;
+    max-width: 20rem;
+}
+    .store-locations-details {
+    width: 60%;
+}
+    .store-locations-list {
+      width: 40%;
+    }
+}
+  @media (max-width: 992px)and (min-width: 561px) {
+  .store-locations-box {
+   flex-direction: column;
+  }
+  .store-locations-section {
+  flex-direction: column;
+  }
+  .store-locations-section {
+  flex-direction: column;
+}
+    .store-locations-list {
+    position: relative;
+  }
+    .store-locations-image img {
+    width: 100%;
+    border-radius: 0px 0px 10px 10px;
+}
+    .store-locations-container {
+    padding: 2rem 2rem;
+}
+    .store-locations-list ul li {
+      font-size: 20px;
+    }
+}
+ @media (max-width: 560px)and (min-width: 261px) {
+   .store-locations-box {
+   flex-direction: column;
+  }
+  .store-locations-section {
+   flex-direction: column;
+  margin: 31px 0px;
+    
+  }
+  .store-locations-section {
+  flex-direction: column;
+}
+    .store-locations-list {
+    position: relative;
+  }
+    .store-locations-image img {
+    width: 100%;
+    border-radius: 0px 0px 10px 10px;
+}
+    .store-locations-container {
+        padding: 20px;
+    }
+    .store-locations-list ul li {
+      font-size: 20px;
+    }
+   .store-locations-list {
+    position: relative;
+  }
+   .store-locations-section.active {
+    margin: 20px 0px;
+}
+}
+  .highlighted {
+    /* display: contents; */
+    display: none;
+  }
+  .highlighted:after {
+  content: '';
+    display: block;
+    width: 8%;
+    height: 1px;
+    background-color: #333333;
+    margin: 20px;
+}
+
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.store-locations-section');
+    const listItems = document.querySelectorAll('.store-locations-list ul li');
+    const progressBarSpan = document.querySelector('.store-locations-progress-bar span');
+    const progressCounter = document.querySelector('.store-locations-progress-counter');
+    const totalSections = sections.length;
+
+    function showSection(id) {
+      sections.forEach(section => {
+        if (section.id === id) {
+          section.classList.add('active');
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          section.classList.remove('active');
+        }
+      });
+    }
+
+  function highlightActiveItem(sectionId) {
+  listItems.forEach(item => {
+    const span = item.nextElementSibling; // Get the next sibling span
+
+    if (item.getAttribute('data-section') === sectionId) {
+      item.style.fontWeight = '800';
+      item.style.fontSize = '20px';
+      
+      // Add class to the sibling span
+      if (span) {
+        span.classList.add('highlighted');
+      }
+    } else {
+      item.style.fontWeight = '400';
+      item.style.fontSize = '16px';
+      
+      // Remove class from the sibling span
+      if (span) {
+        span.classList.remove('highlighted');
+      }
+    }
+  });
+}
+
+
+    function updateProgress(sectionIndex) {
+      const percentage = ((sectionIndex + 1) / totalSections) * 100;
+      progressBarSpan.style.width = percentage + '%';
+      progressCounter.textContent = `0${sectionIndex + 1}/0${totalSections}`;
+    }
+
+    listItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        const sectionId = item.getAttribute('data-section');
+        showSection(sectionId);
+        highlightActiveItem(sectionId);
+        updateProgress(index);
+      });
+    });
+
+    // Optional: Show the first section by default
+    if (listItems.length > 0) {
+      const firstSectionId = listItems[0].getAttribute('data-section');
+      showSection(firstSectionId);
+      highlightActiveItem(firstSectionId);
+      updateProgress(0);
+    }
+  });
+</script>
+
+
+
+

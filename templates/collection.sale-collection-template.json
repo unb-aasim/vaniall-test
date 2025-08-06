@@ -1,0 +1,191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "preCollection": {
+      "type": "ga-pre-collection",
+      "settings": {}
+    },
+    "image_text_banner_BzycH7": {
+      "type": "image-text-banner",
+      "disabled": true,
+      "settings": {
+        "title": "SALE ENDS SOON",
+        "description": "Grab your favourites before they're gone!",
+        "timer": "feb 17, 2025 00:00:00",
+        "text_position": "center",
+        "only_text": true
+      }
+    },
+    "174c5efc-11d5-4706-9697-07abd22689f2": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        "section {padding-top: 54px; text-transform: uppercase; text-align: center; font-family: \"Avenir LT Std\"; color: red; letter-spacing: 1px; margin-bottom: -42px;}",
+        "@media (max-width: 1000px) {section {margin-bottom: 0; padding-top: 20px; }}"
+      ],
+      "settings": {
+        "custom_liquid": "Mother's day sale",
+        "custom_class": ""
+      }
+    },
+    "collection-header": {
+      "type": "collection-page-header",
+      "disabled": true,
+      "settings": {
+        "container": "container",
+        "layout": "inside",
+        "header_height": "small",
+        "text_alignment": "center",
+        "vertical_alignment": "center",
+        "text_color": "dark",
+        "bg_color": "#ffffff",
+        "enable_parallax": false,
+        "upper_title": false,
+        "show_desc": false,
+        "collection_all_desc": ""
+      }
+    },
+    "main": {
+      "type": "sale-collection-section",
+      "blocks": {
+        "969a440d-98cf-427e-ae87-7e23c19b36c6": {
+          "type": "filter",
+          "settings": {
+            "design_filtergroup": "default",
+            "title": "Shoes",
+            "filtergroup": "Ballerina, Lace-ups",
+            "show_label": false,
+            "use_accordion": true,
+            "open_filtergroup": true
+          }
+        },
+        "26ef6509-772d-4c44-bd90-efc089bd9355": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "button",
+            "title": "Size",
+            "filtergroup": "36,37,38,39,40,41,42,43,44",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "e12de6da-eab8-4abe-967c-06d0d959a18a": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "color",
+            "title": "Colors",
+            "filtergroup": "Blue, Red, White ,Black ,Pink ,Silver,Purple,Brown,Yellow,Grey,Green,Tan,Violet,Dark Grey,Beige,Light Blue, Dark Blue, Light Grey, Light Pink, Mint, Rose Gold, Night Blue, Copper, Coral, Rosy Brown",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "fa31a837-9c99-4c92-8cfe-0527ffbe7b15": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "default",
+            "title": "Prices",
+            "filtergroup": "$0-$50,$50-$100,$100-$150,$150-$200,$200-$300,$300-$400",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "4903963a-90f0-4fe1-be23-ee4f8749e483": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "inrow",
+            "title": "Brands",
+            "filtergroup": "Minimog,Retrolie,Abby,Brook,Learts,Vagabond",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "00b3badd-1613-4230-85d8-f87f04306aaa": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "inrow",
+            "title": "Tags",
+            "filtergroup": "Dress,Tops,Shirts,Fashion,Hats,Sandal,Belt,Bags,Snacker,Denim,Minimog,Vagabond,Sunglasses, Beachwear,Vintage",
+            "show_label": false,
+            "use_accordion": true,
+            "open_filtergroup": true
+          }
+        }
+      },
+      "block_order": [
+        "969a440d-98cf-427e-ae87-7e23c19b36c6",
+        "26ef6509-772d-4c44-bd90-efc089bd9355",
+        "e12de6da-eab8-4abe-967c-06d0d959a18a",
+        "fa31a837-9c99-4c92-8cfe-0527ffbe7b15",
+        "4903963a-90f0-4fe1-be23-ee4f8749e483",
+        "00b3badd-1613-4230-85d8-f87f04306aaa"
+      ],
+      "settings": {
+        "container": "container-fluid",
+        "grid_layout": "grid",
+        "grid_columns": "3",
+        "show_columns_switcher": false,
+        "show_sorting": true,
+        "show_filter": true,
+        "filters_type": "tags_filter",
+        "sidebar": "leftColumn",
+        "sidebar_title": "Filters",
+        "limit_height_widget": false,
+        "limit_height": 300,
+        "change_product_variant_on_fitlering": true,
+        "pagination_limit": 20,
+        "paginate_type": "paginate"
+      }
+    },
+    "recent-viewed": {
+      "type": "recent-viewed-products",
+      "disabled": true,
+      "settings": {
+        "heading": "Recently Viewed Products",
+        "container": "container",
+        "columns": 4,
+        "column_gap": 30,
+        "enable_slider": true
+      }
+    },
+    "16567544141d623c1d": {
+      "type": "gaNewletter",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_liquid_rddrri": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "",
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "preCollection",
+    "image_text_banner_BzycH7",
+    "174c5efc-11d5-4706-9697-07abd22689f2",
+    "collection-header",
+    "main",
+    "recent-viewed",
+    "16567544141d623c1d",
+    "custom_liquid_rddrri"
+  ]
+}

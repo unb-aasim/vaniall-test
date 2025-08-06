@@ -1,0 +1,162 @@
+<style>
+    body .image-text-alignment {
+     background: {{ section.settings.background_color }};
+}
+  .image-text-alignment {
+      background-color: #986C54;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+ .image-with-text{
+   /* background-color: #986C54; */
+   /* height: 400px; */
+    /* margin-bottom: 100px; */
+    /* padding-top: 38px; */
+   display: flex;
+   align-items: center;
+   max-width: 1450px;
+    margin: auto;
+   
+}
+.left-side-image{
+  /* width: 506px;
+    height: 436px;
+  flex: 0 0 50%; */
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  
+}
+  .left-side-image img{
+    height: 100%;
+    object-fit: cover;
+  }
+
+/* .left-side-image img{
+  max-width: 443px;
+} */
+  
+ .right-side-text p{
+    font-size: 34px;
+   font-weight: 300;
+   line-height: 40.8px;
+   color: #ffffff;
+   margin-bottom: 26px;
+   width: 480px;
+   height: 123px;
+
+  }
+  .right-side-text {
+    font-size: 34px;
+    width: 50%;
+    color: white;
+    flex: 0 0 50%;
+    padding: 10rem 10rem 10.7rem;
+    margin-left: 50%;
+  }
+  .image-text-btn {
+    background-color: white;
+    padding: 15px 60px;
+    border-radius: 6px; 
+    text-transform: uppercase;
+    color: #614730;
+    font-size: 16px;
+    margin: 20px 0;
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 768px) {
+    .image-with-text {
+      padding: 20px;
+      display: block;
+    }
+    .right-side-text {
+       font-size: 20px;
+       width: 100%;
+       color: white;
+       margin-bottom: 20px;
+      padding: 40px 0;
+      margin-left: 0;
+          margin-top: 6rem;
+    }
+      .right-side-text p {
+    padding: 30px 0;
+    margin-top: 80px;
+          font-size: 26px;
+          line-height: 31.8px;
+       
+  } 
+    .left-side-image {
+    width: 100%;
+    height: auto;
+    }
+    .right-side-text p {
+    width: 100%;
+    height: auto;
+}
+     .left-side-image img{
+       height: auto;
+     }
+  }
+</style>
+
+
+<div class="image-text-alignment"><div class="image-with-text">
+  <div class="left-side-image">
+    {% if section.settings.image %}
+    <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image }}"/>
+    {% endif %}
+  </div>
+  <div class="right-side-text">
+    {% if section.settings.image_text %}
+    <p>{{ section.settings.image_text }}</p>
+    {% endif %}
+    {% if section.settings.image_btn %}
+    <a href="{{ section.settings.image_btn_url }}" class="image-text-btn">{{ section.settings.image_btn }}</a>
+    {% endif %}
+  </div>
+</div></div>
+
+
+
+{% schema %}
+  {
+    "name": "Png Image With Text",
+    "settings": [
+       {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#986C54"
+    },
+      {
+        	"type": "image_picker",
+            "id": "image",
+           "label": "Add the image here"
+      },
+       {
+        	"type": "text",
+            "id": "image_text",
+           "label": "Add the image text here"
+      },
+      {
+        	"type": "text",
+            "id": "image_btn",
+           "label": "Add the button text here"
+      },
+            {
+        	"type": "url",
+            "id": "image_btn_url",
+           "label": "Add the button url here"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Png Image With Text"
+      }
+    ]
+  }
+{% endschema %}

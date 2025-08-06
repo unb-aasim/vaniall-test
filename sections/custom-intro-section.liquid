@@ -1,0 +1,277 @@
+{% schema %}
+{
+  "name": "Intro Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "Timeless elegance"
+    },
+    {
+      "type": "url",
+      "id": "shop_now_link",
+      "label": "Shop Now Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "shop_now_text",
+      "label": "Shop Now Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "scroll_down_link",
+      "label": "Scroll Down Link"
+    },
+    {
+      "type": "text",
+      "id": "scroll_down_text",
+      "label": "Scroll Down Link Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Large Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "large_heading",
+          "label": "Large Heading Text",
+          "default": "Welcome the new season with a spring in your step!"
+        }
+      ]
+    },
+    {
+      "type": "head",
+      "name":"small heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "small_heading",
+          "label": "Small heading text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Intro Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="ga-vm-intro">
+  <div class="max-alignment">
+  <div class="ga-vm-intro-inner">
+    <div class="ga-left">
+      <h5>{{ section.settings.small_heading }}</h5>
+    </div>
+    <div class="ga-right">
+      <div class="ga-vm-intro-desc">
+        {% for block in section.blocks %}
+          <h2>{{ block.settings.large_heading }}</h2>
+        {% endfor %}
+        <div class="gams-footer-actions">
+          <div class="ga-alt-btn-wrap">
+            <a href="{{ section.settings.shop_now_link }}" class="ga-alt-button" style="background: #1E1E1E; border: 1px solid #252523;" >{{ section.settings.shop_now_text }}</a>
+          </div>
+          <!-- 
+          <a href="{{ settings.scroll_down_link }}" class="gams-scroll-down-link js-gams-scroll-down-link">{{ section.settings.scroll_down_text }}</a>
+
+           -->
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+{% style %}
+  section.ga-vm-intro {
+  background: #f3f1eb;
+  margin-left: 0vw;
+  margin-right: 0vw;
+  margin-top: -3vw;
+  padding: 8vw 4vw 6vw;
+  overflow: hidden;
+  border-bottom-left-radius: 0vw;
+  border-bottom-right-radius: 0vw;
+}
+@media screen and (max-width: 480px) {
+   .ga-vm-intro {
+    margin-left: 1vw;
+    margin-right: 1vw;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+}
+  .max-alignment {
+    margin: 0 auto !important;
+    max-width: 1450px !important;
+  }
+  .ga-vm-intro-inner {
+    display: flex;
+    justify-content: space-between;
+}
+  .ga-vm-intro .ga-vm-intro-inner .ga-right {
+    width: 50%;
+}
+  .ga-vm-intro .ga-vm-intro-inner h5 {
+    text-transform: uppercase;
+    margin: 0;
+    font-weight: 800;
+      color: #201C1B;
+    width: 144px;
+    height: 19px;
+}
+
+.ga-vm-intro .gams-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+ .ga-vm-intro .ga-alt-button {
+    background: #1E1E1E;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1vw;
+    padding: 1.2vw 1.5vw 1vw;
+    min-width: 13vw;
+    display: inline-block;
+    text-align: center;
+    outline: none;
+    box-shadow: none;
+    text-shadow: none;
+    border: 1px solid #252525;
+}
+body.template-index section.ga-vm-intro .ga-vm-intro-inner h2 {
+    margin-block-end: 35px;
+   width: 100%;
+    /* height: 123px; */
+      font-size: 36px;
+    font-weight: 800;
+    line-height: 43px;
+  color: #201C1B;
+}
+  @media only screen and (min-width: 600px) {
+    .ga-vm-intro .ga-vm-intro-inner .ga-right {
+        width: 55%;
+    }
+    .ga-vm-intro-inner h5 {
+        font-family: Avenir;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 19.12px;
+    }
+    .ga-vm-intro .ga-vm-intro-inner h2 {
+        margin-block-end: .7em;
+        max-width: 680px;
+    }
+    .ga-vm-intro .ga-vm-intro-inner h2 {
+        font-family: Avenir;
+        font-size: 50px;
+        font-weight: 500;
+        line-height: 55px;
+        text-align: left;
+        margin-top: 0;
+        color: #201c1b;
+    }
+        .ga-alt-btn-wrap {
+        display: flex;
+        justify-content: left;
+        align-items: center;
+         background-color: #252525; 
+        border-radius: 6px; 
+        width: 180px; 
+       height: 50px;
+        }
+    .ga-alt-button{
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 16.8px;
+        padding: 4px 0 0;
+        min-width: 210px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .ga-vm-intro .gams-scroll-down-link {
+        border-bottom: 1px solid #000000b2;
+        font-size: 14px;
+        line-height: 19.2px;
+        font-weight: 500;
+        color: #201C1B;
+        opacity: 0.7
+    }
+}
+  @media (max-width: 900px) {
+    section.ga-vm-intro .ga-vm-intro-inner {
+        display: flex;
+        justify-content: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+    section.ga-vm-intro .ga-vm-intro-inner .ga-left {
+        width: 100%;
+    }
+        section.ga-vm-intro .ga-vm-intro-inner h5 {
+        font-size: 14px;
+        line-height: 16.39px;
+        font-weight: 800;
+        opacity: .7;
+    }
+        section.ga-vm-intro .ga-vm-intro-inner .ga-right {
+        width: 100%;
+    }
+        section.ga-vm-intro .ga-vm-intro-inner .ga-right h2 {
+        font-weight: 800 !important;
+        font-size: 28px !important;
+        line-height: 33px !important;
+          margin-bottom: 0px;
+        height: unset !important;
+    }
+        a.ga-alt-button {
+        padding: 11px 22px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 10.8px;
+        border-radius: 8px;
+        min-width: 13vw;
+        border: 0px;
+    }
+        section.ga-vm-intro .gams-scroll-down-link {
+        display: none;
+    }
+}
+  @media screen and (max-width: 480px) {
+     section.ga-vm-intro {
+        /* margin-left: 1vw;
+        margin-right: 1vw; */
+        /* border-bottom-left-radius: 12px; */
+        /* border-bottom-right-radius: 12px; */
+           padding-top: 3.4rem;
+  padding-bottom: 3rem; 
+
+    }
+}
+{% endstyle %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var menuToggle = document.querySelector('.header-menu-toggle');
+    var mobileMenu = document.querySelector('.mobile-menu');
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('active');
+    });
+  });
+</script>

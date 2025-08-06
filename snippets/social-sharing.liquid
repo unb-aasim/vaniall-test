@@ -1,0 +1,75 @@
+{% if url == blank %}
+{% assign url = shop.url | append: product.url %}
+{% endif %}
+{% comment %} <div class="sf-sharing__socials {{ class }}">
+  <label class="font-medium mr-5">{{ 'products.product.social_share' | t }}</label>
+  <div class="sf-sharing__socials-list flex">
+    {% if settings.share_facebook %}
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}" target="_blank"
+      class="mr-4 inline-flex items-center justify-center w-6">
+      {% render 'icon', name: 'facebook', size: 'small' %}
+    </a>
+    {% endif %}
+    {% if settings.share_pinterest %}
+    <a href="https://pinterest.com/pin/create/button/?url={{ url }}" target="_blank"
+      class="mr-4 inline-flex items-center justify-center w-6">
+      {% render 'icon', name: 'pinterest', size: 'small' %}
+    </a>
+    {% endif %}
+    {% if settings.share_twitter %}
+    <a href="https://twitter.com/intent/tweet?url={{ url }}" target="_blank"
+      class="mr-4 inline-flex items-center justify-center w-6">
+      {% render 'icon', name: 'twitter', size: 'small' %}
+    </a>
+    {% endif %}
+  </div>
+</div> {% endcomment %}
+
+<div class="pdp-social-share-cr">
+  <div class="pdp-social-share-inner">
+    <div class="pdp-social-share-wr hdl-pdp-social-share-wr hidden">
+      <div class="pdp-social-share-msg hdl-pdp-social-msg hidden"></div>
+      <div class="pdp-social-share-cl">
+        <div class="pdp-social-share-cl-link">
+          <input type="text" value="{{ url }}" class="hdl-pdp-social-share-cl-input">
+        </div>
+      </div>
+      <div class="pdp-social-share-sn">
+        <div class="pdp-social-share-sn-label">Share now:</div>
+        <div class="pdp-social-share-sn-slinks">
+          <div class="pdp-ss-links">
+            <div class="pdp-social-share">
+              <a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}">
+                {% render 'icon', name: 'facebook', size: 'small' %}
+              </a>
+            </div>
+            <div class="pdp-social-share">
+              <a href="https://pinterest.com/pin/create/button/?url={{ url }}">
+                {% render 'icon', name: 'pinterest', size: 'small' %}
+              </a>
+            </div>
+            <div class="pdp-social-share">
+              <a href="whatsapp://send?text={{ url | url_encode }}" data-action="share/whatsapp/share">
+                {% render 'icon', name: 'whatsapp', size: 'small' %}
+              </a>
+            </div>
+          </div>
+          <div class="pdp-ss-btn-wr">
+            <button type="button" class="hdl-pdp-social-share-cl-btn">
+              <div class="pdp-social-share-cl-label">Copy link</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-social-share-btn">
+      <button type="button" class="hdl-pdp-share-btn">
+        {% render 'icon', name: "gaShare" %}
+      </button>
+    </div>
+    <div class="pdp-social-share-bg hdl-pdp-social-share-bg hidden"> </div>
+  </div>
+  <span class="sf__tooltip-content">
+    Share
+  </span>
+</div>

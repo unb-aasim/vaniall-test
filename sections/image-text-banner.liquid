@@ -1,0 +1,238 @@
+<style>
+.image-text-banner {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.banner-image {
+  position: relative;
+}
+
+.banner-image img {
+  width: 100%;
+  height: auto;
+}
+
+.banner-text {
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.banner-text h2 {
+  font-size: 36px;
+  /* font-weight: bold; */
+  margin: 0;
+  color: black;
+}
+
+.banner-text p {
+  font-size: 16px;
+  margin: 10px 0 0;
+  color: black;
+}
+
+.banner-text.left {
+  left: 10%;
+  text-align: left;
+}
+
+.banner-text.center {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.banner-text.right {
+  right: 10%;
+  text-align: right;
+}
+
+.banner-text-only {
+  text-align: center;
+  padding: 40px 20px 0rem 20px;
+  color: black;
+}
+.banner-text-only h2 {
+  font-size: 36px;
+  font-weight: bold;
+  color: black;
+}
+
+.mobile-img {
+  display: none;
+}
+  .offer-timer .para-bold{
+    font-size: 4rem;
+    color: red;
+  }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .image-text-banner {
+    margin-bottom: 0px;
+}
+  .desktop-img {
+    display: none;
+  }
+  .mobile-img {
+    display: block;
+  }
+  .banner-text h2 {
+    font-size: 26px;
+  }
+  .banner-text-only h2 {
+    font-size: 26px;
+  }
+  .banner-text.center {
+    left: 0%;
+    transform: translate(0%, -50%);
+    text-align: center;
+  }
+  .offer-timer .para-bold{
+    font-size: 2.5rem;
+    color: red;
+  }
+}
+
+</style>
+
+
+
+<div class="image-text-banner">
+  {% unless section.settings.only_text %}
+    <div class="banner-image">
+    {% if section.settings.desktop_image != blank %}
+      <img 
+        src="{{ section.settings.desktop_image | img_url: 'large' }}"
+        alt="{{ section.settings.title }}"
+        class="desktop-img">
+      {% endif %}
+      {% if section.settings.mobile_image != blank %}
+      <img 
+        src="{{ section.settings.mobile_image | img_url: 'large' }}"
+        alt="{{ section.settings.title }}"
+        class="mobile-img">
+      {% endif %}
+      <div class="banner-text {{ section.settings.text_position }}">
+        <h2>{{ section.settings.title }}</h2>
+        <div class="offer-timer">
+        <p class="para-bold">
+          <span class="hours" id="timer-hour"></span>
+          <span>H</span>
+          <span>:</span>
+          <span class="minutes" id="timer-minute"></span>
+          <span>M</span>
+          <span>:</span>
+          <span class="seconds" id="timer-second"></span>
+          <span>S</span>
+        </p>
+      </div>
+        <p>{{ section.settings.description }}</p>
+      </div>
+    </div>
+  {% else %}
+    <div class="banner-text-only">
+      <h2>{{ section.settings.title }}</h2>
+      <div class="offer-timer">
+        <p class="para-bold">
+          <span class="hours" id="timer-hour"></span>
+          <span>H</span>
+          <span>:</span>
+          <span class="minutes" id="timer-minute"></span>
+          <span>M</span>
+          <span>:</span>
+          <span class="seconds" id="timer-second"></span>
+          <span>S</span>
+        </p>
+      </div>
+      <p>{{ section.settings.description }}</p>
+
+    </div>
+  {% endunless %}
+</div>
+<script>
+  let deadline = new Date("{{ section.settings.timer }}").getTime();
+  let x = setInterval(function () {
+    let now = new Date().getTime();
+    let t = deadline - now;
+    
+    let hours = Math.floor(t / (1000 * 60 * 60));
+    let minutes = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+    let seconds = Math.floor((t % (1000 * 60)) / 1000);
+
+    document.getElementById("timer-hour").innerHTML = hours;
+    document.getElementById("timer-minute").innerHTML = minutes;
+    document.getElementById("timer-second").innerHTML = seconds;
+
+    if (t < 0) {
+      clearInterval(x);
+      document.getElementById("timer-hour").innerHTML = "0";
+      document.getElementById("timer-minute").innerHTML = "0";
+      document.getElementById("timer-second").innerHTML = "0";
+    }
+  }, 1000);
+</script>
+{% schema %}
+{
+  "name": "Image Text Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Your Banner Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Your banner description goes here."
+    },
+    {
+    "type": "text",
+    "id": "timer",
+    "label": "Countdown timer",
+    "default":"feb 14, 2025 23:59:00"  
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text Position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "only_text",
+      "label": "Show Only Text (No Image)",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Text Banner",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

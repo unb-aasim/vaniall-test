@@ -1,0 +1,9 @@
+{% render 'ga-product-data', product:product, class:"ga-collection-listing" %}
+<!--    product data    -->
+      <div class="{{class}}" style="visibility:hidden;">
+        {% for variant in product.variants %}
+        <span class ="ga-pvd" data-ga-id="{{variant.id}}" data-ga-title="{{variant.title | replace: " / ", "-"}}" data-ga-avail="{{variant.available}}"></span>
+        {% endfor %}
+        <span class="ga-dv" data-ga-did="{{product.selected_or_first_available_variant.id}}"></span>
+      </div>
+<!--    end product data    -->

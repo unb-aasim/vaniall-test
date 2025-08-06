@@ -1,0 +1,29 @@
+{% layout none %}
+
+{%- paginate collection.products by 18 -%}
+
+    <div class="mt-6 flex flex-wrap -mx-2 xl:-mx-3">
+      {% if collection.sort_by == 'sale' %}
+        {% assign ga_products = collection.products | sort:'compare_at_price' %}
+        {% for product in ga_products %}
+            {%- unless product.type == 'Gift Cards' -%}
+                <div class="sf__col-item w-6/12 md:w-4/12 px-2 xl:px-3">
+                  {%- render 'product-card', product: product -%}
+                </div>
+            {%- endunless -%}
+        {% endfor %}
+      {% endif %}
+      {%- for product in collection.products -%}
+            <div class="sf__col-item w-6/12 md:w-4/12 px-2 xl:px-3">
+              {%- render 'product-card', product: product -%}
+            </div>
+      {%- endfor -%}
+    </div>
+
+GA-SPLIT-RESPONSE
+
+<!-- pagination -->
+      {%- render 'pagination', paginate: paginate, anchor: '' -%}
+<!-- end pagination -->
+
+{%- endpaginate -%}

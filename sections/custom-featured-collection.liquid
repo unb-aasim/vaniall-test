@@ -1,0 +1,655 @@
+<section class="ga-sbo-section" id="horizontal-scroll">
+  <div
+    style="background:linear-gradient(to bottom,#FFFFFF 50%,{{section.settings.background_color}} 100%)"
+    class="ga-fp-wrap"
+  >
+    <div class="ga-fp-left">
+      <div class="ga-fp-desc aos-init aos-animate" data-aos="fade-right" data-aos-duration="2000">
+        <h4 style="color: {{ section.settings.title_color }}">{{ section.settings.small_heading }}</h4>
+        <h2 style="color: {{ section.settings.title_color }}">{{ section.settings.large_heading }}</h2>
+        <p>{{ section.settings.description }}</p>
+        <div>
+          <div class="ga-alt-btn-wrap">
+            <a
+              style="background-color: {{ section.settings.button_color }}"
+              class="ga-alt-button"
+              href="{{ section.settings.button_link }}"
+            >
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ga-fp-right">
+      <div class="js-ga-fp-slider" data-aos="fade-left" dir="rtl" data-aos-duration="2000">
+        {% for block in section.blocks %}
+          <div class="gaps-slide">
+            <a class="gaps-slide-link" href="{{ block.settings.slide_link }}">
+              <img src="{{ block.settings.slide_image | img_url: 'grande' }}" alt="" class="gaps-slide-img">
+              <h3
+                class="slide-title"
+                data-desktop-color="{{ block.settings.slide_title_color }}"
+                data-mobile-color="{{ block.settings.slide_title_color_mobile }}"
+              >
+                {{ block.settings.slide_title }}
+              </h3>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if section.settings.popup_image != blank %}
+    <a href="{{ section.settings.popup_url }}">
+      <div class="ga-popup-card-wr js-ga-popup-card-wr soft-hidden">
+        <button type="button" class="gapc-close-btn js-gapc-close-btn" style="display:none;">
+          <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.46633 0.533666L8 7.06733L14.5337 0.533667L15.8913 1.89131L9.35765 8.42498L15.8913 14.9586L14.5337 16.3163L8 9.78262L1.46633 16.3163L0.108687 14.9586L6.64235 8.42498L0.108687 1.89131L1.46633 0.533666Z" fill="#919191"/>
+          </svg>
+        </button>
+        <div class="gapc-image-wr">
+          <img
+            id="popup-image"
+            class="gapc-image"
+            src="{{ section.settings.popup_image | img_url: '285x279' }}"
+            alt=""
+            width="285"
+            height="279"
+          >
+        </div>
+        <div class="gapc-text-wr">
+          <div class="gapc-title">{{ section.settings.popup_title }}</div>
+          <div class="gapc-dicount-text">
+            <span>{{ section.settings.popup_discount_text }}</span>
+          </div>
+          <div class="gapc-discount-percent">{{ section.settings.popup_discount_percent }}&percnt;</div>
+        </div>
+      </div>
+    </a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Custom Featured",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading"
+    },
+    {
+      "type": "text",
+      "id": "large_heading",
+      "label": "Large Heading"
+    },
+      {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#02367d"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+     {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#092448"
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_image",
+      "label": "Popup Image"
+    },
+    {
+      "type": "text",
+      "id": "popup_title",
+      "label": "Popup Title",
+      "default": "Mother's Day Sale"
+    },
+    {
+      "type": "text",
+      "id": "popup_discount_text",
+      "label": "Discount Text",
+      "default": "Discount up to"
+    },
+    {
+      "type": "number",
+      "id": "popup_discount_percent",
+      "label": "Discount Percent",
+      "default": 50
+    },
+    {
+      "type": "url",
+      "id": "popup_url",
+      "label": "Popup URL"
+    },
+    {
+       "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+
+
+    },
+
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Slide Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "slide_image",
+           "label": "Slide Image (Size: 414 x 600)"
+        },
+        {
+          "type": "text",
+          "id": "slide_title",
+          "label": "Slide Title"
+        },
+        {
+          "type": "color",
+          "id": "slide_title_color",
+          "label": "Slide Title Color"
+        },
+        {
+          "type": "color",
+          "id": "slide_title_color_mobile",
+          "label": "Slide Title Color Mobile"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Featured",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .gaps-slide {
+    display: inline-block;  /* Ensure slides are inline for horizontal scrolling */
+    vertical-align: top;    /* Align slides to the top */
+  }
+
+  .gaps-slide img {
+    display: block;
+    max-width: 100%;
+  }
+
+  #horizontal-scroll {
+    padding: 100px 0 50px;
+  }
+
+  .horizontal > div {
+    display: flex;
+    flex-shrink: 0;
+    padding: 0 5px;
+  }
+
+  .horizontal > div:first-child {
+    padding: 0 5px 0 15px;
+  }
+
+  .horizontal > div:last-child {
+    padding: 0 15px 0 5px;
+  }
+
+    .slick-prev::before {
+      content: '';
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-right: 2px solid #614730;
+      border-bottom: 2px solid #614730;
+      transform: rotate(-225deg);
+  }
+
+  .slick-next::before {
+      content: '';
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-right: 2px solid #614730;
+      border-bottom: 2px solid #614730;
+      transform: rotate(315deg);
+  }
+    .ga-sbo-section .ga-fp-right .slick-prev {
+      position: absolute;
+      left: -8%;
+      z-index: 9999999999;
+      top: 45%;
+      font-size: 0 !important;
+      width: 40px;
+      height: 40px;
+    }
+    .slick-next {
+      position: absolute;
+      right: 3%;
+      z-index: 9999999999;
+      top: 45%;
+       font-size: 0 !important;
+       width: 40px;
+      height: 40px;
+    }
+    .slick-dots {
+      position: absolute;
+      bottom: -40px;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      text-align: end;
+  }
+    .slick-dots li {
+      position: relative;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      padding: 0;
+      cursor: pointer;
+  }
+    .slick-dots li button {
+      font-size: 0;
+      line-height: 0;
+      display: block;
+      width: 10px;
+      height: 10px;
+      padding: 5px;
+      cursor: pointer;
+      color: transparent;
+      border: 0;
+      outline: 0;
+      background: 0 0;
+  }
+    .slick-dots li button:before {
+      font-family: slick;
+      font-size: 0px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      content: '•';
+      text-align: center;
+      color: #000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+          background-color: #fff;
+      border-radius: 50px;
+  }
+    .slick-dots li.slick-active button:before {
+      background-color: #614730;
+  }
+
+  @media screen and (max-width: 480px) {
+    .slick-dots, .slick-next, .slick-prev {
+      display: none !important;
+    }
+  }
+
+  /* -------------------------------------- section css--------------------------------------- */
+
+    #horizontal-scroll {
+      padding: 100px 0 50px;
+  }
+  body.template-index .ga-sbo-section {
+      position: relative;
+  }
+  body.template-index .ga-fp-wrap {
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      padding-top: 7vw;
+      padding-bottom: 7vw;
+  }
+  body.template-index .ga-fp-wrap .ga-fp-left {
+      width: 48%;
+  }
+  body.template-index .ga-fp-wrap .ga-fp-desc {
+      padding-top: 8vw;
+      padding-left: 5vw;
+      padding-right: 5vw;
+  }
+  body.template-index .ga-fp-wrap .ga-fp-desc h4 {
+      font-weight: 800;
+      font-size: 1vw;
+     text-transform: uppercase;
+  }
+    body.template-index .ga-fp-wrap .ga-fp-desc p {
+      padding-bottom: 5vw;
+  }
+    body.template-index .ga-fp-wrap .ga-fp-desc p {
+      padding-top: .5vw;
+  }
+    body.template-index a.ga-alt-button {
+      background: #000;
+      color: #fff;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 1vw;
+      padding: 1.2vw 1.5vw 1vw;
+      min-width: 13vw;
+      display: inline-block;
+      text-align: center;
+      outline: none;
+      box-shadow: none;
+      text-shadow: none;
+      border: 0px;
+  }
+    body.template-index .ga-fp-wrap .ga-fp-right {
+      width: 52%;
+  }
+    body.template-index .ga-popup-card-wr {
+      position: absolute;
+      /* bottom: 0; */
+      left: 0;
+      z-index: 4;
+      transform: translate(5vw, 27%);
+      background: url(https://cdn.shopify.com/s/files/1/0604/0764/4317/files/Rectangle_8_1.jpg?v=1716615428);
+      padding: 3vw 1.1vw 1.5vw;
+      background-size: cover;
+      object-position: center;
+      border-radius: 24px;
+      box-shadow: 1px 1px 16px #00000070;
+      transition: .9s cubic-bezier(.25,.46,.45,.94), visibility .9s cubic-bezier(.25,.46,.45,.94);
+      /* my csss */
+      width: 320px;
+      height: 460px;
+        bottom: 107px;
+  }
+    body.template-index .gapc-close-btn {
+      width: 5%;
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(-100%, 100%);
+  }
+    body.template-index .gapc-close-btn svg {
+      width: 100%;
+      height: 100%;
+  }
+  body.template-index .ga-popup-card-wr .gapc-image {
+      width: 100%;
+      border-radius: 24px;
+      border: 1px solid white !important;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center;
+  }
+    body.template-index .ga-popup-card-wr .gapc-text-wr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      color: #fff;
+  }
+    body.template-index .ga-popup-card-wr .gapc-title {
+      font-weight: 900;
+      grid-column: 1 / -1;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 1.2vw;
+      margin-bottom: .3vw;
+      font-size: 2.1vw;
+      letter-spacing: -1px;
+  }
+    body.template-index .ga-popup-card-wr .gapc-dicount-text {
+      text-align: right;
+  }
+    body.template-index .ga-popup-card-wr .gapc-dicount-text span {
+      max-width: 13ch;
+      display: inline-block;
+      line-height: 1.2;
+      font-weight: 500;
+      padding-right: 1vw;
+      text-transform: uppercase;
+      text-align: right;
+      font-size: 1.35vw;
+  }
+    body.template-index .ga-popup-card-wr .gapc-discount-percent {
+      font-weight: 500;
+      font-size: 3vw;
+      line-height: 1;
+      letter-spacing: 2px;
+  }
+    body.template-index .ga-sbo-section .gaps-slide:not(:last-child) {
+      padding-right: 2.5vw;
+  }
+    body.template-index .ga-sbo-section .gaps-slide .gaps-slide-link {
+      position: relative;
+      display: block;
+  }
+    body.template-index .ga-sbo-section .gaps-slide-img {
+      border-radius: 16px !important;
+      width: 100%;
+      /* my css */
+      /* width: 428px; */
+      /* height: 620px; */
+  }
+    body.template-index .ga-sbo-section .gaps-slide h3 {
+      font-size: 16px;
+      line-height: 18px;
+      font-weight: 500;
+      /* color: #333333; */
+      text-transform: uppercase;
+      position: absolute;
+      bottom: 1.5vw;
+      left: 1.5vw;
+  }
+    body.template-index .gapc2-video-wr-2 {
+      position: relative;
+      width: 22vw;
+  }
+    @media only screen and (min-width: 600px) {
+      body.template-index .ga-fp-wrap {
+          padding-top: 0;
+          padding-bottom: 8vw;
+      }
+          body.template-index .ga-fp-wrap .ga-fp-desc h4 {
+          font-size: 14px;
+          font-weight: 800;
+          line-height: 19.12px;
+          padding: .2rem 0 .3rem;
+      }
+          body.template-index .ga-sbo-section .ga-fp-wrap .ga-fp-desc h2 {
+          font-size: 36px;
+          font-weight: 800;
+          line-height: 48px;
+          padding: .2rem 0;
+          letter-spacing: 0px;
+          text-align: left !important;
+      }
+          body.template-index .ga-fp-wrap .ga-fp-desc p {
+          padding-top: 0;
+          padding-bottom: 4.8vw;
+          color: #252525;
+          opacity: .8;
+          font-size: 18px;
+          font-weight: 400;
+          line-height: 24.59px;
+          overflow: hidden;
+          display: block;
+      }
+          .ga-alt-btn-wrap {
+          display: flex;
+          justify-content: left;
+          align-items: center;
+      }
+          body.template-index a.ga-alt-button {
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 16.8px;
+          padding: 4px 0 0;
+          min-width: 210px;
+          height: 50px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+      }
+         body.template-index .ga-popup-card-wr .gapc-title {
+          font-size: 30px;
+          font-weight: 900;
+          line-height: 40.98px;
+      }
+          body.template-index .ga-popup-card-wr .gapc-dicount-text span {
+          font-size: 18.53px;
+          font-weight: 500;
+          line-height: 22.23px;
+      }
+          body.template-index .ga-popup-card-wr .gapc-discount-percent {
+          letter-spacing: 2px;
+          font-size: 48px;
+          font-weight: 500;
+          line-height: 48px;
+      }
+
+  }
+  @media (max-width: 900px) {
+
+
+        body.template-index .ga-sbo-section .gaps-slide-img {
+              /* width: 236px; */
+          height: 342px;
+      }
+      body.template-index .ga-fp-wrap {
+          padding-bottom: 15vw;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-left {
+          width: 100%;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-right {
+          width: 100%;
+          padding-top: 47px !important;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-right {
+          padding-left: 5vw;
+      }
+        .ga-popup-card-wr {
+          display: none;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-desc h4 {
+          text-transform: uppercase;
+          font-size: 12px;
+          font-wweight: 500;
+          line-height: 16.39px;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-desc h4 {
+          margin-bottom: 16px;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-left .ga-fp-desc {
+          text-align: left;
+      }
+    body.template-index .ga-fp-wrap .ga-fp-left .ga-fp-desc {
+          padding-top: 30px !important;
+      }
+        body.template-index .ga-fp-wrap .ga-fp-desc h2 {
+          font-size: 28px;
+          margin: 0;
+          font-weight: 800;
+          line-height: 33px;
+      }
+        .fp-desc p {
+          font-size: 14px;
+          line-height: 19.12px;
+          color: #252525;
+          opacity: 0.8;
+          font-weight: 400;
+
+      }
+        body.template-index a.ga-alt-button {
+          padding: 11px 22px;
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 10.8px;
+          border-radius: 8px;
+          min-width: 13vw;
+          border: 0px;
+      }
+    body.template-index .ga-sbo-section .gaps-slide h3 {
+          font-size: 12px;
+          line-height: 18px;
+          bottom: 8px;
+          left: 8px;
+      }
+    #horizontal-scroll {
+      padding: 0;
+    }
+
+  }
+</style>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+  const popupCard = document.querySelector('.ga-popup-card-wr');
+  const closeButton = document.querySelector('.gapc-close-btn');
+
+  if (popupCard && closeButton) {
+    popupCard.classList.remove('soft-hidden');
+
+    closeButton.addEventListener('click', function() {
+      popupCard.classList.add('soft-hidden');
+    });
+  }
+});
+  document.addEventListener('DOMContentLoaded', function() {
+  const titles = document.querySelectorAll('.slide-title');
+
+  function updateTitleColors() {
+    titles.forEach(title => {
+      const isMobile = window.innerWidth < 900; // Adjust the breakpoint as needed
+      title.style.color = isMobile 
+        ? title.getAttribute('data-mobile-color') 
+        : title.getAttribute('data-desktop-color');
+    });
+  }
+
+  updateTitleColors(); // Initial call
+  window.addEventListener('resize', updateTitleColors); // Update on resize
+});
+function addSlide(slideData) {
+  const newSlide = document.createElement('div');
+  newSlide.className = 'gaps-slide';
+  newSlide.innerHTML = `
+    <a class="gaps-slide-link" href="${slideData.link}">
+      <img src="${slideData.image}" alt="" class="gaps-slide-img">
+      <h3 class="slide-title">${slideData.title}</h3>
+    </a>
+  `;
+  
+  // Append the new slide
+  document.querySelector('.js-ga-fp-slider').append(newSlide);
+  
+  // Refresh the slider
+  $('.js-ga-fp-slider').slick('slickAdd', newSlide.outerHTML);
+}
+</script>

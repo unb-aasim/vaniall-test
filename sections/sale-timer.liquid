@@ -1,0 +1,424 @@
+<style>
+
+  .site-header {
+    top: 78px;
+  }
+
+  .header-timer {
+    background: #E8E4D9;
+    color: #6e171d;
+    padding: 8px 20px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .timer-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .sale-text {
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .sale-subtitle {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-left: 5px;
+  }
+
+  .timer-display {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .time-unit {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 4px 6px;
+    min-width: 28px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .time-value {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    color: #6e171d;
+  }
+
+  .time-label {
+    font-size: 8px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+
+  .separator {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    margin: 0 2px;
+  }
+
+  .cta-button {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .cta-button:hover {
+    background: #0097a7;
+    transform: translateY(-1px);
+  }
+
+  .sale-close-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+  }
+
+  .sale-close-btn:hover {
+    color: white;
+  }
+
+  .sale-close-btn:before {
+    -webkit-transform: translateY(9px) rotate(45deg);
+    -moz-transform: translateY(9px) rotate(45deg);
+    -ms-transform: translateY(9px) rotate(45deg);
+    -o-transform: translateY(9px) rotate(45deg);
+    transform: translateY(9px) rotate(45deg);
+    top: 15px;
+    right: 20px;
+    display: block;
+    width: 15px;
+    height: 1px;
+    position: absolute;
+    content: '';
+    transition-property: background-color, transform;
+    transition-duration: 0.3s;
+    background-color: #3b3b3b;
+}
+
+  .sale-close-btn:after {
+    -webkit-transform: translateY(-9px) rotate(-45deg);
+    -moz-transform: translateY(-9px) rotate(-45deg);
+    -ms-transform: translateY(-9px) rotate(-45deg);
+    -o-transform: translateY(-9px) rotate(-45deg);
+    transform: translateY(-9px) rotate(-45deg);
+    display: block;
+    width: 15px;
+    height: 1px;
+    transition-property: background-color, transform;
+    transition-duration: 0.3s;
+    background-color: #3b3b3b;
+    top: 32px;
+    right: 20px;
+    position: absolute;
+    content: '';
+}
+
+  .controls {
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .control-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .control-btn:hover {
+    background: #555;
+  }
+
+  .control-btn.active {
+    background: #00bcd4;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 600px) {
+    .header-timer {
+      padding: 6px 12px;
+      height: 55px;
+    }
+
+    .site-header {
+      top: 89px;
+    }
+
+    .timer-content {
+      gap: 0;
+      flex-direction: column;
+    }
+
+    .sale-text {
+      font-size: 16px;
+    }
+
+    .sale-subtitle {
+      font-size: 10px;
+    }
+
+    .timer-display {
+      gap: 6px;
+    }
+
+    .time-unit {
+      min-width: 24px;
+      padding: 3px 4px;
+    }
+
+    .time-value {
+      font-size: 14px;
+    }
+
+    .time-label {
+      font-size: 7px;
+    }
+
+    .cta-button {
+      padding: 5px 12px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .sale-subtitle {
+      display: none;
+    }
+
+    .timer-display {
+      gap: 4px;
+    }
+
+    .separator {
+      display: none;
+    }
+  }
+</style>
+<div class="header-timer">
+  <div class="timer-content">
+    <div>
+      <span class="sale-text">{{ section.settings.main-text }}</span>
+      <span class="sale-subtitle">{{ section.settings.off-text }}</span>
+    </div>
+
+    <div class="timer-display">
+      <div class="time-unit">
+        <div class="time-value" id="days">02</div>
+        <div class="time-label">Days</div>
+      </div>
+      <span class="separator">:</span>
+      <div class="time-unit">
+        <div class="time-value" id="hours">13</div>
+        <div class="time-label">Hrs</div>
+      </div>
+      <span class="separator">:</span>
+      <div class="time-unit">
+        <div class="time-value" id="minutes">28</div>
+        <div class="time-label">Min</div>
+      </div>
+      <span class="separator">:</span>
+      <div class="time-unit">
+        <div class="time-value" id="seconds">36</div>
+        <div class="time-label">Sec</div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    class="sale-close-btn"
+    onclick="closeTimer()"
+    title="Close"></button>
+</div>
+
+<script>
+        const endDateStr = "{{ section.settings.end_date }}";
+        const endTimeStr = "{{ section.settings.end_time | escape }}";
+  
+        const endDateTimeStr = `${endDateStr}T${endTimeStr || "00:00"}`;
+        const endDate = new Date(endDateTimeStr);
+        
+        const now = new Date();
+        const diff = endDate - now;
+        
+        let timerState = {
+          days: 0,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          isRunning: false,
+          intervalId: null
+        };
+        
+        if (diff > 0) {
+          const totalSeconds = Math.floor(diff / 1000);
+          timerState.days = Math.floor(totalSeconds / (3600 * 24));
+          timerState.hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+          timerState.minutes = Math.floor((totalSeconds % 3600) / 60);
+          timerState.seconds = totalSeconds % 60;
+        }
+  
+        console.log("Timer state:", timerState);
+  
+        function updateDisplay() {
+            document.getElementById('days').textContent = String(timerState.days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(timerState.hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(timerState.minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(timerState.seconds).padStart(2, '0');
+        }
+      
+        function countdown() {
+            if (timerState.seconds > 0) {
+                timerState.seconds--;
+            } else if (timerState.minutes > 0) {
+                timerState.minutes--;
+                timerState.seconds = 59;
+            } else if (timerState.hours > 0) {
+                timerState.hours--;
+                timerState.minutes = 59;
+                timerState.seconds = 59;
+            } else if (timerState.days > 0) {
+                timerState.days--;
+                timerState.hours = 23;
+                timerState.minutes = 59;
+                timerState.seconds = 59;
+            } else {
+                // Timer finished
+                pauseTimer();
+                showTimerFinished();
+                return;
+            }
+            
+            updateDisplay();
+        }
+      
+        function startTimer() {
+            if (!timerState.isRunning) {
+                timerState.isRunning = true;
+                timerState.intervalId = setInterval(countdown, 1000);
+            }
+        }
+      
+        // function setCustomTime() {
+        //     pauseTimer();
+            
+        //     const days = parseInt(prompt('Days (0-365):') || '0');
+        //     const hours = parseInt(prompt('Hours (0-23):') || '0');
+        //     const minutes = parseInt(prompt('Minutes (0-59):') || '0');
+        //     const seconds = parseInt(prompt('Seconds (0-59):') || '0');
+            
+        //     if (days >= 0 && days <= 365 && hours >= 0 && hours <= 23 && 
+        //         minutes >= 0 && minutes <= 59 && seconds >= 0 && seconds <= 59) {
+        //         timerState.days = days;
+        //         timerState.hours = hours;
+        //         timerState.minutes = minutes;
+        //         timerState.seconds = seconds;
+        //         updateDisplay();
+        //     } else {
+        //         alert('Invalid time values!');
+        //     }
+        // }
+      
+      
+        function closeTimer() {
+            document.querySelector('.header-timer').style.display = 'none';
+  
+            const header = document.querySelector(".site-header");
+            if (header) {
+                header.style.top = "unset";
+                console.log("unset");
+            }
+        }
+      
+        function showTimerFinished() {
+            const timer = document.querySelector('.header-timer');
+            timer.style.background = '#d32f2f';
+            document.querySelector('.sale-text').textContent = 'Sale Ended';
+            document.querySelector('.sale-subtitle').textContent = 'Thanks for your interest!';
+        }
+    
+  
+        function pauseTimer() {
+            if (timerState.isRunning) {
+                timerState.isRunning = false;
+                clearInterval(timerState.intervalId);
+            }
+        }
+      
+        // Initialize
+        updateDisplay();
+        
+        // Auto-start timer after 2 seconds
+        setTimeout(() => {
+            startTimer();
+        }, 2000);
+</script>
+
+
+{% schema %}
+  {
+    "name": "Sale timer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "main-text",
+        "label": "Main text",
+        "default": "Massive Sale"
+      }, {
+        "type": "text",
+        "id": "off-text",
+        "label": "off text",
+        "default": "up to 75% off"
+      }, {
+        "type": "text",
+        "id": "end_date",
+        "label": "End date (YYYY-MM-DD)"
+      }, {
+        "type": "text",
+        "id": "end_time",
+        "label": "End time (HH:MM, 24-hour format)"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Sale timer"
+      }
+    ]
+  }
+{% endschema %}

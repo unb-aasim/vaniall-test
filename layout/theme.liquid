@@ -1,0 +1,428 @@
+{%- capture body_classes -%}
+template-{{ template.name | handle }} {{ template.name }}-{{ template.suffix }} {{ template.name | append: '-' | append: handle }} {% if cart.item_count == 0 %}cart-empty{% endif %}
+{%- endcapture -%}
+{%- capture html_classes -%}
+no-js supports-no-cookies {%- if request.path == '/challenge' -%}grow-full{%- endif -%}
+{%- endcapture -%}
+{% assign enable_rtl = settings.enable_rtl %}
+<!doctype html>
+<html
+  class="{{- html_classes -}}"
+  lang="{{ request.locale.iso_code }}"
+  style="--sf-page-opacity: 0;"
+  data-template="{{ template.name }}"
+  {% if enable_rtl %}
+    dir="rtl"
+  {% endif %}
+>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "eissln7hyw");
+  </script>
+  <head>
+    <meta name="google-site-verification" content="bDGQcrBo8j9JASel2UAIt0OQ3j8oY7YH3Ns_LCravr8">
+    <script>
+      _$GBL = {
+        plp:{
+          {%- if settings.plp_banner_text != blank -%}
+            bannerText: "{{ settings.plp_banner_text }}"
+          {%- endif -%}
+        }
+      }
+    </script>
+    <meta name="facebook-domain-verification" content="qsmj3egh45pvgiorscsask889faz0t">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+
+    <style>
+          li.sf-menu-item.list-none.sf-menu-item--no-mega.sf-menu-item-parent[data-index="5"] {
+          display: none;
+      }
+
+          .ga-menu-overlay-wrapper .ga-nav-right-menu a[href="/collections/boots"] {
+          display: block !important;
+      }
+
+          .ga-nav-right-menu>li:nth-child(6),
+          /* .ga-menu-overlay-wrapper.block-imp .ga-header-nav-img-wrapper */
+          {
+             display: none !important;
+          }
+
+
+          /* span.money.bacurr-money:before {
+          content: 'MRP: ';
+      } */
+
+
+          @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-BlackOblique.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-BlackOblique.woff?v=1678260768') format('woff');
+            font-weight: 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Light.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Light.woff?v=1678260768') format('woff');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-HeavyOblique.woff2?v=1678260768') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-HeavyOblique.woff?v=1678260769') format('woff');
+            font-weight: 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Roman_b05d860b-855d-4e3c-a06a-4c2b5481ff06.woff2?v=1678260768') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Roman_84585c0a-6599-46d3-aac2-587e8053a9fb.woff?v=1678260768') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Oblique.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Oblique.woff?v=1678260769') format('woff');
+            font-weight: normal;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Black.woff?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Book.woff?v=1678260769') format('woff');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Heavy.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Heavy.woff?v=1678260769') format('woff');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Book.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Book.woff?v=1678260769') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-BookOblique.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-BookOblique.woff?v=1678260769') format('woff');
+            font-weight: normal;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Medium.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-Medium.woff?v=1678260769') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Avenir LT Std';
+            src: url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-MediumOblique.woff2?v=1678260769') format('woff2'),
+                url('https://cdn.shopify.com/s/files/1/0604/0764/4317/files/AvenirLTStd-MediumOblique.woff?v=1678260769') format('woff');
+            font-weight: 500;
+            font-style: italic;
+            font-display: swap;
+        }
+
+
+            .jdgm-star {
+          font-family: 'JudgemeStar' !important;}
+    </style>
+
+    {% render 'preload' %}
+    {% render 'SEO' %}
+    {% render 'social-meta-tags' %}
+    {% render 'font-face' %}
+    {% render 'critical-css' %}
+    {% render 'critical-scripts' %}
+    {% render 'style-tags' %}
+    {% render 'custom-code-head' %}
+
+    {% comment %} {% render 'content_for_header' %} {% endcomment %}
+    <link href="{{ 'ga-vendors.css' | asset_url }}" rel="stylesheet">
+    {{ content_for_header }}
+    {% render 'judgeme_core' %}
+
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "b84wwi6rgx");
+    </script>
+    {% if template != 'index' %}
+      <script defer>
+        document.addEventListener("DOMContentLoaded", function() {
+          const header = document.querySelector('.site-header');
+          const headerOffsetTop = header.offsetTop;
+
+          window.addEventListener('scroll', function() {
+              if (window.scrollY > headerOffsetTop) {
+                  header.style.position = 'fixed';
+                  header.style.top = '0';
+                  } else {
+                  header.style.position = 'absolute';  // Changed from 'fixed' to 'relative'
+                  header.style.top = 'auto';
+
+              }
+          });
+        });
+      </script>
+    {% endif %}
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  </head>
+
+  <body
+    data-s-f="{{collection.sort_by}}"
+    id="sf-theme"
+    style="opacity: 0;"
+    class="{{ body_classes }} relative min-h-screen{% if customer %} customer-logged-in{% endif %} pr-{{product.type | handleize}}"
+    {% if template.name == 'product' %}
+      data-product-id="{{ product.id }}"
+    {% endif %}
+  >
+    {% render 'theme-data' %}
+    {% comment %} {% section 'annoucement' %}{% endcomment %}
+    {% section 'new-announcement' %}
+    {% comment %} {% section 'header' %} {% endcomment %}
+    {% section 'custom-header' %}
+    {% section 'custom-sticky-whatsapp' %}
+
+    <main role="main" id="MainContent">
+      <hr
+        class="ga-hr-top"
+        style="position: absolute;left: 0;right: 0;background: white !important;border-top: none;border-bottom: 1px solid #e5e5e5;"
+      >
+      {% render 'scroll-top-button' %}
+
+      {{ content_for_layout }}
+      <div id="cart-drawer-container"></div>
+    </main>
+
+    {% comment %} {% section 'footer' %} {% endcomment %}
+    {% section 'custom-footer' %}
+    {% section 'mobile-sticky-bar' %}
+
+    {% render 'custom-code-body' %}
+    {% render 'foxkit-messenger' %}
+    {% render 'script-tags' %}
+
+    <!-- msg container -->
+    <div class="handle-msg-cr msg-cr" style="display: none;">
+      <div class="msg-inner">
+        <div class="handle-msg-mc msg-mc"></div>
+      </div>
+    </div>
+    <!-- end msg -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.5.1/nouislider.min.js"
+      integrity="sha512-T5Bneq9hePRO8JR0S/0lQ7gdW+ceLThvC80UjwkMRz+8q+4DARVZ4dqKoyENC7FcYresjfJ6ubaOgIE35irf4w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <style>
+          .sf-footer a {
+            color: #41464c !important;
+            font-size: 11.5px;
+          opacity: 0.6;
+          font-weight: 600;
+          line-height: 1.18;
+          letter-spacing: 1px;
+          }
+
+
+
+
+
+          .sf-prod__container>div:last-child{margin-top:0px !important}
+
+          .sf-footer{margin-top:70px;}
+
+          .sf-footer h3{margin-bottom:9px}
+
+          .sf-media-nav {
+          display: block;
+      }
+
+          section.product-template > .container {
+          max-width: 1300px !important;
+      }
+
+          .sf-breadcrumb .container {
+          margin-top: 2rem;
+      }
+          .sf-prod__layout-6 .nav-swiper-container {
+          max-height: 350px;
+          width: 90px;
+      }
+
+
+          .sf-prod__layout-6 .nav-swiper-container .swiper-slide {
+          height: 125px !important;
+      }
+          .sf-prod__container>div:last-child {
+            margin-left: 2.33%;
+          }
+
+          .sf-prod__container>div:first-child {
+          width: 65% !important;
+      }
+
+
+        /* c1 */
+      .baDropdownStyle .bacurr-choiceDesign{box-shadow:none !important}
+
+      button.btn.btn-success.gw-button-widget {
+          border-radius: 0px !important;
+          border: 0px !important;
+          box-shadow: none !important;
+      }
+          @media(min-width:900px){
+
+            .sf__footer-middle .container-fluid {
+
+          max-width: 100% !important;
+          padding-left: 2.6em !important;
+          padding-right: 2.6em !important;
+      }
+
+            .ga-collection-sb {
+          left: 2.8% !important;
+      }
+
+            div#CollectionProductGrid {
+          flex-basis: calc(95% - 200px) !important;
+      }
+
+            .sf__collection-container.sidebar__leftColumn {
+          padding-right: 0 !important;
+      }
+
+            div#CollectionProductGrid {
+          padding-left: 1.5% !important;
+          padding-right: 1% !important;
+      }
+
+            .sf-footer .container-fluid {
+
+          max-width: 100% !important;
+          padding-left: 2.6em !important;
+          padding-right: 2.6em !important;
+      }
+
+            .ga-whatsapp-connect-button{
+              right: 2%;
+          bottom: 1%;
+            }
+
+            .sf-menu-wrapper__desktop,.sf__header-main-top>.sf-menu-logo-bar {
+               max-width: 100% !important;
+            }
+            .container-fluid.sf__header-main-menu.relative.z-\[1\]{
+          max-width: 100% !important;
+                 padding-left: 1.5em;
+          padding-right: 2em;
+      }
+            .container-fluid.sf__header-main-top.relative.z-\[1\] {
+                max-width: 100% !important;
+
+                padding-left: 2.5em;
+                padding-right: 7em;
+            }
+          }
+
+          @media(max-width:720px){
+            .sf-header .sf-header__desktop .sf__header-main-top::after{
+             /* height:0px; !important */
+            }
+
+            a.block.py-2\.5.logo-img.relative {
+          padding-top: 0px;
+      }
+
+            .baDropdownStyle.mobile_top_left:not(.hideOnMobile) {
+
+            top: 27px!important;
+            right: 5px!important;
+              left: initial!important;
+            }
+            .baDropdownStyle .bacurr-dropdownChoices span{
+              font-size: 12px!important
+            }
+            .baDropdownStyle.mobile_top_left:not(.hideOnMobile) ul.bacurr-dropdown-choices{
+                  right: -5px !important;
+          left: initial !important;
+          top: 24px !important;
+            }
+
+          }
+
+          ul.bacurr-dropdown-choices {
+          left: auto !important;
+      }
+
+          .op-pdp-qty-wr .hidden{
+            display: none !important;
+          }
+
+        /* c1 ends */
+      .baDropdownStyle.mobile_top_left:not(.hideOnMobile){
+        z-index:1000 !important;
+      }
+    </style>
+
+    {% if template.name == 'index' %}
+      {% include 'ga-sale' %}
+    {% endif %}
+
+    {% comment %}
+      {% render 'magicCheckoutScript' %}
+    {% endcomment %}
+
+    <script src="{{ 'ga-script.js' | asset_url }}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+
+    {% render 'razorpay-magic-checkout' %}
+  </body>
+</html>

@@ -1,0 +1,305 @@
+<div id="ga-sale-p-wrap">
+  <div class="sale-popup" style="background-color: {{ settings['sign-up-bg'] }}">
+    <div id="sale-close" class="close-btn"></div>
+    <div class="mc-wr">
+      <div class="img-wr">
+        <picture>
+          {% if settings['sign-up-img-mobile'] != blank %}
+            <source srcset="{{ settings['sign-up-img'] | image_url: width: 1000 }}" media="(min-width: 1001px)" />
+          {% endif %}
+          <img
+            src="{{ settings['sign-up-img-mobile'] | image_url: width: 350  }}"
+            alt=""
+            class="img"
+          >
+        </picture>
+      </div>
+      <div class="content-wr">
+        <div class="text">
+          {{ settings['sign-up-text'] }}
+        </div>
+        <!-- Begin Mailchimp Signup Form -->
+        <div id="mc_embed_signup">
+          <form
+            method="post"
+            id="mc-embedded-subscribe-form"
+            name="mc-embedded-subscribe-form"
+            class="validate"
+            target="_blank"
+            novalidate="novalidate"
+          >
+            <input
+              type="text"
+              value=""
+              name="FNAME"
+              class="required full-name subscribe-popup-input form-control"
+              id=""
+              placeholder="{{ settings['sign-up-name'] }}"
+              aria-required="true"
+            >
+            <input
+              type="email"
+              value=""
+              name="EMAIL"
+              class="required email subscribe-popup-input m-b-35 subscribe-popup-input-email form-control"
+              id="mce-EMAIL"
+              placeholder="{{ settings['sign-up-email'] }}"
+              aria-required="true"
+            >
+            <div id="mce-responses" class="clear">
+              <div class="response" id="mce-error-response" style="display:none;margin-bottom: 10px;"></div>
+              <div class="response" id="mce-success-response" style="display:none;margin-bottom: 10px;"></div>
+            </div>
+         
+           <input
+              type="submit"
+              value="Sign Up"
+              name="subscribe"
+              id="mc-embedded-subscribe"
+              class="subscribe-popup-btn btn btn-dark m-b-35"
+              onclick="redirectToPage()"
+            >
+          <script>
+  function redirectToPage() {
+    window.location.href = "https://vanillamoon.in/account"; // Replace with the target URL
+  }
+</script>
+            <!--
+              real people should not fill this in and expect good things - do not remove this or risk form bot signups
+            -->
+            <div style="position: absolute; left: -5000px;" aria-hidden="true">
+              <input type="text" name="b_4169a222676172a10c310b3f5_c8541b571a" tabindex="-1" value="">
+            </div>
+          </form>
+        </div>
+        <p class="xsm-text">{{ settings['sign-up-footer'] }}</p>
+      </div>
+
+    </div>
+
+    <script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+    <script type="text/javascript">
+      (function ($) {
+        window.fnames = new Array();
+        window.ftypes = new Array();
+        fnames[0] = 'EMAIL';
+        ftypes[0] = 'email';
+        fnames[1] = 'FNAME';
+        ftypes[1] = 'text';
+        fnames[2] = 'LNAME';
+        ftypes[2] = 'text';
+        fnames[3] = 'ADDRESS';
+        ftypes[3] = 'address';
+        fnames[4] = 'PHONE';
+        ftypes[4] = 'phone';
+      })(jQuery);
+      var $mcj = jQuery.noConflict(true);
+    </script>
+  </div>
+</div>
+
+<style>
+  #ga-sale-p-wrap {
+    display: none;
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    top: 0;
+    left: 0;
+    z-index: 1000000000000000;
+  }
+
+  /*News Letter Subscribe popup*/
+  .bg-transparent-popup {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 12222;
+  }
+
+  .sale-popup {
+    background: #d8bdb7;
+    width: 415px;
+    min-height: 460px;
+    border-radius: 6px;
+    position: fixed;
+    display: block;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 12223;
+    text-align: center;
+    padding: 50px 15px;
+  }
+
+  .close-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+    padding: 15px;
+  }
+
+  .close-btn:after {
+    -webkit-transform: translateY(-9px) rotate(-45deg);
+    -moz-transform: translateY(-9px) rotate(-45deg);
+    -ms-transform: translateY(-9px) rotate(-45deg);
+    -o-transform: translateY(-9px) rotate(-45deg);
+    transform: translateY(-9px) rotate(-45deg);
+    display: block;
+    width: 30px;
+    height: 1px;
+    transition-property: background-color, transform;
+    transition-duration: 0.3s;
+    background-color: #3b3b3b;
+    top: 23px;
+    right: 0;
+    position: absolute;
+    content: '';
+  }
+  .close-btn:before {
+    -webkit-transform: translateY(9px) rotate(45deg);
+    -moz-transform: translateY(9px) rotate(45deg);
+    -ms-transform: translateY(9px) rotate(45deg);
+    -o-transform: translateY(9px) rotate(45deg);
+    transform: translateY(9px) rotate(45deg);
+    top: 5px;
+    right: -1px;
+    display: block;
+    width: 30px;
+    height: 1px;
+    position: absolute;
+    content: '';
+    transition-property: background-color, transform;
+    transition-duration: 0.3s;
+    background-color: #3b3b3b;
+  }
+
+  .popup-h3 {
+    color: #040506;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .popup-sm-text {
+    color: #262626;
+    margin-bottom: 15px;
+    font-size: 23px;
+    font-weight: 400;
+    font-family: 'Arapey', serif;
+    margin-bottom: 5px;
+  }
+
+  .h2-percent-off {
+    color: #040506;
+    font-size: 29px;
+    font-weight: 600;
+    font-family: 'Arapey', serif;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  #mc_embed_signup {
+    width: 75%;
+    margin: auto;
+  }
+
+  .subscribe-popup-input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #3b3b3b;
+    height: 35px;
+    font-size: 14px;
+    color: #040506;
+    border-radius: 0px;
+    font-weight: 500;
+  }
+
+  .subscribe-popup-input::placeholder {
+    color: #040506;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .subscribe-popup-input:focus {
+    background: transparent;
+    border-bottom: 1px solid #3b3b3b;
+    font-size: 14px;
+    color: #040506;
+    height: 35px;
+    font-weight: 500;
+  }
+
+  .subscribe-popup-input-email:focus {
+    margin-bottom: 35px;
+  }
+
+  .subscribe-popup-btn {
+    background: #040506;
+    border: 0;
+    padding: 8px 60px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: initial;
+    margin: 0;
+    margin-bottom: 35px;
+  }
+
+  .subscribe-popup-btn:focus {
+    background: #040506 !important;
+    border: 0 !important;
+    padding: 8px 60px !important;
+    font-size: 12px !important;
+    line-height: initial;
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0;
+    margin-bottom: 35px;
+  }
+
+  .subscribe-popup-btn:hover {
+    background: #040506 !important;
+  }
+
+  .m-b-35 {
+    margin-bottom: 35px;
+  }
+
+  .xsm-text {
+    font-size: 13px;
+    color: #040506;
+    padding-left: 25px;
+    padding-right: 25px;
+    margin-bottom: 0;
+  }
+
+  .m-b-25 {
+    margin-bottom: 25px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .sale-popup {
+      width: 90%;
+      margin: auto;
+    }
+  }
+</style>
+
+<script>
+  $('#sale-close').on('click', function () {
+    sessionStorage['showGAPopup'] = 'no';
+    $('#ga-sale-p-wrap').fadeOut();
+  });
+
+  if (sessionStorage['showGAPopup'] == 'no') {
+  } else {
+    setTimeout(function () {
+      $('#ga-sale-p-wrap').fadeIn();
+    }, 5000);
+  }
+</script>
