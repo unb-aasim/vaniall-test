@@ -11,6 +11,7 @@ no-js supports-no-cookies {%- if request.path == '/challenge' -%}grow-full{%- en
   lang="{{ request.locale.iso_code }}"
   style="--sf-page-opacity: 0;"
   data-template="{{ template.name }}"
+  data-githubtest="test"
   {% if enable_rtl %}
     dir="rtl"
   {% endif %}
